@@ -1,0 +1,6 @@
+# Take 紹介サイト（山梨の個人店のためのサイト制作）
+# ※ Sitemap の URL はプレースホルダです。公開URLが決まったら実際のURLに差し替えてください。
+User-agent: *
+Allow: /
+
+Sitemap: https://paper-host-2026.github.io/take-yamanashi-site/sitemap.xml
