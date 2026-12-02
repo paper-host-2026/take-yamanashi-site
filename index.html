@@ -1,890 +1,454 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
-<title>山梨の個人店のためのサイト制作｜Take（たけ）</title>
-<meta name="description" content="山梨県内の個人経営のお店のためのサイト制作。テンプレートは使わず、お店ごとに1からデザインします。料金は月額の管理費制で、更新や修正もおまかせ。飲食店・花屋・車屋など、お店のホームページ作りを手伝います。ご相談はInstagramのDMへ。">
-<!-- OGP -->
-<meta property="og:title" content="山梨の個人店のためのサイト制作｜Take（たけ）">
-<meta property="og:description" content="山梨県内の個人経営のお店のためのサイト制作。テンプレートは使わず、お店ごとに1からデザインします。料金は月額の管理費制で、更新や修正もおまかせ。飲食店・花屋・車屋など、お店のホームページ作りを手伝います。ご相談はInstagramのDMへ。">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:site_name" content="Take">
-<!-- 公開URLが決まったら、以下の canonical と og:url のプレースホルダを実際のURLに差し替えること。また og:image も公開後に設定する。
-<link rel="canonical" href="https://paper-host-2026.github.io/take-yamanashi-site/">
-<meta property="og:url" content="https://paper-host-2026.github.io/take-yamanashi-site/">
--->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Take",
-  "description": "山梨県内の個人経営のお店のためのサイト制作。テンプレートは使わず、お店ごとに1からデザインします。料金は月額の管理費制です。",
-  "areaServed": {
-    "@type": "AdministrativeArea",
-    "name": "山梨県"
-  },
-  "sameAs": [
-    "https://www.instagram.com/take_yamanashi_site_/"
-  ],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "url": "https://ig.me/m/take_yamanashi_site_",
-    "availableLanguage": "Japanese"
-  }
-}
-</script>
+<title>Take（たけ）｜山梨の小さなお店のホームページ制作</title>
+<meta name="description" content="山梨の小さなお店の魅力を、もっと多くの人に。飲食店・美容室・整骨院など、伝わるホームページを制作します。">
+<link rel="preload" as="image" href="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Shippori+Mincho:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light only;
-    --white: #ffffff;
-    --paper: #f7f7f5;
-    --ink: #1e1f21;
-    --ink-soft: #5b5d61;
-    --line: #d9d9d6;
-    --accent: #4f7f9f;
-    --mincho: "Shippori Mincho", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif CJK JP", serif;
-    --serif-en: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
-    --gothic: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "YuGothic", sans-serif;
-    --pad: clamp(20px, 6vw, 96px);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--white); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--white);
-    color: var(--ink);
-    font-family: var(--gothic);
-    font-size: 15px;
-    line-height: 2;
-    letter-spacing: .06em;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  a { color: inherit; text-decoration: none; }
-  .en { font-family: var(--serif-en); font-style: italic; letter-spacing: .04em; }
-  .mincho { font-family: var(--mincho); font-weight: 500; }
-  .tate { writing-mode: vertical-rl; text-orientation: mixed; }
+/*
+VOICE: 静かで上品、余白多め。カンプの再現。
+IDEA: 山梨の朝の光が差し込む作業机。
+PICTURE: カンプの写真（ノートPC・富士山・業種サムネ・スマホ・花瓶）。
+COLOUR/TYPE: 白〜生成り、墨色#222、金茶#c2a27a。Shippori Mincho＋Allura。
+LAYOUT: 左右交互の写真＋テキスト、ふんわりフェードと波形。
+*/
+:root{--ink:#2b2b2b;--sub:#555;--gold:#bfa37c;--line:#e7dfd3;--dark:#1d1d1f;--step:#7a6f62;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 "Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.08em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
+.script{font-family:"Allura",cursive;color:var(--gold);font-size:clamp(28px,3vw,40px);line-height:1;letter-spacing:0;display:block;opacity:.85}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:.14em;line-height:1.4;margin:.25em 0 .7em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid #bdb5aa;border-radius:4px;padding:8px 22px;font-size:13px;background:#fff;transition:.25s}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn svg{width:16px}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:#fff;border-radius:999px;font-size:13px;letter-spacing:.06em;transition:.25s}
+.pill:hover{background:#3a3a3c}
+.pill svg{flex:none}
 
-  /* ---------- header ---------- */
-  .header {
-    position: fixed; inset: 0 0 auto 0; z-index: 50;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px var(--pad);
-    background: rgba(255,255,255,.88);
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-    transition: border-color .4s;
-  }
-  .header.scrolled { border-bottom-color: var(--line); }
-  .logo { display: flex; align-items: baseline; gap: 12px; }
-  .logo b { font-family: var(--serif-en); font-style: italic; font-weight: 500; font-size: 26px; letter-spacing: .02em; }
-  .logo span { font-size: 12px; color: var(--ink-soft); }
-  .header-dm {
-    font-size: 12px; letter-spacing: .1em;
-    border-bottom: 1px solid var(--ink); padding-bottom: 2px;
-  }
+/* header */
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px max(5vw,20px)}
+.logo{font-family:"Allura",cursive;font-size:clamp(48px,5.4vw,72px);line-height:1;letter-spacing:0;color:#1a1a1a}
+nav{display:flex;align-items:center;gap:clamp(18px,3vw,44px);font-size:13px}
+nav a:not(.pill){position:relative}
+nav a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transition:.3s}
+nav a:not(.pill):hover::after{transform:scaleX(1)}
+nav .pill{padding:10px 22px}
+.menu{display:none;background:none;border:0;width:44px;height:44px;padding:10px;cursor:pointer}
+.menu span{display:block;height:1px;background:var(--ink);margin:7px 0}
 
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    padding: 110px var(--pad) 90px;
-    min-height: 100svh;
-  }
-  .hero-collage { position: relative; width: 100%; }
-  .hero-main {
-    width: 80%; margin-left: auto;
-    aspect-ratio: 16 / 10;
-    border-radius: 0 0 0 46% / 0 0 0 60%;
-    overflow: hidden;
-    background: var(--paper);
-  }
-  .hero-sub {
-    position: absolute; left: 4%; bottom: -16%;
-    width: 26%; aspect-ratio: 3 / 4;
-    overflow: hidden;
-    border: 6px solid var(--white);
-    border-radius: 999px 999px 0 0;
-    background: var(--paper);
-  }
-  .hero-title {
-    position: absolute; left: 0; top: 18%;
-    font-family: var(--mincho); font-weight: 500;
-    font-size: clamp(30px, 5.6vw, 84px);
-    line-height: 1.55; letter-spacing: .08em;
-  }
-  .hero-title span {
-    display: inline-block;
-    background: var(--white);
-    padding: 0 .28em 0 0;
-  }
-  .hero-tate {
-    position: absolute; right: calc(var(--pad) * -0.55); top: 4%;
-    font-family: var(--mincho);
-    font-size: clamp(12px, 1.2vw, 15px);
-    letter-spacing: .5em; color: var(--ink);
-    height: 70%;
-    background: var(--white); padding: 14px 4px;
-  }
-  .hero-tate::after {
-    content: ""; display: inline-block; width: 1px; height: 64px;
-    background: var(--ink); margin-top: 18px;
-  }
-  .hero-meta {
-    display: flex; justify-content: flex-end; align-items: flex-end; gap: 28px;
-    margin-top: 28px; padding-left: 34%;
-  }
-  .hero-meta p { font-size: 13px; color: var(--ink-soft); line-height: 1.9; }
-  .hero-name { text-align: right; white-space: nowrap; }
-  .hero-name .en { display: block; font-size: 13px; color: var(--ink-soft); }
-  .hero-name b { font-family: var(--serif-en); font-style: italic; font-weight: 500; font-size: clamp(34px, 4vw, 56px); line-height: 1; }
-  .hero-nav {
-    position: absolute; left: var(--pad); bottom: 28px;
-    display: flex; gap: 22px;
-  }
-  .hero-nav a {
-    writing-mode: vertical-rl; font-family: var(--mincho);
-    font-size: 13px; letter-spacing: .3em;
-    padding-top: 10px; border-top: 1px solid var(--ink);
-    transition: color .3s;
-  }
-  .hero-nav a:hover { color: var(--accent); }
-  .scroll {
-    position: absolute; right: var(--pad); bottom: 0;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-    font-size: 12px;
-  }
-  .scroll i { display: block; width: 1px; height: 70px; background: linear-gradient(var(--ink) 50%, var(--line) 50%); background-size: 100% 200%; animation: drip 2.4s infinite; }
-  @keyframes drip { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+/* hero */
+.hero{position:relative;height:clamp(520px,57vw,820px);background:url(img/hero.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(40px,6vw,80px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C 360 70, 900 -10, 1440 40 L1440 80 L0 80 Z' fill='%23fff'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.hero-copy{position:absolute;left:max(5.5vw,20px);top:36%;padding-left:clamp(18px,3.6vw,52px);border-left:1px solid #9c958c;z-index:2}
+.hero h1{font-weight:500;font-size:clamp(26px,3.9vw,56px);line-height:1.65;letter-spacing:.14em;margin:0 0 .8em}
+.hero-copy p{font-size:clamp(13px,1.2vw,17px);line-height:2}
 
-  /* ---------- common section ---------- */
-  section.block {
-    padding: clamp(90px, 12vw, 170px) var(--pad);
-    position: relative;
-  }
-  .sec-head {
-    display: flex; align-items: baseline; gap: 18px;
-    border-top: 1px solid var(--ink);
-    padding-top: 16px; margin-bottom: clamp(44px, 6vw, 80px);
-  }
-  .sec-head .num { font-family: var(--serif-en); font-style: italic; font-size: 14px; }
-  .sec-head .label { font-family: var(--serif-en); font-style: italic; font-size: clamp(28px, 3.4vw, 44px); line-height: 1; }
-  .sec-head .ja { margin-left: auto; font-size: 12px; color: var(--ink-soft); letter-spacing: .2em; }
-  .lead {
-    font-family: var(--mincho); font-weight: 500;
-    font-size: clamp(22px, 2.8vw, 38px);
-    line-height: 1.8; letter-spacing: .1em;
-  }
-  .accent { color: var(--accent); }
+/* about */
+.about{display:grid;grid-template-columns:52% 1fr;align-items:center;margin-top:-1px}
+.about-img{height:clamp(300px,40vw,590px);background:url(img/about.jpg) center/cover;-webkit-mask:linear-gradient(90deg,#000 62%,transparent 100%),linear-gradient(0deg,transparent,#000 8%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 62%,transparent 100%);border-radius:0 0 0 0}
+.about-txt{padding:40px max(5vw,20px) 40px 2vw}
+.about-txt p{font-size:clamp(13px,1.05vw,15px);line-height:2.1}
+.about-txt p+p{margin-top:1.6em}
 
-  /* ---------- about ---------- */
-  .about-grid {
-    display: grid; grid-template-columns: auto 1fr minmax(0, .72fr); gap: clamp(24px, 4vw, 64px);
-  }
-  #about .lead { font-size: clamp(22px, 2.4vw, 32px); }
-  .about-photos { position: relative; padding-bottom: 46%; margin-top: 8px; }
-  .about-photos .a1 { width: 80%; margin-left: auto; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0 0 0 140px; }
-  .about-photos .a2 {
-    position: absolute; left: 0; bottom: 0; width: 56%; aspect-ratio: 3 / 4;
-    overflow: hidden; border: 6px solid var(--white); border-radius: 999px 999px 0 0;
-  }
-  .about-photos .cap {
-    position: absolute; left: 4%; top: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
+/* service */
+.service{text-align:center;padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(30px,4vw,60px)}
+.lead{font-size:13px;color:var(--sub)}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.1vw,16px);margin-top:clamp(24px,3vw,44px)}
+.grid6 figure{margin:0}
+.grid6 img{width:100%;aspect-ratio:108/84;object-fit:cover;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .4s}
+.grid6 figure:hover img{transform:translateY(-4px)}
+.grid6 figcaption{margin-top:1.2em;font-size:14px}
 
-  /* ---------- gallery strip ---------- */
-  .gallery {
-    position: relative; isolation: isolate;
-    display: flex; align-items: flex-start; gap: 2%;
-    padding: 0 var(--pad) clamp(80px, 10vw, 150px);
-  }
-  .gallery .g { flex: none; overflow: hidden; background: var(--paper); }
-  .gallery .g1 { width: 26%; aspect-ratio: 3 / 4; margin-top: 10%; border-radius: 0 0 0 38% / 0 0 0 28%; }
-  .gallery .g2 { width: 18%; aspect-ratio: 2 / 3; border-radius: 999px 999px 0 0; }
-  .gallery .g3 { width: 30%; aspect-ratio: 4 / 3; margin-top: 16%; }
-  .gallery .g4 { width: 18%; aspect-ratio: 1; margin-top: 4%; border-radius: 50%; }
-  .gallery .g-cap {
-    position: absolute; right: calc(var(--pad) * .35); top: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
-  .gallery .g-line {
-    position: absolute; left: var(--pad); right: var(--pad); top: 34%; z-index: -1;
-    height: 1px; background: var(--line);
-  }
-  .gallery .g:nth-child(2) { transition-delay: .12s; }
-  .gallery .g:nth-child(3) { transition-delay: .24s; }
-  .gallery .g:nth-child(4) { transition-delay: .36s; }
-  .about-tate {
-    font-family: var(--mincho); font-size: clamp(20px, 2.4vw, 30px);
-    letter-spacing: .35em; line-height: 1.9;
-  }
-  .about-body p { max-width: 36em; margin-top: 28px; color: var(--ink); }
-  .points { list-style: none; margin-top: 56px; border-top: 1px solid var(--line); }
-  .points li {
-    display: grid; grid-template-columns: 56px 1fr; gap: 12px;
-    padding: 22px 0; border-bottom: 1px solid var(--line);
-  }
-  .points .en { font-size: 18px; color: var(--accent); line-height: 1.6; }
-  .points h3 { font-family: var(--mincho); font-weight: 500; font-size: 18px; letter-spacing: .1em; line-height: 1.7; }
-  .points p { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.8fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(30px,4vw,60px) max(4vw,20px) clamp(50px,7vw,100px);max-width:1240px;margin:0 auto}
+.price .desc{font-size:13px;color:var(--sub);line-height:2;margin-bottom:2.2em}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,30px)}
+.card{position:relative;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center;padding:clamp(24px,2.6vw,36px) 10px clamp(22px,2.4vw,34px);box-shadow:0 2px 10px rgba(120,100,70,.05)}
+.card.rec{border-color:#e3d2b6}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#c2a477;color:#fff;font-size:11px;padding:2px 18px;border-radius:999px;white-space:nowrap}
+.card h3{font-weight:500;font-size:14px;letter-spacing:.2em;margin:0 0 1em}
+.amt{white-space:nowrap;font-size:14px}
+.amt b{font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:.02em;margin:0 2px}
+.half{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.more{grid-column:1/-1;display:none;border-top:1px solid var(--line);padding-top:28px;margin-top:10px}
+.more.open{display:block}
+.more table{width:100%;border-collapse:collapse;font-size:13px}
+.more th,.more td{border-bottom:1px solid var(--line);padding:12px 8px;text-align:center;font-weight:400}
+.more th:first-child,.more td:first-child{text-align:left}
+.note{font-size:12px;color:#888;margin-top:12px}
 
-  /* ---------- works ---------- */
-  .works { background: var(--paper); }
-  .works-note { margin: calc(-1 * clamp(20px, 3vw, 44px)) 0 clamp(28px, 4vw, 44px); font-size: 12px; color: var(--ink-soft); letter-spacing: .08em; }
-  .tabs { display: flex; gap: clamp(18px, 4vw, 48px); border-bottom: 1px solid var(--line); margin-bottom: 56px; }
-  .tab {
-    appearance: none; background: none; border: 0; cursor: pointer;
-    font: inherit; color: var(--ink-soft);
-    padding: 10px 0 14px; position: relative;
-    display: flex; flex-direction: column; align-items: flex-start; line-height: 1.4;
-  }
-  .tab .en { font-size: 13px; }
-  .tab .mincho { font-size: clamp(16px, 1.8vw, 20px); letter-spacing: .12em; }
-  .tab::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s;
-  }
-  .tab[aria-selected="true"] { color: var(--ink); }
-  .tab[aria-selected="true"]::after { transform: scaleX(1); }
-  .panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; }
-  .panel[hidden] { display: none; }
-  .panel.show { animation: fade .7s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .collage { position: relative; padding-bottom: 18%; }
-  .collage .c1 { width: 82%; aspect-ratio: 4 / 3; overflow: hidden; }
-  .collage .c2 {
-    position: absolute; right: 0; bottom: 0; width: 44%; aspect-ratio: 3 / 4;
-    overflow: hidden; border: 6px solid var(--paper);
-  }
-  .collage.r .c1 { margin-left: auto; border-radius: 0 0 0 120px; }
-  .collage.r .c2 { left: 0; right: auto; border-radius: 999px 999px 0 0; }
-  .collage .cap {
-    position: absolute; left: 84%; top: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
-  .collage.r .cap { left: auto; right: 84%; }
-  .panel-text h3 { font-family: var(--mincho); font-weight: 500; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.7; letter-spacing: .1em; }
-  .panel-text > p { margin-top: 22px; }
-  .panel-text ul { list-style: none; margin-top: 28px; border-top: 1px solid var(--line); }
-  .panel-text li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; gap: 14px; }
-  .panel-text li::before { content: "—"; color: var(--accent); }
+/* campaign */
+.camp{grid-column:2;position:relative;border:1px solid #e3d2b6;background:#fdfaf5;border-radius:4px;padding:clamp(22px,2.6vw,34px) clamp(20px,3vw,40px)}
+.camp .script{font-size:clamp(24px,2.4vw,32px)}
+.camp h3{font-weight:500;font-size:clamp(17px,1.6vw,21px);letter-spacing:.14em;margin:.2em 0 .8em}
+.camp ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.9}
+.camp li{position:relative;padding-left:1.4em}
+.camp li+li{margin-top:.6em}
+.camp li::before{content:"";position:absolute;left:.2em;top:.75em;width:7px;height:7px;border-radius:50%;background:#c2a477}
+.camp b{font-weight:600}
+.nw{white-space:nowrap}
+.camp-note{margin-top:1.2em;padding-top:1em;border-top:1px solid #ecdfca;font-size:12.5px;color:var(--sub);line-height:1.9}
+.camp-note a{display:inline-block;margin-left:.6em;color:#9a7d52;border-bottom:1px solid currentColor;white-space:nowrap}
 
-  /* ---------- policy ---------- */
-  .policy-grid { display: grid; grid-template-columns: auto 1fr minmax(0, .8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-  .policy-tate { font-family: var(--mincho); font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .35em; line-height: 1.9; }
-  .policy-body .points { margin-top: 0; }
-  .policy-photo { position: relative; margin-top: 8px; }
-  .policy-photo .p1 { width: 88%; margin-left: auto; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 0 0; }
-  .policy-photo .cap {
-    position: absolute; left: 0; top: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
+/* options */
+.options{padding-top:clamp(10px,2vw,30px);padding-bottom:clamp(50px,7vw,100px);text-align:center}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,60px);margin-top:clamp(24px,3vw,44px);text-align:left}
+.opt h3{font-weight:500;font-size:15px;letter-spacing:.14em;margin:0;padding-bottom:12px;border-bottom:1px solid #9c958c}
+.opt h3 span{font-size:12px;color:var(--sub);letter-spacing:.06em}
+.opt table{width:100%;border-collapse:collapse;font-size:13.5px}
+.opt td{padding:13px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.opt td.p{text-align:right;white-space:nowrap;padding-left:16px}
+.opt-note{margin-top:clamp(24px,3vw,40px);font-size:14px;line-height:2}
+.opt-note strong{font-weight:600}
 
-  /* ---------- record ---------- */
-  .record-wrap { display: grid; grid-template-columns: auto 1fr minmax(0, .42fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
-  .record-tate { font-family: var(--mincho); font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .35em; line-height: 1.9; }
-  #record .lead { font-size: clamp(22px, 2.4vw, 32px); }
-  .record-body p { max-width: 36em; margin-top: 28px; }
-  .record-frame { position: relative; isolation: isolate; margin-top: 8px; }
-  .record-frame .f-arch {
-    position: relative; aspect-ratio: 3 / 4;
-    border: 1px dashed var(--ink-soft); border-radius: 999px 999px 0 0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .record-frame .f-arch::before {
-    content: ""; position: absolute; inset: 22px -14px -18px 14px; z-index: -1;
-    background: var(--paper); border-radius: 999px 999px 0 0;
-  }
-  .record-frame .f-arch span { font-family: var(--mincho); font-size: clamp(13px, 1.3vw, 16px); letter-spacing: .4em; color: var(--ink-soft); }
-  .record-frame .cap {
-    position: absolute; left: -26px; bottom: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
+/* feature */
+.feature{display:grid;grid-template-columns:61% 1fr;align-items:center}
+.feature-img{height:clamp(240px,24.5vw,360px);background:url(img/feature.jpg) center/cover;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+.feature-txt{padding:30px max(5vw,20px) 30px 0}
+.feature-txt p{font-size:clamp(13px,1.05vw,15px);line-height:2.1}
+.feature-txt hr{width:54px;border:0;border-top:1px solid #c9c2b8;margin:2.2em 0 0}
 
-  /* ---------- flow ---------- */
-  .flow { background: var(--paper); }
-  .flow-wrap { display: grid; grid-template-columns: 1fr minmax(0, .36fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
-  .flow-photo { position: relative; margin-top: 8px; }
-  .flow-photo::before {
-    content: ""; position: absolute; inset: 22px -14px -18px 14px;
-    border: 1px solid var(--line); border-radius: 999px 999px 0 0;
-  }
-  .flow-photo .f1 { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 0 0; }
-  .flow-photo .cap {
-    position: absolute; left: -26px; bottom: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
-  .flow-list { list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-  .flow-list li {
-    padding: 34px clamp(14px, 2vw, 30px) 40px 0;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-  }
-  .flow-list li:not(:nth-child(3n+1)) { padding-left: clamp(14px, 2vw, 30px); border-left: 1px solid var(--line); }
-  .flow-list .en { font-size: 34px; line-height: 1; color: var(--accent); }
-  .flow-list .step { display: block; margin-top: 6px; font-family: var(--serif-en); font-style: italic; font-size: 13px; color: var(--ink-soft); }
-  .flow-list h3 { margin-top: 16px; font-family: var(--mincho); font-weight: 500; font-size: 19px; letter-spacing: .12em; line-height: 1.6; }
-  .flow-list p { margin-top: 10px; font-size: 14px; color: var(--ink-soft); line-height: 1.9; }
+/* flow */
+.flow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2.8fr);gap:30px;padding:clamp(40px,5vw,70px) max(4vw,20px) clamp(50px,7vw,100px);max-width:1240px;margin:0 auto}
+.steps{display:flex;align-items:flex-start;justify-content:space-between;padding-top:clamp(20px,3vw,50px);list-style:none;margin:0}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;flex:none;width:8em}
+.steps .n{width:26px;height:26px;border-radius:50%;background:var(--step);color:#fff;font-size:13px;display:grid;place-items:center;letter-spacing:0}
+.steps svg{width:24px;height:24px;stroke:#444;fill:none;stroke-width:1.4}
+.steps .dash{flex:1;height:1px;background:#bbb;margin-top:13px;max-width:70px;width:auto}
 
-  /* ---------- price ---------- */
-  .price { background: var(--paper); }
-  .price-wrap { display: grid; grid-template-columns: auto 1fr minmax(0, .36fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
-  .price-tate { font-family: var(--mincho); font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .35em; line-height: 1.9; }
-  #price .lead { font-size: clamp(22px, 2.4vw, 32px); }
-  .price-body > p { max-width: 36em; margin-top: 28px; }
-  .sub-head { display: flex; align-items: baseline; gap: 14px; margin: 64px 0 18px; }
-  .sub-head .en { font-size: 15px; color: var(--accent); }
-  .sub-head h3 { font-family: var(--mincho); font-weight: 500; font-size: clamp(17px, 1.8vw, 20px); letter-spacing: .12em; }
-  .plans { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-  .plans li { padding: 30px clamp(14px, 2vw, 28px) 34px; border-bottom: 1px solid var(--line); position: relative; }
-  .plans li:first-child { padding-left: 0; }
-  .plans li + li { border-left: 1px solid var(--line); }
-  .plans li.pick { border-top: 1px solid var(--accent); margin-top: -1px; }
-  .plans .en { display: block; font-size: 14px; color: var(--ink-soft); line-height: 1.4; }
-  .plans h4 { margin-top: 6px; font-family: var(--mincho); font-weight: 500; font-size: 19px; letter-spacing: .12em; line-height: 1.6; }
-  .plans .tag {
-    display: inline-block; margin-left: 10px; padding: 0 8px; vertical-align: 3px;
-    border: 1px solid var(--accent); color: var(--accent);
-    font-family: var(--gothic); font-size: 11px; letter-spacing: .12em; line-height: 1.8;
-  }
-  .plans .yen { margin-top: 14px; font-family: var(--mincho); font-size: 14px; letter-spacing: .08em; }
-  .plans .yen b { font-family: var(--serif-en); font-style: italic; font-weight: 500; font-size: clamp(30px, 3vw, 40px); letter-spacing: .02em; line-height: 1; margin: 0 2px; }
-  .plans ul { list-style: none; margin-top: 18px; }
-  .plans ul li { padding: 6px 0; border: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.8; display: flex; gap: 10px; }
-  .plans ul li::before { content: "—"; color: var(--accent); flex: none; }
-  .care { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); }
-  .care li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; display: flex; gap: 14px; }
-  .care li::before { content: "—"; color: var(--accent); flex: none; }
-  .care small { display: block; font-size: 12px; color: var(--ink-soft); line-height: 1.8; }
-  .price-note { list-style: none; margin-top: 40px; padding-left: 18px; border-left: 1px solid var(--accent); }
-  .price-note li { font-size: 13px; color: var(--ink-soft); line-height: 1.9; }
-  .price-note li + li { margin-top: 6px; }
-  .price-photos { position: relative; padding-bottom: 40%; margin-top: 8px; }
-  .price-photos .p1 { width: 86%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 0 0; }
-  .price-photos .p2 {
-    position: absolute; right: 0; bottom: 0; width: 58%; aspect-ratio: 1;
-    overflow: hidden; border: 6px solid var(--paper); border-radius: 50%;
-  }
-  .price-photos .cap {
-    position: absolute; right: 0; top: 0;
-    font-family: var(--serif-en); font-style: italic; font-size: 12px; color: var(--ink-soft);
-    writing-mode: vertical-rl; letter-spacing: .2em;
-  }
+/* faq */
+.faq{display:grid;grid-template-columns:42% 1fr;align-items:center;padding:clamp(20px,3vw,40px) 0 clamp(40px,6vw,90px)}
+.faq-txt{padding-left:max(4vw,20px);padding-right:20px}
+.faq-txt p{font-size:13px;color:var(--sub);margin-bottom:2.2em;line-height:2}
+.faq-img{height:clamp(240px,24vw,350px);background:url(img/faq.jpg) center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.qa{grid-column:1/-1;display:none;max-width:860px;margin:30px max(4vw,20px) 0}
+.qa.open{display:block}
+.qa details{border-bottom:1px solid var(--line);padding:16px 0}
+.qa summary{cursor:pointer;list-style:none;display:flex;gap:14px;font-size:15px}
+.qa summary::before{content:"Q";font-family:"Allura",cursive;color:var(--gold);font-size:24px;line-height:1}
+.qa details p{padding:10px 0 0 30px;font-size:13.5px;color:var(--sub)}
 
-  /* ---------- faq ---------- */
-  .faq-list { border-top: 1px solid var(--line); max-width: 920px; }
-  details { border-bottom: 1px solid var(--line); }
-  summary {
-    list-style: none; cursor: pointer;
-    display: grid; grid-template-columns: 40px 1fr 20px; align-items: center; gap: 10px;
-    padding: 24px 0;
-    font-family: var(--mincho); font-weight: 500; font-size: clamp(16px, 1.7vw, 19px); letter-spacing: .08em; line-height: 1.7;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary .en { font-size: 20px; color: var(--accent); }
-  summary .pm { position: relative; width: 14px; height: 14px; justify-self: end; }
-  summary .pm::before, summary .pm::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--ink); transition: transform .4s; }
-  summary .pm::after { transform: rotate(90deg); }
-  details[open] summary .pm::after { transform: rotate(0); }
-  .answer { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 0 30px 28px 0; }
-  .answer .en { font-size: 20px; color: var(--ink-soft); line-height: 1.5; }
-  .answer p { font-size: 14px; }
+/* cta */
+.cta{position:relative;text-align:center;padding:clamp(50px,6vw,90px) 20px;background:url(img/cta.jpg) center/cover}
+.cta p{font-size:clamp(15px,1.4vw,19px);letter-spacing:.16em;margin-bottom:1.2em}
+.cta .pill{font-size:clamp(14px,1.3vw,17px);padding:16px clamp(34px,3.6vw,56px)}
+.cta small{display:block;margin-top:1.4em;color:#fff;font-size:13px;letter-spacing:.06em;text-shadow:0 1px 4px rgba(60,60,90,.4)}
 
-  /* ---------- cta ---------- */
-  .cta { padding: clamp(100px, 14vw, 200px) var(--pad) clamp(80px, 10vw, 140px); position: relative; overflow: hidden; }
-  .cta-inner { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 6vw, 100px); align-items: start; }
-  .cta-tate { font-family: var(--mincho); font-size: clamp(14px, 1.4vw, 17px); letter-spacing: .5em; color: var(--ink-soft); }
-  .cta h2 { font-family: var(--mincho); font-weight: 500; font-size: clamp(28px, 5vw, 68px); line-height: 1.6; letter-spacing: .08em; }
-  .cta p { margin-top: 28px; max-width: 34em; }
-  .cta .dm-example { margin-top: 32px; padding: 4px 0 4px 18px; border-left: 1px solid var(--accent); font-size: 14px; color: var(--ink-soft); line-height: 1.9; }
-  .dm-example .msg { font-family: var(--mincho); font-size: clamp(17px, 1.8vw, 20px); color: var(--ink); letter-spacing: .08em; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 22px;
-    margin-top: 44px; padding: 20px 6px 16px 0;
-    border-bottom: 1px solid var(--ink);
-    font-size: 15px; letter-spacing: .12em;
-  }
-  .btn .en { font-size: 22px; }
-  .btn .arrow { display: inline-block; width: 48px; height: 1px; background: var(--ink); position: relative; transition: width .4s; }
-  .btn .arrow::after { content: ""; position: absolute; right: 0; top: -4px; width: 9px; height: 1px; background: var(--ink); transform: rotate(35deg); transform-origin: right; }
-  .btn:hover .arrow { width: 72px; }
-  .btn:hover { color: var(--accent); border-color: var(--accent); }
-  .cta-bg {
-    position: absolute; right: -2vw; bottom: -0.18em; z-index: -1;
-    font-family: var(--serif-en); font-style: italic; font-size: clamp(90px, 20vw, 320px);
-    line-height: 1; color: #f0f0ee; pointer-events: none; white-space: nowrap;
-  }
-  .footer {
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
-    padding: 34px var(--pad); border-top: 1px solid var(--line);
-    font-size: 12px; color: var(--ink-soft);
-  }
-  .footer b { font-family: var(--serif-en); font-style: italic; font-weight: 500; font-size: 26px; color: var(--ink); display: block; line-height: 1.2; }
+/* footer */
+footer{display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding:clamp(36px,4vw,56px) max(4vw,20px)}
+footer .logo{font-size:clamp(52px,6vw,84px)}
+footer .tag{border-left:1px solid #555;padding:8px 0 8px clamp(20px,3vw,48px);font-size:13px;flex:1}
+footer .ig svg{width:28px;height:28px}
+.copy{text-align:center;font-size:11px;color:#999;padding:0 0 24px}
 
-  /* ---------- reveal ---------- */
-  .js .rv { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s ease; }
-  .js .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .js .rv { opacity: 1; transform: none; transition: none; }
-    .scroll i { animation: none; }
-    html { scroll-behavior: auto; }
-  }
+/* reveal */
+.fab{display:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-  /* ---------- small screens: same layout, scaled ---------- */
-  @media (max-width: 760px) {
-    body { font-size: 14px; }
-    .logo span { display: none; }
-    .hero { padding-top: 92px; padding-bottom: 150px; min-height: auto; }
-    .hero-main { width: 84%; aspect-ratio: 4 / 5; border-radius: 0 0 0 60% / 0 0 0 40%; }
-    .hero-sub { width: 34%; bottom: -10%; left: 0; border-width: 4px; }
-    .hero-title { top: 12%; font-size: clamp(25px, 7.4vw, 40px); line-height: 1.6; }
-    .hero-tate { right: -6px; font-size: 11px; letter-spacing: .4em; }
-    .hero-tate::after { height: 40px; }
-    .hero-meta { padding-left: 38%; margin-top: 18px; flex-direction: column; align-items: flex-end; gap: 10px; }
-    .hero-meta p { font-size: 12px; text-align: right; }
-    .hero-nav { gap: 14px; bottom: 20px; }
-    .hero-nav a { font-size: 12px; }
-    .scroll { display: none; }
-    .sec-head .ja { display: none; }
-    .about-grid, .cta-inner { gap: 18px; }
-    .about-grid, .policy-grid { grid-template-columns: 1fr; }
-    .cta-inner { grid-template-columns: 1fr; }
-    .about-tate, .record-tate, .price-tate, .cta-tate, .policy-tate { writing-mode: horizontal-tb; font-size: 14px; letter-spacing: .28em; line-height: 1.8; color: var(--ink-soft); }
-    .policy-photo { grid-column: 1 / -1; width: 88%; margin: 36px 0 0 auto; }
-    .about-photos { grid-column: 1 / -1; width: 88%; margin: 36px 0 0 auto; }
-    .about-photos .a1 { border-radius: 0 0 0 80px; }
-    .about-photos .a2 { border-width: 4px; }
-    .gallery .g-cap { font-size: 10px; right: 4px; }
-    .record-wrap { grid-template-columns: 1fr; gap: 18px; }
-    .record-frame { grid-column: 1 / -1; width: 52%; margin: 36px 14px 0 auto; }
-    .flow-wrap { grid-template-columns: 1fr; }
-    .flow-photo { order: -1; width: 52%; margin: 0 14px 44px auto; }
-    .points li { grid-template-columns: 30px 1fr; gap: 8px; }
-    .panel { grid-template-columns: 1fr; }
-    .collage .c2 { border-width: 4px; }
-    .collage.r .c1 { border-radius: 0 0 0 70px; }
-    .flow-list { grid-template-columns: repeat(2, 1fr); }
-    .flow-list li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
-    .flow-list li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
-    .flow-list .en { font-size: 28px; }
-    .flow-list h3 { font-size: 16px; }
-    .flow-list p { font-size: 13px; }
-    .price-wrap { grid-template-columns: 1fr; gap: 18px; }
-    .price-photos { grid-column: 1 / -1; grid-row: 1; width: 52%; margin: 0 14px 20px auto; padding-bottom: 30%; }
-    .price-photos .p2 { border-width: 4px; }
-    .sub-head { margin-top: 48px; }
-    .plans { grid-template-columns: 1fr; }
-    .plans li { padding: 24px 0 26px; }
-    .plans li + li { border-left: 0; }
-    .plans ul li { padding: 4px 0; font-size: 13px; }
-    .care { grid-template-columns: 1fr; }
-    .care li { font-size: 13px; }
-    summary, .answer { grid-template-columns: 30px 1fr 16px; }
-    .answer { grid-template-columns: 30px 1fr; padding-right: 0; }
-  }
+/* tablet & phone */
+@media (max-width:860px){
+  nav a:not(.pill){display:none}
+  .grid6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .price,.flow{grid-template-columns:1fr}
+  .camp{grid-column:1}
+}
+@media (max-width:600px){
+  body{font-size:14px}
+  header{padding:12px 16px}
+  .logo{font-size:46px}
+  nav .pill{padding:0 16px;height:40px;font-size:12px}
+  h2{font-size:23px;margin-bottom:.6em}
+  .script{font-size:30px}
+  /* hero: 上は文字、下にノートPC */
+  .hero{height:auto;min-height:600px;background:linear-gradient(180deg,#f7f5f1 34%,rgba(247,245,241,.6) 50%,rgba(247,245,241,0) 62%),url(img/hero.jpg) 90% 100%/auto 66% no-repeat,#f7f5f1}
+  .hero-copy{position:relative;top:auto;left:auto;margin:0 20px;padding:118px 0 0 16px;border-left:0}
+  .hero-copy::before{content:"";position:absolute;left:0;top:124px;bottom:6px;width:1px;background:#9c958c}
+  .hero h1{font-size:clamp(19px,5.7vw,26px);letter-spacing:.04em;line-height:1.7;margin-bottom:.7em}
+  .hero-copy p{font-size:13.5px}
+  /* 写真＋テキスト系は写真を上に */
+  .about,.feature,.faq{grid-template-columns:1fr}
+  .about-img,.feature-img,.faq-img{height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(0deg,transparent,#000 28%);mask:linear-gradient(0deg,transparent,#000 28%)}
+  .about-img{background-position:40% center}
+  .feature-img{aspect-ratio:16/10;background-position:30% center}
+  .faq-img{order:-1;aspect-ratio:16/10;background-position:65% center}
+  .about-txt,.feature-txt,.faq-txt{padding:0 24px}
+  .about-txt{margin-top:-24px;position:relative}
+  .about-txt p,.feature-txt p{font-size:13.5px;line-height:2;letter-spacing:.03em}
+  .feature-txt hr{margin-top:1.6em}
+  /* service */
+  .service{padding-top:56px;padding-bottom:24px}
+  .lead{font-size:12px;line-height:1.9;letter-spacing:.02em}
+  .grid6{gap:14px 8px;margin-top:24px}
+  .grid6 img{aspect-ratio:4/3;height:auto;border-radius:4px}
+  .grid6 figcaption{margin-top:.5em;font-size:12.5px}
+  /* price: 1列のコンパクトなリスト */
+  .price{padding:40px 24px 56px;row-gap:0}
+  .price>div:first-child{display:contents}
+  .price .desc{margin-bottom:1.6em}
+  .cards{order:1;grid-template-columns:1fr;gap:16px}
+  .card{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:20px 20px 18px;column-gap:10px}
+  .card h3{grid-row:1/3;margin:0;font-size:14px;letter-spacing:.14em}
+  .card .amt{text-align:right}
+  .card .amt b{font-size:24px}
+  .card .half{grid-column:2;text-align:right;font-size:11.5px}
+  .card.rec{background:#fdfaf5;box-shadow:0 4px 16px rgba(160,130,80,.12)}
+  .badge{left:16px;transform:none;top:-11px}
+  .camp{order:2;margin-top:24px;padding:22px 20px}
+  .camp ul{font-size:13.5px}
+  .camp-note a{display:table;margin:.5em 0 0}
+  .price .btn{order:3;justify-self:start;margin-top:24px}
+  .more{order:4;margin-top:24px}
+  .more table{font-size:11.5px}
+  .more th,.more td{padding:10px 4px}
+  /* options */
+  .options{padding-bottom:56px}
+  .opt-grid{grid-template-columns:1fr;gap:32px}
+  .opt table{font-size:12.5px}
+  .opt td{padding:11px 2px}
+  .opt td.p{padding-left:10px}
+  .opt-note{font-size:13px;text-align:left}
+  /* flow: 線でつないだ4ステップ */
+  .flow{padding:48px 24px 56px;gap:0}
+  .steps{position:relative;padding-top:18px}
+  .steps::before{content:"";position:absolute;top:31px;left:12.5%;right:12.5%;height:1px;background:#ccc}
+  .steps li{width:25%;font-size:12px;white-space:nowrap;letter-spacing:0;position:relative}
+  .steps .n{box-shadow:0 0 0 6px #fff}
+  .steps .dash{display:none}
+  /* faq */
+  .faq{padding:24px 0 56px}
+  .faq-txt{margin-top:-16px;position:relative}
+  .faq-txt p br{display:none}
+  .faq-txt p{margin-bottom:1.6em}
+  .qa{margin:24px 24px 0}
+  .qa summary{font-size:14px}
+  .btn{min-height:44px;padding:0 22px}
+  /* cta */
+  .cta{padding:56px 20px 64px;background-position:30% center}
+  .cta p{font-size:15px}
+  .cta .pill{padding:16px 36px}
+  /* footer */
+  footer{flex-direction:column;text-align:center;gap:10px;padding:40px 24px 20px}
+  footer .tag{border:0;padding:0;font-size:12px}
+  footer .ig{margin-top:8px}
+  /* 追従DMボタン */
+  .fab{display:inline-flex;position:fixed;z-index:20;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,120px);padding:14px 28px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .35s ease;white-space:nowrap}
+  .fab.show{transform:translate(-50%,0)}
+}
 </style>
 </head>
 <body>
 
-<header class="header" id="header">
-  <a href="#top" class="logo"><b>Take</b><span class="en">web design for local shops, Yamanashi</span></a>
-  <a class="header-dm" href="https://ig.me/m/take_yamanashi_site_" target="_blank" rel="noopener">DMで相談する</a>
+<header>
+  <a href="#top" class="logo" aria-label="Take トップへ">Take</a>
+  <nav>
+    <a href="#service">サービス</a>
+    <a href="#price">料金プラン</a>
+    <a href="#flow">制作の流れ</a>
+    <a href="#faq">よくある質問</a>
+    <a class="pill dm" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>DMで相談する</a>
+  </nav>
 </header>
 
 <main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-collage">
-      <div class="hero-main rv">
-        <img src="images/fuji.jpg" alt="桜と富士山">
-      </div>
-      <div class="hero-sub rv">
-        <img src="images/restaurant.jpg" alt="お店のテーブルと料理" style="object-position: 52% 50%;">
-      </div>
-      <h1 class="hero-title rv">
-        <span>サイトのないお店の</span><br>
-        <span>ホームページを</span><br>
-        <span>1から作ります。</span>
-      </h1>
-      <p class="hero-tate tate">山梨の個人店のための、ウェブデザイン</p>
-    </div>
-
-    <div class="hero-meta rv">
-      <p>テンプレートは使いません。<br>お店ごとに、ひとつずつ。</p>
-      <div class="hero-name">
-        <span class="en">Website design by</span>
-        <b>Take</b>
-      </div>
-    </div>
-
-    <nav class="hero-nav" aria-label="ページ内メニュー">
-      <a href="#about">わたし</a>
-      <a href="#works">作れるもの</a>
-      <a href="#policy">方針</a>
-      <a href="#record">実績</a>
-      <a href="#flow">流れ</a>
-      <a href="#price">料金</a>
-      <a href="#faq">質問</a>
-    </nav>
-    <div class="scroll"><span class="en">scroll</span><i></i></div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="block" id="about">
-    <div class="sec-head rv"><span class="num">01</span><span class="label">About</span><span class="ja">Takeについて</span></div>
-    <div class="about-grid">
-      <p class="about-tate tate rv">山梨の個人店<br>専門です。</p>
-      <div class="about-body">
-        <p class="lead rv">山梨の個人店専門の<br>サイト制作者／ウェブデザイナー、<br><span class="accent">Take</span>です。</p>
-        <p class="rv">公式サイトをまだ持っていない、山梨県内の個人経営のお店のホームページを作っています。飲食店、花屋、車屋、そのほかの個人店まで。山梨県全域に対応しています。</p>
-        <ul class="points">
-          <li class="rv"><span class="en">i.</span><div><h3>山梨の個人店専門</h3><p>山梨県全域の、公式サイトを持たない個人店のためのサイト制作です。</p></div></li>
-          <li class="rv"><span class="en">ii.</span><div><h3>テンプレートは使わない</h3><p>お店ごとに、1から個別にデザインして作ります。</p></div></li>
-          <li class="rv"><span class="en">iii.</span><div><h3>月額管理で、長く付き合う</h3><p>制作費で大きくいただくのではなく、月額の管理費で、公開後も長くお付き合いする形を考えています。</p></div></li>
-        </ul>
-      </div>
-      <div class="about-photos rv">
-        <div class="a1"><img src="images/design.jpg" alt="デザイン作業中のパソコンとタブレット" loading="lazy" decoding="async" style="object-position: 40% 30%;"></div>
-        <div class="a2"><img src="images/street.jpg" alt="古い町並み" loading="lazy" decoding="async" style="object-position: 58% 50%;"></div>
-        <span class="cap">local shops in Yamanashi</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALLERY -->
-  <div class="gallery" aria-hidden="true">
-    <span class="g-line"></span>
-    <div class="g g1 rv"><img src="images/restaurant.jpg" alt="" loading="lazy" decoding="async" style="object-position: 55% 50%;"></div>
-    <div class="g g2 rv"><img src="images/flowers.jpg" alt="" loading="lazy" decoding="async" style="object-position: 60% 50%;"></div>
-    <div class="g g3 rv"><img src="images/car.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="g g4 rv"><img src="images/ramen2.jpg" alt="" loading="lazy" decoding="async" style="object-position: 45% 60%;"></div>
-    <span class="g-cap">restaurants, flowers, cars</span>
+<section class="hero">
+  <div class="hero-copy">
+    <h1>あなたのお店に、<br>「伝わる」ホームページを。</h1>
+    <p>山梨の小さなお店の魅力を、<br>もっと多くの人に。</p>
   </div>
+</section>
 
-  <!-- WORKS -->
-  <section class="block works" id="works">
-    <div class="sec-head rv"><span class="num">02</span><span class="label">Works</span><span class="ja">作れるサイト</span></div>
-    <p class="works-note rv">※ 業種ごとの制作イメージです。実際の制作実績ではありません。</p>
-
-    <div class="tabs rv" role="tablist" aria-label="業種">
-      <button class="tab" role="tab" id="t-food" aria-controls="p-food" aria-selected="true"><span class="en">Restaurant</span><span class="mincho">飲食店</span></button>
-      <button class="tab" role="tab" id="t-flower" aria-controls="p-flower" aria-selected="false" tabindex="-1"><span class="en">Flower shop</span><span class="mincho">花屋</span></button>
-      <button class="tab" role="tab" id="t-car" aria-controls="p-car" aria-selected="false" tabindex="-1"><span class="en">Car shop</span><span class="mincho">車屋</span></button>
-    </div>
-
-    <div class="panel show" role="tabpanel" id="p-food" aria-labelledby="t-food">
-      <div class="collage">
-        <div class="c1"><img src="images/restaurant2.jpg" alt="飲食店の店内" loading="lazy" decoding="async"></div>
-        <div class="c2"><img src="images/food.jpg" alt="料理の一皿" loading="lazy" decoding="async" style="object-position: 52% 55%;"></div>
-        <span class="cap">for restaurants</span>
-      </div>
-      <div class="panel-text">
-        <h3>メニューと料理の写真を、<br>大きく載せます。</h3>
-        <p>料理の写真を大きく載せて、初めての人が迷わず来られるサイトにします。</p>
-        <ul>
-          <li>メニューとおすすめの一品</li>
-          <li>営業時間・定休日・地図</li>
-          <li>店主の想いや、こだわりの紹介</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-flower" aria-labelledby="t-flower" hidden>
-      <div class="collage r">
-        <div class="c1"><img src="images/flowers2.jpg" alt="花束" loading="lazy" decoding="async" style="object-position: 50% 45%;"></div>
-        <div class="c2"><img src="images/florist.jpg" alt="色とりどりのバラ" loading="lazy" decoding="async"></div>
-        <span class="cap">for flower shops</span>
-      </div>
-      <div class="panel-text">
-        <h3>季節の花の写真を、<br>明るく載せます。</h3>
-        <p>明るい色合いで、花の写真が見やすいサイトにします。</p>
-        <ul>
-          <li>季節の花やアレンジの写真</li>
-          <li>ギフト・ご注文の案内</li>
-          <li>営業時間とアクセス</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-car" aria-labelledby="t-car" hidden>
-      <div class="collage">
-        <div class="c1"><img src="images/car.jpg" alt="走る車" loading="lazy" decoding="async"></div>
-        <div class="c2"><img src="images/engine.jpg" alt="整備中のエンジン" loading="lazy" decoding="async" style="object-position: 48% 50%;"></div>
-        <span class="cap">for car shops</span>
-      </div>
-      <div class="panel-text">
-        <h3>お店とスタッフを、<br>紹介するページに。</h3>
-        <p>サービス内容とスタッフを紹介して、相談しやすいサイトにします。</p>
-        <ul>
-          <li>取り扱いやサービス内容の案内</li>
-          <li>お店とスタッフの紹介</li>
-          <li>営業時間・アクセス・相談の窓口</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- POLICY -->
-  <section class="block" id="policy">
-    <div class="sec-head rv"><span class="num">03</span><span class="label">Policy</span><span class="ja">サイトづくりで、決めていること</span></div>
-    <div class="policy-grid">
-      <p class="policy-tate tate rv">写真は大きく、<br>文章はふだんの言葉で。</p>
-      <div class="policy-body">
-        <ul class="points">
-          <li class="rv"><span class="en">i.</span><div><h3>写真は、大きく載せます</h3><p>人は、文字より先に写真を見て決めます。料理や花、商品の写真は小さくせず、画面いっぱいの大きさで載せます。</p></div></li>
-          <li class="rv"><span class="en">ii.</span><div><h3>テンプレートは使いません</h3><p>和食の店は静かに上品に、肉バルのような店は大胆に。店の空気に合わせて、1軒ずつデザインを組みます。</p></div></li>
-          <li class="rv"><span class="en">iii.</span><div><h3>文章は、ふだんの言葉で書きます</h3><p>かっこいい言い回しより、値段や営業時間がすぐ分かる書き方を選びます。店の人が自分で書いたような文章にします。</p></div></li>
-          <li class="rv"><span class="en">iv.</span><div><h3>写真がいらない所には、使いません</h3><p>車検やオイル交換のように写真で選ばないものは、見やすい料金表にまとめます。写真を載せる場所と、そうでない場所を分けます。</p></div></li>
-        </ul>
-      </div>
-      <div class="policy-photo rv">
-        <div class="p1"><img src="images/food.jpg" alt="料理の一皿" loading="lazy" decoding="async" style="object-position: 52% 55%;"></div>
-        <span class="cap">food photo</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECORD -->
-  <section class="block" id="record">
-    <div class="sec-head rv"><span class="num">04</span><span class="label">Record</span><span class="ja">実績について</span></div>
-    <div class="record-wrap">
-      <p class="record-tate tate rv">実績は、<br>これからです。</p>
-      <div class="record-body">
-        <p class="lead rv">実績は、まだありません。<br>これから作っていきます。</p>
-        <p class="rv">現在、山梨の個人店向けのサイト制作で、実績を作っている段階です。完成したお店のサイトは、お店の許可をいただいた上で、ここに掲載していきます。</p>
-        <p class="rv">最初のお店として相談いただけたら、とてもうれしいです。</p>
-      </div>
-      <div class="record-frame rv" aria-hidden="true">
-        <div class="f-arch"><span class="tate">完成したサイトを掲載します</span></div>
-        <span class="cap">no works yet</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- FLOW -->
-  <section class="block flow" id="flow">
-    <div class="sec-head rv"><span class="num">05</span><span class="label">Flow</span><span class="ja">公開までの流れ</span></div>
-    <div class="flow-wrap">
-    <ol class="flow-list">
-      <li class="rv"><span class="en">01</span><span class="step">Contact</span><h3>相談</h3><p>InstagramのDMから、気軽にご連絡ください。</p></li>
-      <li class="rv"><span class="en">02</span><span class="step">Hearing</span><h3>お話をうかがう</h3><p>お店のこと、伝えたいことをうかがいます。</p></li>
-      <li class="rv"><span class="en">03</span><span class="step">First draft</span><h3>初稿</h3><p>お店に合わせて、1からデザインした初稿をお見せします。</p></li>
-      <li class="rv"><span class="en">04</span><span class="step">Adjust</span><h3>微調整</h3><p>ご意見をもとに、細かいところを整えます。</p></li>
-      <li class="rv"><span class="en">05</span><span class="step">Launch</span><h3>公開</h3><p>サイトを公開します。</p></li>
-      <li class="rv"><span class="en">06</span><span class="step">Care</span><h3>月額管理で更新</h3><p>公開後も、月額管理で更新を続けます。</p></li>
-    </ol>
-      <div class="flow-photo rv">
-        <div class="f1"><img src="images/design.jpg" alt="サイト制作の作業風景" loading="lazy" decoding="async" style="object-position: 45% 40%;"></div>
-        <span class="cap">steps to launch</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- GALLERY -->
-  <div class="gallery" aria-hidden="true" style="padding-top: clamp(70px, 9vw, 130px);">
-    <span class="g-line"></span>
-    <div class="g g1 rv"><img src="images/fuji.jpg" alt="" loading="lazy" decoding="async" style="object-position: 50% 75%;"></div>
-    <div class="g g2 rv"><img src="images/flowers2.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="g g3 rv"><img src="images/noodles.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="g g4 rv"><img src="images/food.jpg" alt="" loading="lazy" decoding="async" style="object-position: 52% 55%;"></div>
-    <span class="g-cap">made in Yamanashi</span>
+<section class="about" id="about">
+  <div class="about-img" role="img" aria-label="山梨の街並みと富士山"></div>
+  <div class="about-txt rv">
+    <span class="script">About</span>
+    <h2>はじめまして。Take（たけ）です。</h2>
+    <p>山梨県で医療を学んでいる学生です。<br>パソコンが趣味で、これまで友達や知り合いに<br>サイトやアプリを無料で作ってきました。</p>
+    <p>今回からスキルアップも兼ねて、<br>仕事として始めました。</p>
   </div>
+</section>
 
-  <!-- PRICE -->
-  <section class="block price" id="price">
-    <div class="sec-head rv"><span class="num">06</span><span class="label">Price</span><span class="ja">料金と管理について</span></div>
-    <div class="price-wrap">
-      <p class="price-tate tate rv">公開後も、<br>月額で管理します。</p>
-      <div class="price-body">
-        <p class="lead rv">料金は、月額の<br>管理費だけです。</p>
-        <p class="rv">制作費で大きくいただくのではなく、月額の管理費で、公開後も長くお付き合いする形です。お店に合わせて、3つのプランからお選びいただけます。</p>
+<section class="service wrap" id="service">
+  <span class="script rv">Service</span>
+  <h2 class="rv">作れるサイトの例</h2>
+  <p class="lead rv">飲食店や美容室など、さまざまな業種に対応しています。</p>
+  <div class="grid6 rv">
+    <figure><img loading="lazy" decoding="async" width="216" height="168" src="img/s0.jpg" alt="飲食店のイメージ"><figcaption>飲食店</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="216" height="168" src="img/s1.jpg" alt="花屋のイメージ"><figcaption>花屋</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="216" height="168" src="img/s2.jpg" alt="車屋のイメージ"><figcaption>車屋</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="216" height="168" src="img/s3.jpg" alt="美容室のイメージ"><figcaption>美容室</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="216" height="168" src="img/s4.jpg" alt="整骨院のイメージ"><figcaption>整骨院</figcaption></figure>
+    <figure><img loading="lazy" decoding="async" width="216" height="168" src="img/s5.jpg" alt="旅館のイメージ"><figcaption>旅館</figcaption></figure>
+  </div>
+</section>
 
-        <div class="sub-head rv"><span class="en">Plans</span><h3>プラン（月額）</h3></div>
-        <ul class="plans">
-          <li class="rv">
-            <span class="en">Basic</span>
-            <h4>ベーシック</h4>
-            <p class="yen">月 <b>10,000</b> 円</p>
-            <ul>
-              <li>公開の維持</li>
-              <li>ドメイン・サーバーの管理</li>
-              <li>月に1回までの軽い修正</li>
-            </ul>
-          </li>
-          <li class="rv pick">
-            <span class="en">Standard</span>
-            <h4>スタンダード<span class="tag">おすすめ</span></h4>
-            <p class="yen">月 <b>15,000</b> 円</p>
-            <ul>
-              <li>月3回までの更新（営業時間・メニュー・お知らせ）</li>
-              <li>GoogleマップやInstagramとの連携の確認</li>
-              <li>毎月のかんたん報告</li>
-            </ul>
-          </li>
-          <li class="rv">
-            <span class="en">Premium</span>
-            <h4>プレミアム</h4>
-            <p class="yen">月 <b>25,000</b> 円</p>
-            <ul>
-              <li>更新は回数を気にせず多めに対応</li>
-              <li>メニュー改定やお知らせの代行</li>
-              <li>季節の見せ方の入れ替え</li>
-              <li>集客の簡単な相談</li>
-            </ul>
-          </li>
-        </ul>
+<section class="price" id="price">
+  <div class="rv">
+    <span class="script">Price</span>
+    <h2>料金プラン</h2>
+    <p class="desc">お店の規模や目的に合わせて、<br>最適なプランをご提案します。</p>
+    <button class="btn" type="button" data-toggle="planMore" aria-expanded="false">詳しく見る <svg viewBox="0 0 20 10" fill="none" stroke="currentColor"><path d="M0 5h18M14 1l4 4-4 4"/></svg></button>
+  </div>
+  <div class="cards rv">
+    <div class="card"><h3>ベーシック</h3><div class="amt">月 <b>10,000</b>円</div><div class="half">（半額時 5,000円）</div></div>
+    <div class="card rec"><span class="badge">おすすめ</span><h3>スタンダード</h3><div class="amt">月 <b>15,000</b>円</div><div class="half">（半額時 7,500円）</div></div>
+    <div class="card"><h3>プレミアム</h3><div class="amt">月 <b>25,000</b>円</div><div class="half">（半額時 12,500円）</div></div>
+  </div>
+  <aside class="camp rv" aria-label="キャンペーンのご案内">
+    <span class="script">Campaign</span>
+    <h3>今だけのキャンペーン</h3>
+    <ul>
+      <li><b>Instagramの<span class="nw">DMからのご相談で、</span>サイト制作は無料</b>です（先着10名様まで）。</li>
+      <li>独自ドメインを使わない形（無料URLでの公開のみ）なら、<b>月額料金もかかりません</b>。</li>
+      <li>管理までお任せいただく場合は、<b>管理費が半額</b>になります（ベーシック月5,000円／スタンダード月7,500円／プレミアム月12,500円）。</li>
+    </ul>
+    <p class="camp-note">※無料になるのは基本形の制作までです。追加のデザイン・ギミックは有料です。<a href="#options">追加のデザイン・ギミックを見る →</a></p>
+  </aside>
+  <div class="more" id="planMore">
+    <table>
+      <thead><tr><th></th><th>ベーシック</th><th>スタンダード</th><th>プレミアム</th></tr></thead>
+      <tbody>
+        <tr><td>ページ数</td><td>1ページ</td><td>〜5ページ</td><td>〜10ページ</td></tr>
+        <tr><td>スマホ対応</td><td>○</td><td>○</td><td>○</td></tr>
+        <tr><td>更新代行</td><td>月1回</td><td>月3回</td><td>無制限</td></tr>
+        <tr><td>Instagram連携</td><td>—</td><td>○</td><td>○</td></tr>
+        <tr><td>予約・問い合わせフォーム</td><td>—</td><td>○</td><td>○</td></tr>
+      </tbody>
+    </table>
+    <p class="note">※プラン内容は一例です。詳しくはDMでお気軽にご相談ください。</p>
+  </div>
+</section>
 
-        <div class="sub-head rv"><span class="en">Care</span><h3>管理でやること（共通）</h3></div>
-        <ul class="care rv">
-          <li><span>営業日・お知らせの更新<small>ご連絡ひとつで反映。店主さんがサイトを触る必要はありません。</small></span></li>
-          <li><span>不具合への対応</span></li>
-          <li><span>Google上の情報の整備</span></li>
-          <li><span>季節の見せ方の入れ替え</span></li>
-          <li><span>毎月のかんたん報告</span></li>
-          <li><span>小さな機能の追加<small>月に1つまで</small></span></li>
-        </ul>
-
-        <div class="sub-head rv"><span class="en">Options</span><h3>追加のデザイン・ギミック（任意）</h3></div>
-        <p class="rv">基本の形で十分な場合は、追加は不要です。もっと凝った見せ方をしたい場合だけ、下記から選べます。</p>
-        <ul class="care rv">
-          <li><span>デザイン案の追加<small>2案目から・1案 5,000円まで</small></span></li>
-          <li><span>特注デザイン<small>基本の形から大きく外れる場合・10,000円まで</small></span></li>
-          <li><span>ページの追加<small>1ページ 3,000円まで</small></span></li>
-          <li><span>ロゴの新規作成<small>5,000円まで</small></span></li>
-          <li><span>公開後のリデザイン<small>10,000円まで</small></span></li>
-          <li><span>スクロールアニメーション<small>3,000円まで</small></span></li>
-          <li><span>パララックス演出<small>3,000円まで</small></span></li>
-          <li><span>写真スライダー・ギャラリー拡大<small>3,000円まで</small></span></li>
-          <li><span>トップ動画ヒーロー<small>5,000円まで</small></span></li>
-          <li><span>Instagram投稿の自動表示<small>5,000円まで</small></span></li>
-          <li><span>英語ページの追加<small>10,000円まで</small></span></li>
-          <li><span>ギミック3点セット<small>ギミックから3つまで・10,000円まで</small></span></li>
-        </ul>
-        <p class="rv"><b>金額はあくまで目安です。実際の金額はご相談で決まりますが、ここに書いた金額を超えることはありません。</b></p>
-
-        <ul class="price-note rv">
-          <li>※ お店専用のドメイン（〇〇.jpなど）をご希望の場合だけ、ドメイン代の実費（年1,800〜3,400円程度）が別途かかります。</li>
-          <li>※ 制作から公開までの進め方や費用は、ご相談のときに丁寧に説明します。</li>
-        </ul>
-      </div>
-      <div class="price-photos rv" aria-hidden="true">
-        <div class="p1"><img src="images/florist.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="p2"><img src="images/ramen.jpg" alt="" loading="lazy" decoding="async"></div>
-        <span class="cap">monthly care</span>
-      </div>
+<section class="options wrap" id="options">
+  <span class="script rv">Option</span>
+  <h2 class="rv">追加のデザイン・ギミック（任意）</h2>
+  <p class="lead rv">基本形にプラスして、必要なものだけ選べます。</p>
+  <div class="opt-grid rv">
+    <div class="opt">
+      <h3>デザインの追加<span>（買い切り）</span></h3>
+      <table>
+        <tbody>
+          <tr><td>デザイン案の追加（2案目から）</td><td class="p">1案 5,000円まで</td></tr>
+          <tr><td>特注デザイン（基本形から大きく外れる場合）</td><td class="p">10,000円まで</td></tr>
+          <tr><td>ページの追加</td><td class="p">1ページ 3,000円まで</td></tr>
+          <tr><td>ロゴの新規作成</td><td class="p">5,000円まで</td></tr>
+          <tr><td>公開後のリデザイン</td><td class="p">10,000円まで</td></tr>
+        </tbody>
+      </table>
     </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="block" id="faq">
-    <div class="sec-head rv"><span class="num">07</span><span class="label">Q&amp;A</span><span class="ja">よくある質問</span></div>
-    <div class="faq-list">
-      <details class="rv">
-        <summary><span class="en">Q.</span>料金はどのような考え方ですか？<span class="pm"></span></summary>
-        <div class="answer"><span class="en">A.</span><p>制作費で大きくいただくのではなく、月額の管理費で長くお付き合いする形です。プランの内容は、上の「料金と管理について」をご覧ください。</p></div>
-      </details>
-      <details class="rv">
-        <summary><span class="en">Q.</span>スマホでも見られますか？<span class="pm"></span></summary>
-        <div class="answer"><span class="en">A.</span><p>はい。スマホでもパソコンでも、同じ印象で見やすいように作ります。</p></div>
-      </details>
-      <details class="rv">
-        <summary><span class="en">Q.</span>公開後の更新はどうすればいいですか？<span class="pm"></span></summary>
-        <div class="answer"><span class="en">A.</span><p>月額管理の中で更新していきます。営業時間やメニューの変更などは、InstagramのDMでお知らせください。</p></div>
-      </details>
-      <details class="rv">
-        <summary><span class="en">Q.</span>対応エリアはどこですか？<span class="pm"></span></summary>
-        <div class="answer"><span class="en">A.</span><p>山梨県全域に対応しています。</p></div>
-      </details>
-      <details class="rv">
-        <summary><span class="en">Q.</span>月額以外に費用はかかりますか？<span class="pm"></span></summary>
-        <div class="answer"><span class="en">A.</span><p>お店専用のドメインをご希望の場合のみ、実費（年1,800〜3,400円程度）をご負担いただきます。それ以外は月額のみです。</p></div>
-      </details>
-      <details class="rv">
-        <summary><span class="en">Q.</span>更新はどうやって頼めばいいですか？<span class="pm"></span></summary>
-        <div class="answer"><span class="en">A.</span><p>メールやInstagramのDMでご連絡いただければ、こちらで反映します。サイトを触っていただく必要はありません。</p></div>
-      </details>
+    <div class="opt">
+      <h3>ギミックの追加<span>（買い切り）</span></h3>
+      <table>
+        <tbody>
+          <tr><td>スクロールアニメーション</td><td class="p">3,000円まで</td></tr>
+          <tr><td>パララックス演出</td><td class="p">3,000円まで</td></tr>
+          <tr><td>写真スライダー・ギャラリーの拡大表示</td><td class="p">3,000円まで</td></tr>
+          <tr><td>トップに動画を使うヒーロー</td><td class="p">5,000円まで</td></tr>
+          <tr><td>Instagramの投稿をサイトに自動表示</td><td class="p">5,000円まで</td></tr>
+          <tr><td>英語ページの追加</td><td class="p">10,000円まで</td></tr>
+          <tr><td>ギミック3点セット（上記から3つまで選べます）</td><td class="p">10,000円まで</td></tr>
+        </tbody>
+      </table>
     </div>
-  </section>
+  </div>
+  <p class="opt-note rv"><strong>金額はあくまで目安です。実際の金額はご相談で決まりますが、ここに書いた金額を超えることはありません。</strong></p>
+</section>
 
-  <!-- CTA -->
-  <section class="cta" id="contact">
-    <div class="sec-head rv"><span class="num">08</span><span class="label">Contact</span><span class="ja">ご相談</span></div>
-    <div class="cta-inner">
-      <p class="cta-tate tate rv">ご相談はInstagramのDMへ</p>
-      <div>
-        <h2 class="rv">まずは、DMで<br>気軽にご相談ください。</h2>
-        <p class="rv">ご相談の窓口は、InstagramのDMのみです。「まだ決めていないけれど、話を聞いてみたい」という段階でも大丈夫です。</p>
-        <p class="dm-example rv">最初のメッセージは、<br><span class="msg">「ホームページの相談」</span><br>と送るだけで大丈夫です。店名と、相談したいことを一言いただければ十分です。</p>
-        <a class="btn rv" href="https://ig.me/m/take_yamanashi_site_" target="_blank" rel="noopener">
-          <span><span class="en">Instagram</span>&nbsp; @take_yamanashi_site_</span><span class="arrow"></span>
-        </a>
-      </div>
-    </div>
-    <span class="cta-bg" aria-hidden="true">Take</span>
-  </section>
+<section class="feature" id="feature">
+  <div class="feature-img" role="img" aria-label="スマートフォンに表示されたサイト"></div>
+  <div class="feature-txt rv">
+    <span class="script">Feature</span>
+    <h2>選ばれる理由</h2>
+    <p>デザインから管理まで、<br>まるっとお任せいただけます。</p>
+    <hr>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="rv">
+    <span class="script">Flow</span>
+    <h2>制作の流れ</h2>
+  </div>
+  <ol class="steps rv">
+    <li><span class="n">1</span><svg viewBox="0 0 24 24"><path d="M4 11.5c0-4 3.6-7 8-7s8 3 8 7-3.6 7-8 7c-1 0-2-.1-2.9-.4L5 19.5l1.2-3.4C4.8 14.9 4 13.3 4 11.5z"/></svg>ご相談</li>
+    <li class="dash" aria-hidden="true"></li>
+    <li><span class="n">2</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>デザイン確認</li>
+    <li class="dash" aria-hidden="true"></li>
+    <li><span class="n">3</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg>公開</li>
+    <li class="dash" aria-hidden="true"></li>
+    <li><span class="n">4</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.4 2.8-.7.5 2.8 2.6 1.2-1.2 2.6 1.6 2.4-2.4 1.6.2 2.9-2.9-.1-1.6 2.4-2.2-1.9-2.2 1.9-1.6-2.4-2.9.1.2-2.9-2.4-1.6 1.6-2.4L3 9.3l2.6-1.2.5-2.8 2.8.7z"/></svg>管理</li>
+  </ol>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-txt rv">
+    <span class="script">FAQ</span>
+    <h2>よくある質問</h2>
+    <p>お客様からよくいただくご質問を<br>まとめました。</p>
+    <button class="btn" type="button" data-toggle="qa" aria-expanded="false">詳しく見る <svg viewBox="0 0 20 10" fill="none" stroke="currentColor"><path d="M0 5h18M14 1l4 4-4 4"/></svg></button>
+  </div>
+  <div class="faq-img" role="img" aria-label="窓辺のテーブルと花瓶"></div>
+  <div class="qa" id="qa">
+    <details><summary>パソコンに詳しくなくても大丈夫ですか？</summary><p>大丈夫です。必要なのはお店の写真や伝えたいことだけ。難しい作業はすべてこちらで行います。</p></details>
+    <details><summary>相談だけでも料金はかかりますか？</summary><p>ご相談・お見積もりは無料です。InstagramのDMからお気軽にどうぞ。</p></details>
+    <details><summary>公開までどれくらいかかりますか？</summary><p>内容によりますが、目安は2〜4週間ほどです。デザイン確認の段階で修正のご希望も伺います。</p></details>
+    <details><summary>公開後の更新もお願いできますか？</summary><p>はい。メニューや営業時間の変更など、プランに応じて更新を代行します。</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <p class="rv">まずはお気軽にご相談ください。</p>
+  <a class="pill rv" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>DMで相談する <span aria-hidden="true">→</span></a>
+  <small>@take_yamanashi_site_</small>
+</section>
 </main>
 
-<footer class="footer">
-  <div><b>Take</b>山梨の個人店専門のサイト制作</div>
-  <div><a href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener">Instagram @take_yamanashi_site_</a><br><span class="en">&copy; <span id="y">2026</span> Take</span></div>
+<footer>
+  <a href="#top" class="logo">Take</a>
+  <p class="tag">山梨の小さなお店の「これから」を、Webで支えます。</p>
+  <a class="ig" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#222" stroke="none"/></svg></a>
 </footer>
+<p class="copy">© Take</p>
+<a class="pill fab" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>DMで相談する</a>
 
 <script>
-  document.documentElement.classList.add('js');
-
-  // header line on scroll
-  const header = document.getElementById('header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // reveal
-  const els = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(el => io.observe(el));
-  } else {
-    els.forEach(el => el.classList.add('in'));
-  }
-
-  // tabs
-  const tabs = [...document.querySelectorAll('.tab')];
-  const select = (tab) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      const p = document.getElementById(t.getAttribute('aria-controls'));
-      p.hidden = !on;
-      p.classList.toggle('show', on);
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      select(n); n.focus();
+{
+  document.querySelectorAll('[data-toggle]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=document.getElementById(b.dataset.toggle);
+      const open=t.classList.toggle('open');
+      b.setAttribute('aria-expanded',open);
+      b.firstChild.textContent=open?'閉じる ':'詳しく見る ';
+      if(open) t.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   });
-
-  document.getElementById('y').textContent = new Date().getFullYear();
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+    els.forEach(el=>io.observe(el));
+  } else els.forEach(el=>el.classList.add('in'));
+  const fab=document.querySelector('.fab');
+  if(fab&&'IntersectionObserver' in window){
+    const vis={hero:true,cta:false,foot:false};
+    const upd=()=>{const on=!vis.hero&&!vis.cta&&!vis.foot;fab.classList.toggle('show',on);fab.setAttribute('aria-hidden',!on);fab.tabIndex=on?0:-1};
+    const fo=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.dataset.k]=e.isIntersecting});upd()});
+    [['hero','.hero'],['cta','.cta'],['foot','footer']].forEach(([k,q])=>{const el=document.querySelector(q);el.dataset.k=k;fo.observe(el)});
+  }
+}
 </script>
 </body>
 </html>
