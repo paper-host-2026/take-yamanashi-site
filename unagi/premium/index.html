@@ -22,16 +22,21 @@ p,h1,h2,h3,dl,dd,ul{margin:0}
 ul{padding:0;list-style:none}
 h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
 .wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad)}
-.sec{padding:clamp(64px,9vw,120px) 0}
-.sec-head{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
-.sec-head small{display:block;font-size:12px;letter-spacing:.3em;color:var(--sub)}
-.sec-head h2{font-size:clamp(24px,3vw,34px);line-height:1.5;margin-top:.2em}
-.sec-head h2::after{content:"";display:block;width:32px;height:2px;background:var(--brown);margin:.6em auto 0}
-.sec-head p{margin-top:1em;color:var(--sub)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.08em;transition:background .25s,color .25s}
+.sec{padding:clamp(96px,13vw,176px) 0}
+.sec-head{text-align:center;margin-bottom:clamp(44px,6.5vw,84px)}
+.sec-head small{display:flex;align-items:center;justify-content:center;gap:18px;font-size:11.5px;letter-spacing:.42em;color:var(--brown)}
+.sec-head small::before,.sec-head small::after{content:"";width:44px;height:1px;background:currentColor;opacity:.5}
+.sec-head small::before{margin-right:.42em}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);line-height:1.5;margin-top:.45em;letter-spacing:.24em;padding-left:.24em}
+.sec-head h2::after{content:"";display:block;width:1px;height:clamp(28px,4vw,44px);background:var(--brown);margin:.8em auto 0;opacity:.7}
+.sec-head p{margin-top:1.4em;color:var(--sub);letter-spacing:.08em}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;border:1px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.12em;transition:background .45s ease,color .45s ease,border-color .45s ease}
 .btn:hover{background:var(--ink);color:#fff}
 .btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#fff;color:var(--ink)}
+.btn-dark:hover{background:#3b2d23;border-color:#3b2d23;color:#fff}
+/* hover sheen (premium only) */
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);pointer-events:none}
+.btn:hover::after,.btn:focus-visible::after{left:135%;transition:left .9s cubic-bezier(.2,.7,.2,1)}
 
 /* header + plan label */
 .site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
@@ -39,14 +44,21 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
 .logo small{font-size:.62em;margin-right:.4em;letter-spacing:.1em}
 .gnav ul{display:flex;gap:clamp(14px,2.4vw,30px);font-size:14px}
 .gnav a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
-.gnav a:hover{text-decoration:underline;text-underline-offset:6px}
+.gnav a{background:linear-gradient(currentColor,currentColor) no-repeat left calc(100% - 8px)/0 1px;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.gnav a:hover{background-size:100% 1px}
 .planbar{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.08em;text-align:center;padding:8px var(--pad);line-height:1.7}
 .planbar b{font-weight:600}
 .planbar a{color:#e6d8c3;margin-left:1em;white-space:nowrap}
 
 /* hero */
 .hero{position:relative;height:min(86svh,820px);min-height:460px;overflow:hidden;background:var(--brown-d)}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:45% 50%}
+.hero img{position:absolute;left:0;top:-12%;width:100%;max-width:none;height:124%;object-fit:cover;object-position:45% 50%;
+  translate:0 var(--py,0px);animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{scale:1.02}to{scale:1.14}}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1 small{animation:heroIn 1.3s .3s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .h-name{display:block;animation:heroIn 1.5s .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy p{animation:heroIn 1.4s 1.4s cubic-bezier(.2,.7,.2,1) both}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 40%,rgba(20,14,10,.75) 100%)}
 .hero-copy{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(32px,6vw,64px);color:#fff;max-width:1040px;margin:0 auto}
 .hero-copy p{font-size:clamp(14px,1.6vw,17px);letter-spacing:.12em}
@@ -139,7 +151,7 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
 
 /* ===== premium only ===== */
 .btn-line{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
-.btn-line:hover{background:#fff;color:#05a647;border-color:var(--green)}
+.btn-line:hover{background:#05b04b;color:#fff;border-color:#05b04b}
 .btn-line svg{width:22px;height:22px;flex:none}
 
 /* seasonal special */
@@ -238,6 +250,67 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
   .sp-ph{aspect-ratio:4/3;margin:0 calc(-1 * var(--pad))}
   .rec-table div{grid-template-columns:1fr;gap:2px}
 }
+
+/* ===== premium finishing ===== */
+::selection{background:var(--brown);color:#fff}
+html{scrollbar-color:#9c8670 #f3efe8}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#f3efe8}
+::-webkit-scrollbar-thumb{background:#9c8670;border:3px solid #f3efe8}
+::-webkit-scrollbar-thumb:hover{background:var(--brown)}
+
+/* menu: refined type + offset frame behind each photo */
+.dish h3{letter-spacing:.16em}
+.dish .price{color:var(--brown)}
+.dish-body{padding-top:24px}
+.grades{background:#faf8f4}
+@media (min-width:641px){
+  .dish{margin-bottom:clamp(72px,9vw,120px)}
+  .dish-ph{box-shadow:16px 16px 0 -1px #fff,16px 16px 0 0 #d8ccb9;margin-right:16px}
+}
+
+/* collage: main photo + overlapping sub photo + vertical label */
+.collage{position:relative;padding-bottom:clamp(56px,10vw,128px)}
+.collage-sub{position:absolute;right:calc(-.5 * var(--pad));bottom:0;width:36%;aspect-ratio:4/3;overflow:hidden;border:8px solid var(--wash);box-shadow:0 18px 40px rgba(46,33,24,.18);z-index:1}
+.collage-sub img{width:100%;height:100%;object-fit:cover}
+.v-label{position:absolute;z-index:2;left:clamp(14px,2.4vw,32px);top:clamp(14px,3vw,36px);writing-mode:vertical-rl;font-family:var(--mincho);font-weight:600;font-size:clamp(14px,1.7vw,19px);letter-spacing:.6em;color:#fff;background:rgba(20,14,10,.45);padding:1.1em .7em .5em}
+@media (max-width:640px){
+  .collage-sub{right:0;width:46%;border-width:5px}
+  .v-label{left:0}
+}
+
+/* marquee band */
+.marquee{overflow:hidden;white-space:nowrap;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(14px,2vw,22px) 0;color:#a39380;font-family:var(--mincho);font-size:clamp(14px,1.7vw,19px);letter-spacing:.4em;line-height:1.6}
+.mq-track{display:flex;width:max-content;animation:marquee 70s linear infinite}
+.mq-track span{flex:none}
+.marquee.rev .mq-track{animation-direction:reverse}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* photo hover: slow zoom */
+.dish-ph img,.wide-ph img,.sp-ph img,.info-ph img,.collage-sub img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+
+/* staggered reveal (classes are added by JS only) */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.is-in{opacity:1;transform:none}
+.rv-ph{opacity:0;transition:opacity 1.2s ease var(--d,0s)}
+.rv-ph img{transform:scale(1.06);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv-ph.is-in{opacity:1}
+.rv-ph.is-in img{transform:scale(1)}
+
+@media (hover:hover){
+  html .dish:hover .dish-ph img,html .wide-ph:hover img,html .sp-ph:hover img,html .info-ph:hover img,html .collage-sub:hover img{transform:scale(1.05)}
+}
+
+.count{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero img{translate:none!important;scale:none!important}
+  .rv,.rv-ph{opacity:1!important;transform:none!important}
+  .rv-ph img,html .dish:hover .dish-ph img,html .wide-ph:hover img,html .sp-ph:hover img,html .info-ph:hover img,html .collage-sub:hover img,.ig-grid a:hover img{transform:none!important}
+  .btn::after{display:none}
+}
 </style>
 </head>
 <body>
@@ -262,15 +335,21 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
   <section class="hero" aria-label="トップ">
     <img src="../img/exterior.jpg" alt="夕方の松月の外観。のれんと提灯、店先の焼き場" width="1920" height="1280" fetchpriority="high">
     <div class="hero-copy">
-      <h1><small>うなぎ処</small>松月</h1>
+      <h1><small>うなぎ処</small><span class="h-name">松月</span></h1>
       <p>注文を受けてから炭火で焼く、うなぎの店です。</p>
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true"><div class="mq-track"><span>うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ― うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ―&nbsp;</span><span>うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ― うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ―&nbsp;</span></div></div>
+
   <section class="kodawari sec" id="kodawari">
     <div class="wrap">
       <div class="sec-head"><small>KODAWARI</small><h2>炭火とタレ</h2></div>
-      <div class="wide-ph"><img src="../img/grill.jpg" alt="炭火の焼き場でうなぎを焼いているところ" width="1920" height="1280" loading="lazy" decoding="async"></div>
+      <div class="collage">
+        <div class="wide-ph"><img src="../img/grill.jpg" alt="炭火の焼き場でうなぎを焼いているところ" width="1920" height="1280" loading="lazy" decoding="async"></div>
+        <div class="collage-sub"><img src="../img/kabayaki.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></div>
+        <p class="v-label" aria-hidden="true">炭火とタレ</p>
+      </div>
       <div class="kodawari-txt">
         <div>
           <h3>注文を受けてから、炭火で焼きます</h3>
@@ -299,7 +378,7 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
         </div>
         <dl class="sp-list">
           <div><dt>提供日</dt><dd>7月の土用の丑の日と、その前後</dd></div>
-          <div><dt>数量</dt><dd>昼・夜とも各20食まで</dd></div>
+          <div><dt>数量</dt><dd>昼・夜とも各<span class="count" data-to="20">20</span>食まで</dd></div>
           <div><dt>予約</dt><dd>公式LINEか電話で、前日まで受け付けます</dd></div>
           <div><dt>持ち帰り</dt><dd>おひつごとの持ち帰りもできます（同じ価格）</dd></div>
         </dl>
@@ -471,6 +550,8 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
     </div>
   </section>
 
+  <div class="marquee rev" aria-hidden="true"><div class="mq-track"><span>うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ―&nbsp;</span><span>うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ―&nbsp;</span></div></div>
+
   <section class="recruit sec" id="recruit">
     <div class="wrap">
       <div class="sec-head"><small>RECRUIT</small><h2>スタッフ募集</h2><p>ホールで接客をしてくれる人を探しています。未経験でも大丈夫です。</p></div>
@@ -531,6 +612,71 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
 document.getElementById('rsvBtn').addEventListener('click', function () {
   document.getElementById('rsvMsg').textContent = '見本のため、予約は送信されません。';
 });
+
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* hero parallax */
+  var hero = document.querySelector('.hero');
+  var himg = hero && hero.querySelector('img');
+  if (himg) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = hero.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      var y = Math.min(Math.max(-r.top, 0), r.height) * 0.22;
+      himg.style.setProperty('--py', y.toFixed(1) + 'px');
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+
+  /* count-up */
+  var counts = document.querySelectorAll('.count');
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, to = +el.dataset.to, dur = 1400, t0 = null;
+      setTimeout(function () {
+        requestAnimationFrame(function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / dur, 1);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        });
+      }, 300);
+    });
+  }, { threshold: 0.6 });
+  counts.forEach(function (el) { el.textContent = '0'; cio.observe(el); });
+
+  /* staggered reveal */
+  var phSel = '.wide-ph,.collage-sub,.sp-ph,.dish-ph,.info-ph';
+  var txtSel = '.sec-head>*,.v-label,.kodawari-txt>div,.sp-body>*,.dish-body,.grades,.dish-txt,.news-list li,.line-grid>div,.rsv-grid>*,.ig-grid a,.ig-foot,.map,.map-note,.access-body,.rec-table,.rec-apply,.info-list,.note-box';
+  var els = document.querySelectorAll(phSel + ',' + txtSel);
+  var counters = new Map();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add('is-in');
+      io.unobserve(el);
+      setTimeout(function () { el.style.setProperty('--d', '0s'); }, 2600);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(function (el) {
+    var p = el.parentNode, i = counters.get(p) || 0;
+    counters.set(p, i + 1);
+    el.style.setProperty('--d', Math.min(i * 0.14, 0.7).toFixed(2) + 's');
+    el.classList.add(el.matches(phSel) ? 'rv-ph' : 'rv');
+    io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
