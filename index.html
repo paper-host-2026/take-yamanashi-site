@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="Take（たけ）">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f5f1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,9 +32,8 @@
 <link rel="preload" as="image" href="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&display=block" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');if(document.fonts&&document.fonts.load){document.fonts.load('1em "Allura"')}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --ink:#2b2b2b;--sub:#5a554e;--gold:#bfa37c;--gold-d:#8a6f47;--cream:#faf7f2;--cream2:#f3ede3;
@@ -183,7 +182,7 @@ table{border-collapse:collapse;width:100%}
 .svc-photo{position:relative;aspect-ratio:16/10;background:#ddd}
 .svc-photo img{width:100%;height:100%;object-fit:cover}
 .svc-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px clamp(20px,3vw,36px) clamp(18px,2.4vw,28px);background:linear-gradient(0deg,rgba(25,22,18,.82) 0%,rgba(25,22,18,.55) 55%,rgba(25,22,18,0) 100%);color:#fff;pointer-events:none}
-.svc-photo .cap span{font-family:var(--script);font-size:clamp(28px,3vw,40px);line-height:1;color:#ecdcc2;letter-spacing:0;display:block}
+.svc-photo .cap>span{font-family:var(--script);font-size:clamp(28px,3vw,40px);line-height:1;color:#ecdcc2;letter-spacing:0;display:block}
 .svc-photo .cap h3{font-size:clamp(22px,2.6vw,34px);letter-spacing:.12em;line-height:1.4;margin-top:.15em}
 .svc-num{font-family:var(--script);color:var(--gold);font-size:56px;line-height:1}
 .svc-txt h4{font-size:18px;font-weight:500;letter-spacing:.1em;margin:.4em 0 .8em}
@@ -474,8 +473,22 @@ table{border-collapse:collapse;width:100%}
   .steps::after{transform:none!important}
 }
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
+
+<div class="site-intro" id="siteIntro" aria-hidden="true">
+  <div class="site-intro-photo"><img src="img/hero.jpg" alt=""></div>
+  <span class="site-intro-glow"></span>
+  <span class="site-intro-frame"></span>
+  <div class="site-intro-content">
+    <span class="site-intro-kicker">YAMANASHI · LOCAL BUSINESS DESIGN</span>
+    <span class="site-intro-mark"><i>T</i><i>a</i><i>k</i><i>e</i></span>
+    <span class="site-intro-rule"></span>
+    <span class="site-intro-caption">山梨のお店に、ちょうどいいデザイン。</span>
+  </div>
+  <span class="site-intro-index">CRAFTED WITH CARE <b>—</b> 01 / YAMANASHI</span>
+</div>
 
 <header class="site-header">
   <a href="#hero" class="logo" aria-label="Take トップへ">Take</a>
@@ -490,7 +503,7 @@ table{border-collapse:collapse;width:100%}
       </ul>
     </nav>
     <a class="btn btn-line btn-sm line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span class="lbl-long">LINEで</span>相談</a>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg><span><span class="lbl-long">LINEで</span>相談</span></a>
     <a class="head-ig" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
     <button class="menu-btn" type="button" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
@@ -504,17 +517,17 @@ table{border-collapse:collapse;width:100%}
     <div class="in"><img src="img/hero.jpg" alt="窓辺の木の机に置かれたノートパソコン" width="1470" height="796" fetchpriority="high" loading="eager" decoding="async"></div>
   </div>
   <div class="hero-sub a" data-speed="-0.08" aria-hidden="true">
-    <div class="in"><img src="img/s1.jpg" alt="" width="324" height="252" loading="eager" decoding="async"></div>
+    <div class="in"><img src="samples/flower.jpg" alt="" width="324" height="252" loading="eager" decoding="async"></div>
   </div>
   <div class="hero-sub b" data-speed="0.2" aria-hidden="true">
-    <div class="in"><img src="img/s3.jpg" alt="" width="324" height="252" loading="eager" decoding="async"></div>
+    <div class="in"><img src="works/salon-lumiere.jpg" alt="" width="760" height="1350" loading="eager" decoding="async"></div>
   </div>
   <p class="hero-v vtext" aria-hidden="true">山梨の、お店のために。</p>
 
   <div class="hero-copy">
     <span class="script">Web design for Yamanashi</span>
-    <h1><span class="hl">あなたのお店に、</span><br><span class="hl">「伝わる」ホームページを。</span></h1>
-    <p class="hero-lead">山梨のお店のホームページを、1店ずつ手作りしています。<br>初期制作費0円、月額2,980円から始められます。</p>
+    <h1><span class="hl">あなたのお店に、</span><br><span class="hl"><span class="wb">「伝わる」</span><span class="wb">ホームページを。</span></span></h1>
+    <p class="hero-lead"><span class="wb">山梨のお店のホームページを、</span><span class="wb">1店ずつ手作りしています。</span><br><span class="wb">初期制作費0円、</span><span class="wb">月額2,980円から始められます。</span></p>
     <div class="btns">
       <a class="btn btn-line line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">LINEで相談する <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn" href="#price">料金を見る <span class="arr" aria-hidden="true">→</span></a>
@@ -542,7 +555,7 @@ table{border-collapse:collapse;width:100%}
       <div class="about-photo">
         <span class="vtext" aria-hidden="true">はじめまして、たけです。</span>
         <div class="main rz hz"><img src="img/about.jpg" alt="山梨の街並みと富士山" width="776" height="582" loading="lazy" decoding="async"></div>
-        <div class="over rv up" style="--d:.3s"><img src="img/s5.jpg" alt="旅館のイメージ写真" width="324" height="252" loading="lazy" decoding="async"></div>
+        <div class="over rv up" style="--d:.3s"><img src="works/ryokan-matsukaze.jpg" alt="旅館のホームページデザインサンプル" width="760" height="1350" loading="lazy" decoding="async"></div>
       </div>
       <div class="about-txt rv right">
         <span class="script">About</span>
@@ -570,7 +583,7 @@ table{border-collapse:collapse;width:100%}
     <div class="sec-head center rv up">
       <span class="script">Service</span>
       <h2>できること</h2>
-      <p class="lead">ホームページ制作を中心に、公式LINEとお店で使うアプリまで、まとめて相談できます。</p>
+      <p class="lead"><span class="wb">ホームページ制作を中心に、</span><span class="wb">公式LINEとお店で使うアプリまで、</span><span class="wb">まとめて相談できます。</span></p>
     </div>
 
     <div class="svc-list">
@@ -585,31 +598,31 @@ table{border-collapse:collapse;width:100%}
           <p>メニュー、料金、営業時間、地図など、お客さんが知りたいことをすぐ見つけられるサイトを作ります。写真を大きく使い、お店の雰囲気が伝わるようにします。</p>
           <ul>
             <li>スマホ・パソコンの両方に対応</li>
-            <li>Instagram・Googleマップとの連携（スタンダード以上）</li>
-            <li>メニューや営業時間の更新もお任せできます</li>
+            <li>Instagram・Googleマップとの連携<span class="wb">（スタンダード以上）</span></li>
+            <li>メニューや営業時間の更新も<span class="wb">お任せできます</span></li>
           </ul>
         </div>
       </article>
 
       <article class="svc">
         <div class="svc-photo rz hz">
-          <img src="img/s0.jpg" alt="飲食店の料理のイメージ写真" width="324" height="252" loading="lazy" decoding="async">
-          <div class="cap"><span>LINE</span><h3>公式LINE連携・リッチメニュー</h3></div>
+          <img src="unagi/img/hitsumabushi.jpg" alt="飲食店の料理のイメージ写真" width="324" height="252" loading="lazy" decoding="async">
+          <div class="cap"><span>LINE</span><h3><span class="wb">公式LINE連携・</span><span class="wb">リッチメニュー</span></h3></div>
         </div>
         <div class="svc-txt rv left">
           <div class="svc-num" aria-hidden="true">02</div>
           <h4>お客さんとLINEでつながる</h4>
           <p>お店の公式LINEの設定と、トーク画面の下に出るメニュー（リッチメニュー）を作ります。予約、メニュー、地図などのボタンを並べて、サイトとつなげます。</p>
           <ul>
-            <li>プレミアムプランに公式LINE連携が含まれます</li>
-            <li>配信などの運用サポートは月額オプション（+4,980円／月）</li>
+            <li>プレミアムプランに公式LINE連携が<span class="wb">含まれます</span></li>
+            <li>配信などの運用サポートは月額オプション<span class="wb">（+4,980円／月）</span></li>
           </ul>
         </div>
       </article>
 
       <article class="svc">
         <div class="svc-photo rz hz">
-          <img src="img/s4.jpg" alt="整骨院の施術のイメージ写真" width="324" height="252" loading="lazy" decoding="async">
+          <img src="works/seikotsuin-midori.jpg" alt="整骨院のホームページデザインサンプル" width="760" height="1350" loading="lazy" decoding="async">
           <div class="cap"><span>App</span><h3>業務アプリ制作</h3></div>
         </div>
         <div class="svc-txt rv right">
@@ -618,7 +631,7 @@ table{border-collapse:collapse;width:100%}
           <p>予約の管理、在庫のメモ、日報など、紙やエクセルでやっている作業を、スマホで使える簡単なアプリにします。</p>
           <ul>
             <li>プレミアムプランは定型の軽量アプリ1つ込み</li>
-            <li>アプリの保守は月額オプション（+2,000円／月）</li>
+            <li>アプリの保守は月額オプション<span class="wb">（+2,000円／月）</span></li>
           </ul>
         </div>
       </article>
@@ -626,14 +639,14 @@ table{border-collapse:collapse;width:100%}
 
     <div class="trades">
       <h3 class="rv up">いろいろな業種に対応します</h3>
-      <p class="lead rv up">飲食店、花屋、車屋、美容室、整骨院、旅館など。業種に合わせて見せ方を変えます。</p>
+      <p class="lead rv up"><span class="wb">飲食店、花屋、車屋、</span><span class="wb">美容室、整骨院、旅館など。</span><span class="wb">業種に合わせて</span><span class="wb">見せ方を変えます。</span></p>
       <ul class="trade-grid">
         <li><figure class="rv up"><div class="ph rz hz"><img src="samples/soba.jpg" alt="飲食店のイメージ写真" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption>飲食店</figcaption></figure></li>
         <li><figure class="rv up" style="--d:.08s"><div class="ph rz hz"><img src="samples/flower.jpg" alt="花屋のイメージ写真" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption>花屋</figcaption></figure></li>
         <li><figure class="rv up" style="--d:.16s"><div class="ph rz hz"><img src="samples/auto.jpg" alt="車屋のイメージ写真" width="1600" height="1066" loading="lazy" decoding="async"></div><figcaption>車屋</figcaption></figure></li>
-        <li><figure class="rv up"><div class="ph rz hz"><img src="img/s3.jpg" alt="美容室のイメージ写真" width="324" height="252" loading="lazy" decoding="async"></div><figcaption>美容室</figcaption></figure></li>
-        <li><figure class="rv up" style="--d:.08s"><div class="ph rz hz"><img src="img/s4.jpg" alt="整骨院のイメージ写真" width="324" height="252" loading="lazy" decoding="async"></div><figcaption>整骨院</figcaption></figure></li>
-        <li><figure class="rv up" style="--d:.16s"><div class="ph rz hz"><img src="img/s5.jpg" alt="旅館のイメージ写真" width="324" height="252" loading="lazy" decoding="async"></div><figcaption>旅館</figcaption></figure></li>
+        <li><figure class="rv up"><div class="ph rz hz"><img src="works/salon-lumiere.jpg" alt="美容室のホームページデザインサンプル" width="760" height="1350" loading="lazy" decoding="async"></div><figcaption>美容室</figcaption></figure></li>
+        <li><figure class="rv up" style="--d:.08s"><div class="ph rz hz"><img src="works/seikotsuin-midori.jpg" alt="整骨院のイメージ写真" width="324" height="252" loading="lazy" decoding="async"></div><figcaption>整骨院</figcaption></figure></li>
+        <li><figure class="rv up" style="--d:.16s"><div class="ph rz hz"><img src="works/ryokan-matsukaze.jpg" alt="旅館のホームページデザインサンプル" width="760" height="1350" loading="lazy" decoding="async"></div><figcaption>旅館</figcaption></figure></li>
       </ul>
     </div>
   </div>
@@ -731,7 +744,7 @@ table{border-collapse:collapse;width:100%}
       <div><h4>写真が主役</h4><p>料理や商品は写真を大きく。文章は写真を補う形で短くまとめます。</p></div>
     </div>
     <div class="works-cta rv up">
-      <p>あなたのお店ならどんなサイトになるか、まずは気軽に聞いてください。</p>
+      <p><span class="wb">あなたのお店なら</span><span class="wb">どんなサイトになるか、</span><span class="wb">まずは気軽に</span><span class="wb">聞いてください。</span></p>
       <div class="btns">
         <a class="btn btn-line line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">LINEで相談する <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn" href="#price">料金を見る <span class="arr" aria-hidden="true">→</span></a>
@@ -746,10 +759,10 @@ table{border-collapse:collapse;width:100%}
     <div class="sec-head center rv up">
       <span class="script">Price</span>
       <h2>料金プラン</h2>
-      <p class="lead">制作費は0円。毎月の料金だけで、サイトの公開から管理・更新まで続けてお任せいただけます。</p>
+      <p class="lead"><span class="wb">制作費は0円。</span><span class="wb">毎月の料金だけで、</span><span class="wb">サイトの公開から管理・更新まで</span><span class="wb">続けてお任せいただけます。</span></p>
     </div>
 
-    <div class="zero rv up"><b>初期制作費 0円</b><span>どのプランも、サイトの制作費はかかりません。</span></div>
+    <div class="zero rv up"><b>初期制作費 0円</b><span><span class="wb">どのプランも、</span><span class="wb">サイトの制作費はかかりません。</span></span></div>
 
     <div class="plans">
       <div class="plan rv up">
@@ -757,9 +770,10 @@ table{border-collapse:collapse;width:100%}
         <h3>ライト</h3>
         <p class="amt">月 <b>2,980</b>円</p>
         <p class="init">初期制作費 0円</p>
+        <p class="plan-fit">まず安く始めたい方へ</p>
         <ul>
           <li>サブドメインで公開</li>
-          <li>修正は1回2,000円（都度払い）</li>
+          <li>修正・更新はご依頼ごとに2,000円</li>
           <li>スマホ・パソコン対応</li>
         </ul>
       </div>
@@ -769,9 +783,10 @@ table{border-collapse:collapse;width:100%}
         <h3>スタンダード</h3>
         <p class="amt">月 <b>6,980</b>円</p>
         <p class="init">初期制作費 0円</p>
+        <p class="plan-fit">しっかり運用したい方へ</p>
         <ul>
-          <li>独自ドメインの取得・維持費込み</li>
-          <li>更新は月2回まで</li>
+          <li>独自ドメインの<span class="wb">取得・維持費込み</span></li>
+          <li>更新は月2回まで無料</li>
           <li>Instagram・Googleマップ連携</li>
           <li>スマホ・パソコン対応</li>
         </ul>
@@ -781,13 +796,15 @@ table{border-collapse:collapse;width:100%}
         <h3>プレミアム</h3>
         <p class="amt">月 <b>12,800</b>円</p>
         <p class="init">初期制作費 0円</p>
+        <p class="plan-fit">集客も業務の効率化も任せたい方へ</p>
         <ul>
-          <li>更新は月5回まで（優先対応）</li>
+          <li>更新は月5回まで無料<span class="wb">（優先対応）</span></li>
           <li>公式LINE連携</li>
-          <li>求人・特設ページ 1ページ無料</li>
-          <li>定型の軽量業務アプリ 1つ込み</li>
-          <li>独自ドメインの取得・維持費込み</li>
+          <li><span class="wb">求人ページ または</span> <span class="wb">特設ページを1ページ無料</span></li>
+          <li>定型の軽い業務アプリを1つ制作</li>
+          <li>独自ドメインの<span class="wb">取得・維持費込み</span></li>
           <li>Instagram・Googleマップ連携</li>
+          <li>最低利用期間6ヶ月</li>
         </ul>
       </div>
     </div>
@@ -801,19 +818,20 @@ table{border-collapse:collapse;width:100%}
         <tbody>
           <tr><th scope="row">月額</th><td>2,980円</td><td>6,980円</td><td>12,800円</td></tr>
           <tr><th scope="row">初期制作費</th><td>0円</td><td>0円</td><td>0円</td></tr>
-          <tr><th scope="row">公開先</th><td>サブドメイン</td><td>独自ドメイン<br>（取得・維持費込み）</td><td>独自ドメイン<br>（取得・維持費込み）</td></tr>
-          <tr><th scope="row">更新・修正</th><td>1回2,000円<br>（都度払い）</td><td>月2回まで</td><td>月5回まで<br>（優先対応）</td></tr>
-          <tr><th scope="row">Instagram・<br>Googleマップ連携</th><td class="no">—</td><td class="yes">○</td><td class="yes">○</td></tr>
-          <tr><th scope="row">公式LINE連携</th><td class="no">—</td><td class="no">—</td><td class="yes">○</td></tr>
-          <tr><th scope="row">求人・特設ページ</th><td class="no">—</td><td class="no">—</td><td>1ページ無料</td></tr>
-          <tr><th scope="row">業務アプリ</th><td class="no">—</td><td class="no">—</td><td>定型の軽量アプリ<br>1つ込み</td></tr>
+          <tr><th scope="row">公開先</th><td><span class="wb">サブ</span><span class="wb">ドメイン</span></td><td><span class="wb">独自</span><span class="wb">ドメイン</span><br><span class="wb">（取得・</span><span class="wb">維持費込み）</span></td><td><span class="wb">独自</span><span class="wb">ドメイン</span><br><span class="wb">（取得・</span><span class="wb">維持費込み）</span></td></tr>
+          <tr><th scope="row">更新・修正</th><td><span class="wb">ご依頼</span><span class="wb">ごとに</span><br>2,000円</td><td><span class="wb">月2回まで</span><span class="wb">無料</span></td><td><span class="wb">月5回まで</span><span class="wb">無料</span><br><span class="wb">（優先対応）</span></td></tr>
+          <tr><th scope="row">Instagram・<br><span class="wb">Google</span><span class="wb">マップ連携</span></th><td class="no">—</td><td class="yes">○</td><td class="yes">○</td></tr>
+          <tr><th scope="row"><span class="wb">公式</span><span class="wb">LINE連携</span></th><td class="no">—</td><td class="no">—</td><td class="yes">○</td></tr>
+          <tr><th scope="row"><span class="wb">求人・</span><span class="wb">特設ページ</span></th><td class="no">—</td><td class="no">—</td><td><span class="wb">どちらか</span><span class="wb">1ページ無料</span></td></tr>
+          <tr><th scope="row">業務アプリ</th><td class="no">—</td><td class="no">—</td><td><span class="wb">定型の</span><span class="wb">軽いアプリ</span><br>1つ制作</td></tr>
+          <tr><th scope="row"><span class="wb">最低利用</span><span class="wb">期間</span></th><td>—</td><td>—</td><td>6ヶ月</td></tr>
         </tbody>
       </table>
     </div>
 
     <section class="tbl-block rv up" id="unagi-compare" aria-labelledby="unagi-compare-h">
       <h3 id="unagi-compare-h">同じお店・同じ写真で、プランごとにここまで変わります</h3>
-      <p class="lead">架空のうなぎ屋を、3つのプランの条件で実際に作り分けました。同じ写真でも、プランで見せ方と機能が変わります。</p>
+      <p class="lead"><span class="wb">架空のうなぎ屋を、</span><span class="wb">3つのプランの条件で</span><span class="wb">実際に作り分けました。</span><span class="wb">同じ写真でも、</span><span class="wb">プランで見せ方と機能が変わります。</span></p>
       <div class="plans demo-plans">
         <a class="plan" href="unagi/light/">
           <span class="demo-ph"><img src="unagi/img/unaju.jpg" alt="ライトプランの見本のトップ写真（うな重）" width="1920" height="1280" loading="lazy" decoding="async"></span>
@@ -832,11 +850,11 @@ table{border-collapse:collapse;width:100%}
           <span class="btn btn-sm">見本を見る <span class="arr" aria-hidden="true">→</span></span>
         </a>
         <a class="plan" href="unagi/premium/">
-          <span class="demo-ph"><img src="unagi/img/hitsumabushi.jpg" alt="プレミアムプランの見本の特設ページ写真（ひつまぶし）" width="1920" height="1280" loading="lazy" decoding="async"></span>
+          <span class="demo-ph"><img src="unagi/img/hitsumabushi.jpg" alt="プレミアムプランの見本の料理写真（ひつまぶし）" width="1920" height="1280" loading="lazy" decoding="async"></span>
           <span class="en">Premium</span>
           <h4>プレミアム</h4>
           <p class="amt">月 <b>12,800</b>円</p>
-          <p class="demo-txt">LINE連携・予約フォーム・求人まで入った全部入りです</p>
+          <p class="demo-txt">LINE連携、求人ページ1ページ、定型の軽い業務アプリまで含むプランです</p>
           <span class="btn btn-sm">見本を見る <span class="arr" aria-hidden="true">→</span></span>
         </a>
       </div>
@@ -844,49 +862,24 @@ table{border-collapse:collapse;width:100%}
 
     <div class="tbl-block rv up">
       <h3>月額オプション</h3>
-      <p class="lead">プランに追加できる、毎月のオプションです。</p>
+      <p class="lead"><span class="wb">プランに追加できる、</span><span class="wb">毎月のオプションです。</span></p>
       <table class="tbl tbl-list">
         <tbody>
           <tr><td>公式LINE運用サポート</td><td class="p"><b>+4,980</b>円／月</td></tr>
           <tr><td>業務アプリ保守</td><td class="p"><b>+2,000</b>円／月</td></tr>
-          <tr><td>独自URL追加</td><td class="p"><b>+1,000</b>円／月</td></tr>
-          <tr><td>メール作成</td><td class="p"><b>+500</b>円／月</td></tr>
         </tbody>
       </table>
       <p class="calc">例：プレミアム（12,800円）＋公式LINE運用サポート（4,980円）＋業務アプリ保守（2,000円）＝ <b>月19,780円</b></p>
     </div>
 
-    <div class="tbl-block rv up">
-      <h3>追加料金（買い切り）</h3>
-      <p class="lead">必要なものだけ選べます。毎月の料金ではなく、1回だけのお支払いです。</p>
-      <table class="tbl tbl-list">
-        <tbody>
-          <tr><td>デザイン案の追加</td><td class="p">1案 <b>5,000</b>円まで</td></tr>
-          <tr><td>特注デザイン</td><td class="p"><b>10,000</b>円まで</td></tr>
-          <tr><td>軽微なページ追加</td><td class="p">1ページ <b>3,000</b>円まで</td></tr>
-          <tr><td>求人・特設ページの新規制作<br><small>（プレミアムは1ページ無料）</small></td><td class="p">1ページ <b>15,000</b>円</td></tr>
-          <tr><td>ロゴ作成</td><td class="p"><b>5,000</b>円まで</td></tr>
-          <tr><td>リデザイン</td><td class="p"><b>10,000</b>円まで</td></tr>
-          <tr><td>アニメーション</td><td class="p"><b>3,000</b>円まで</td></tr>
-          <tr><td>パララックス</td><td class="p"><b>3,000</b>円まで</td></tr>
-          <tr><td>スライダー</td><td class="p"><b>3,000</b>円まで</td></tr>
-          <tr><td>動画ヒーロー（トップに動画）</td><td class="p"><b>5,000</b>円まで</td></tr>
-          <tr><td>Instagram自動表示</td><td class="p"><b>5,000</b>円まで</td></tr>
-          <tr><td>英語ページ</td><td class="p"><b>10,000</b>円まで</td></tr>
-          <tr><td>ギミック3点セット</td><td class="p"><b>10,000</b>円まで</td></tr>
-        </tbody>
-      </table>
-      <p class="must">金額は目安です。実際の金額は相談で決まりますが、書いた金額を超えることはありません。</p>
-    </div>
-
     <div class="terms">
-      <div class="term rv up"><h4>最低利用期間</h4><p>6ヶ月です。6ヶ月未満で解約する場合は、15,000円と「残りの月数×月額」の安い方の解約手数料がかかります。</p></div>
-      <div class="term rv up" style="--d:.1s"><h4>解約するとき</h4><p>サイトのファイル一式とドメインをお店にお渡しします。</p><p class="term-note">※ライトプランはサブドメインでの公開のため、ドメインのお渡しはスタンダード・プレミアムプランが対象です。</p></div>
-      <div class="term rv up" style="--d:.2s"><h4>サイトの権利</h4><p>サイトの権利は100％お店のものです。</p></div>
+      <div class="term rv up"><h4>プレミアムの最低利用期間</h4><p>プレミアムは6ヶ月です。6ヶ月未満で解約する場合は、解約事務手数料15,000円、または「残り月数×基本月額」のいずれか安い方がかかります。</p></div>
+      <div class="term rv up" style="--d:.1s"><h4>解約後もお店の資産に</h4><p>どのプランも、解約時にサイトファイル一式をお渡しします。独自ドメインはお店の名義で残ります。</p><p class="term-note">※ライトはサブドメイン公開のため、独自ドメインは含まれません。</p></div>
+      <div class="term rv up" style="--d:.2s"><h4><span class="wb">サイトの権利は</span><span class="wb">100％お店のもの</span></h4><p>サイトと独自ドメインはお店の資産として管理します。スタンダード・プレミアムはドメイン取得・維持費込みです。</p></div>
     </div>
 
     <div class="price-cta rv up">
-      <p>どのプランが合うか分からなくても大丈夫です。お店の状況を聞いて、一緒に決めます。</p>
+      <p><span class="wb">どのプランが合うか</span><span class="wb">分からなくても大丈夫です。</span><span class="wb">お店の状況を聞いて、</span><span class="wb">一緒に決めます。</span></p>
       <div class="btns">
         <a class="btn btn-line line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">LINEで料金を相談する <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -904,7 +897,7 @@ table{border-collapse:collapse;width:100%}
         <p>「こんなサイトは作れる？」「うちだといくらになる？」など、短いメッセージで大丈夫です。相談と見積もりは無料です。</p>
         <p>友だち追加をして、トークで気軽に送ってください。</p>
         <div class="premium-note">
-          <h3>プレミアムプランの公式LINE連携</h3>
+          <h3><span class="wb">プレミアムプランの</span><span class="wb">公式LINE連携</span></h3>
           <p>お店の公式LINEの設定と、リッチメニュー（トーク画面下のメニュー）を作り、サイトとつなげます。配信などの運用までお任せいただく場合は、公式LINE運用サポート（+4,980円／月）を追加できます。</p>
         </div>
       </div>
@@ -923,7 +916,7 @@ table{border-collapse:collapse;width:100%}
     <div class="sec-head center rv up">
       <span class="script">Flow</span>
       <h2>制作の流れ</h2>
-      <p class="lead">相談から公開まで、目安は2〜4週間です。</p>
+      <p class="lead"><span class="wb">相談から公開まで、</span><span class="wb">目安は2〜4週間です。</span></p>
     </div>
     <ol class="steps" id="steps">
       <li class="step" style="--d:0s"><span class="n">1</span><div class="step-body"><h3>ご相談</h3><p>LINEで、お店のことや作りたいサイトのイメージを聞かせてください。ご契約のときは実際にお店へ伺います。</p></div></li>
@@ -942,7 +935,7 @@ table{border-collapse:collapse;width:100%}
         <div class="sec-head rv left">
           <span class="script">FAQ</span>
           <h2>よくある質問</h2>
-          <p class="lead">ほかにも気になることがあれば、LINEで聞いてください。</p>
+          <p class="lead"><span class="wb">ほかにも気になることがあれば、</span><span class="wb">LINEで聞いてください。</span></p>
         </div>
         <div class="faq-photo rz hz"><img src="img/faq.jpg" alt="窓辺のテーブルと花瓶" width="814" height="350" loading="lazy" decoding="async"></div>
       </div>
@@ -952,8 +945,8 @@ table{border-collapse:collapse;width:100%}
           <details><summary>パソコンに詳しくなくても大丈夫ですか？</summary><div class="ans"><p>大丈夫です。必要なのはお店の写真や伝えたいことだけです。難しい作業はすべてこちらで行います。</p></div></details>
           <details><summary>相談だけでも料金はかかりますか？</summary><div class="ans"><p>相談と見積もりは無料です。公式LINEから気軽に送ってください。</p></div></details>
           <details><summary>公開までどれくらいかかりますか？</summary><div class="ans"><p>内容によりますが、目安は2〜4週間ほどです。デザイン確認の段階で修正の希望も伺います。</p></div></details>
-          <details><summary>公開後の更新もお願いできますか？</summary><div class="ans"><p>はい。メニューや営業時間の変更など、プランに合わせて更新します。ライトプランは1回2,000円、スタンダードは月2回まで、プレミアムは月5回まで料金内で対応します。</p></div></details>
-          <details><summary>解約したらサイトはどうなりますか？</summary><div class="ans"><p>サイトのファイル一式とドメインをお店にお渡しします。サイトの権利は100％お店のものです。なお、最低利用期間は6ヶ月で、6ヶ月未満の解約は15,000円と「残りの月数×月額」の安い方の解約手数料がかかります。</p></div></details>
+          <details><summary>公開後の更新もお願いできますか？</summary><div class="ans"><p>はい。メニューや営業時間の変更など、プランに合わせて対応します。ライトはご依頼ごとに2,000円、スタンダードは月2回まで、プレミアムは月5回まで無料です。プレミアムは優先対応します。</p></div></details>
+          <details><summary>解約したらサイトはどうなりますか？</summary><div class="ans"><p>解約時はどのプランもサイトファイル一式をお渡しします。スタンダード・プレミアムの独自ドメインはお店名義で残り、サイトの権利は100％お店のものです。プレミアムのみ最低利用期間が6ヶ月です。6ヶ月未満の解約では、事務手数料15,000円または「残り月数×基本月額」の安い方が適用されます。</p></div></details>
           <details><summary>LINEだけお願いできますか？</summary><div class="ans"><p>はい、公式LINEの開設やリッチメニューだけのご相談もできます。内容によって料金が変わるので、まずはLINEで内容を聞かせてください。</p></div></details>
         </div>
       </div>
@@ -967,7 +960,7 @@ table{border-collapse:collapse;width:100%}
   <div class="cta-in">
     <span class="script rv up">Contact</span>
     <h2 class="rv up" style="--d:.1s">まずは、気軽に<br>相談してください。</h2>
-    <p class="rv up" style="--d:.2s">相談と見積もりは無料です。作ったデザインを見てから決められます。</p>
+    <p class="rv up" style="--d:.2s"><span class="wb">相談と見積もりは無料です。</span><span class="wb">作ったデザインを見てから決められます。</span></p>
     <div class="btns rv up" style="--d:.3s">
       <a class="btn btn-line line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">LINEで相談する <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener">Instagramを見る <span class="arr" aria-hidden="true">→</span></a>
@@ -1139,6 +1132,22 @@ const LINE_URL = "https://lin.ee/YgR0TiO";
     const fo = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); upd(); });
     watch.forEach(el => { vis.set(el, el === hero); fo.observe(el); });
   }
+})();
+</script>
+<script>
+(() => {
+  const intro = document.getElementById('siteIntro');
+  if (!intro) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem('takeIntroSeen') === '1';
+    if (!seen) sessionStorage.setItem('takeIntroSeen', '1');
+  } catch (_) {}
+  if (reduce || seen) { intro.remove(); return; }
+  intro.addEventListener('animationend', e => {
+    if (e.animationName === 'siteIntroExit') intro.remove();
+  });
 })();
 </script>
 </body>

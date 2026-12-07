@@ -1,811 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>うなぎ処 松月｜プレミアムプランの見本（制作サンプル）</title>
-<meta name="description" content="プレミアムプラン（月12,800円）で作った、架空のうなぎ屋のホームページの見本です。">
-<meta name="robots" content="noindex">
-<style>
-:root{
-  --ink:#1f1b17;--brown:#4a3222;--brown-d:#2e2118;--sub:#6f6154;--line:#ddcfb6;--wash:#f1e9d7;--bg:#ece1cb;--paper:#e9dec6;--card:#faf5ea;--brass:#a5834e;--green:#06C755;
-  --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
-  --gothic:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo",sans-serif;
-  --pad:max(5vw,20px);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 var(--gothic);letter-spacing:.04em;overflow-x:clip}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-p,h1,h2,h3,dl,dd,ul{margin:0}
-ul{padding:0;list-style:none}
-h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
-.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad)}
-.sec{padding:clamp(120px,15vw,220px) 0}
-.sec-head{text-align:center;margin-bottom:clamp(52px,7vw,96px)}
-.sec-head small{display:flex;align-items:center;justify-content:center;gap:18px;font-size:11px;letter-spacing:.55em;color:#8a6d3b}
-.sec-head small::before,.sec-head small::after{content:"";width:44px;height:1px;background:currentColor;opacity:.5}
-.sec-head small::before{margin-right:.42em}
-.sec-head h2{font-size:clamp(30px,4vw,44px);line-height:1.5;margin-top:.5em;letter-spacing:.3em;padding-left:.3em}
-.sec-head h2::after{content:"";display:block;width:1px;height:clamp(28px,4vw,44px);background:var(--brown);margin:.8em auto 0;opacity:.7}
-.sec-head p{margin-top:1.4em;color:var(--sub);letter-spacing:.08em}
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 32px;border:1px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.12em;transition:background .45s ease,color .45s ease,border-color .45s ease}
-.btn:hover{background:var(--ink);color:#fff}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#3b2d23;border-color:#3b2d23;color:#fff}
-/* hover sheen (premium only) */
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));transform:skewX(-20deg);pointer-events:none}
-.btn:hover::after,.btn:focus-visible::after{left:135%;transition:left .9s cubic-bezier(.2,.7,.2,1)}
-
-/* header + plan label */
-.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(243,236,220,.96);border-bottom:1px solid rgba(165,131,78,.4)}
-.logo{font-family:var(--mincho);font-size:22px;font-weight:600;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
-.logo small{font-size:.62em;margin-right:.4em;letter-spacing:.1em}
-.gnav ul{display:flex;gap:clamp(14px,2.4vw,30px);font-size:14px}
-.gnav a{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
-.gnav a{background:linear-gradient(currentColor,currentColor) no-repeat left calc(100% - 8px)/0 1px;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
-.gnav a:hover{background-size:100% 1px}
-.planbar{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.08em;text-align:center;padding:8px var(--pad);line-height:1.7}
-.planbar b{font-weight:600}
-.planbar a{color:#e6d8c3;margin-left:1em;white-space:nowrap}
-
-/* hero */
-.hero{position:relative;height:min(86svh,820px);min-height:460px;overflow:hidden;background:var(--brown-d)}
-.hero img{position:absolute;left:0;top:-12%;width:100%;max-width:none;height:124%;object-fit:cover;object-position:45% 50%;
-  translate:0 var(--py,0px);animation:kenburns 34s ease-in-out infinite alternate;will-change:transform}
-@keyframes kenburns{from{scale:1.02}to{scale:1.14}}
-@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-html.op-done .hero h1 small{animation:heroIn 1.3s .05s cubic-bezier(.2,.7,.2,1) both}
-html.op-done .hero h1 .h-name{display:block;animation:heroIn 1.5s .35s cubic-bezier(.2,.7,.2,1) both}
-html.op-done .hero-copy p{animation:heroIn 1.4s .95s cubic-bezier(.2,.7,.2,1) both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 40%,rgba(20,14,10,.75) 100%)}
-.hero-copy{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(32px,6vw,64px);color:#fff;max-width:1040px;margin:0 auto}
-.hero-copy p{font-size:clamp(14px,1.6vw,17px);letter-spacing:.12em}
-.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.3;margin-top:.15em;text-shadow:0 2px 18px rgba(0,0,0,.3)}
-.hero h1 small{display:block;font-size:.36em;letter-spacing:.3em;margin-bottom:.3em}
-
-/* kodawari */
-.kodawari{background:var(--wash)}
-.wide-ph{aspect-ratio:16/9;overflow:hidden;background:#ddd}
-.wide-ph img{width:100%;height:100%;object-fit:cover}
-.kodawari-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);margin-top:clamp(24px,3vw,40px)}
-.kodawari-txt h3{font-size:clamp(19px,2vw,22px);margin-bottom:.5em}
-.kodawari-txt p{font-size:14.5px}
-
-/* menu: photo full width */
-.menu{background:#fff}
-.dish{margin:0 0 clamp(56px,7vw,88px)}
-.dish:last-child{margin-bottom:0}
-.dish-ph{aspect-ratio:3/2;overflow:hidden;background:var(--wash)}
-.dish-ph img{width:100%;height:100%;object-fit:cover}
-.dish-body{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
-.dish h3{font-size:clamp(22px,2.6vw,28px)}
-.price{font-family:var(--mincho);font-size:clamp(20px,2.2vw,24px);font-weight:600;white-space:nowrap}
-.price small{font-size:.6em;margin-left:.1em}
-.dish-txt{margin-top:12px;color:var(--sub);font-size:14.5px}
-.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);margin-top:16px}
-.grades li{text-align:center;padding:14px 8px;line-height:1.6}
-.grades li+li{border-left:1px solid var(--line)}
-.grades b{display:block;font-family:var(--mincho);font-size:22px;font-weight:600}
-.grades span{display:block;font-size:12.5px;color:var(--sub)}
-.grades em{display:block;font-style:normal;font-family:var(--mincho);font-size:18px;font-weight:600}
-
-/* news */
-.news{background:var(--wash)}
-.news-list{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
-.news-list li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:20px 4px;border-bottom:1px solid var(--line)}
-.news-list time{font-family:var(--mincho);font-weight:600;color:var(--brown)}
-
-/* instagram */
-.insta{background:#fff}
-.ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:760px;margin:0 auto}
-.ig-grid a{display:block;aspect-ratio:1;overflow:hidden}
-.ig-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.ig-grid a:hover img{transform:scale(1.05)}
-.ig-foot{text-align:center;margin-top:28px}
-.ig-foot p{margin-bottom:16px}
-.ig-ico{width:22px;height:22px;flex:none}
-
-/* access: map mock */
-.access{background:var(--wash)}
-.map{position:relative;aspect-ratio:16/8;overflow:hidden;border:1px solid #d7d1c5;
-  background:
-    linear-gradient(90deg,transparent 0 46%,#fff 46% 48.5%,transparent 48.5%),
-    linear-gradient(0deg,transparent 0 58%,#fff 58% 61%,transparent 61%),
-    linear-gradient(28deg,transparent 0 63%,#f6d58e 63% 65.5%,transparent 65.5%),
-    linear-gradient(-14deg,transparent 0 22%,#b8d6ea 22% 27%,transparent 27%),
-    repeating-linear-gradient(90deg,transparent 0 78px,#fbfaf7 78px 81px),
-    repeating-linear-gradient(0deg,transparent 0 64px,#fbfaf7 64px 67px),
-    #ebe7df}
-.map::before{content:"";position:absolute;left:12%;top:12%;width:16%;height:22%;background:#cfe3c4;border-radius:6px}
-.map-pin{position:absolute;left:47.3%;top:59.5%;width:30px;height:30px;margin:-30px 0 0 -15px;background:#d93025;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.map-pin::after{content:"";position:absolute;left:10px;top:10px;width:10px;height:10px;border-radius:50%;background:#7a1a12}
-.map-label{position:absolute;left:calc(47.3% + 20px);top:calc(59.5% - 32px);background:#fff;padding:2px 10px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap}
-.map-card{position:absolute;left:10px;top:10px;background:#fff;padding:10px 14px;font-size:12.5px;line-height:1.6;box-shadow:0 1px 4px rgba(0,0,0,.25);max-width:calc(100% - 20px)}
-.map-card b{display:block;font-size:14px}
-.map-card span{color:#1a73e8}
-.map-zoom{position:absolute;right:10px;bottom:10px;display:grid;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.map-zoom i{width:30px;height:30px;display:grid;place-items:center;font-style:normal;font-size:18px;color:#555}
-.map-zoom i+i{border-top:1px solid #e5e5e5}
-.access-body{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;margin-top:22px}
-.map-note{font-size:12.5px;color:var(--sub);margin-top:10px}
-
-/* info */
-.info{background:#fff}
-.info-ph{aspect-ratio:16/9;overflow:hidden;margin-bottom:clamp(28px,4vw,44px)}
-.info-ph img{width:100%;height:100%;object-fit:cover}
-.info-list{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line)}
-.info-list div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:18px clamp(18px,3vw,32px)}
-.info-list div+div{border-top:1px solid var(--line)}
-.info-list dt{font-family:var(--mincho);font-weight:600;letter-spacing:.12em}
-.info-list dd{font-size:15px}
-
-/* plan note */
-.plan-note{padding:clamp(48px,6vw,72px) 0;background:var(--wash)}
-.note-box{max-width:720px;margin:0 auto;border:2px solid var(--ink);background:#fff;padding:clamp(22px,3vw,34px)}
-.note-box h2{font-size:18px;margin-bottom:.8em}
-.note-box li{position:relative;padding:.35em 0 .35em 1.3em;font-size:14.5px}
-.note-box li::before{content:"";position:absolute;left:.1em;top:1.05em;width:7px;height:7px;background:var(--brown)}
-.note-box .back{display:inline-block;margin-top:1.2em;font-size:14px}
-
-/* ===== premium only ===== */
-.btn-line{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
-.btn-line:hover{background:#05b04b;color:#fff;border-color:#05b04b}
-.btn-line svg{width:22px;height:22px;flex:none}
-
-/* seasonal special */
-.special{background:var(--brown-d);color:#f3ece2}
-.special .sec-head small{color:#cbb896}
-.special .sec-head h2{color:#fff}
-.special .sec-head h2::after{background:#cbb896}
-.special .sec-head p{color:#ddd2c2}
-.sp-ph{position:relative;aspect-ratio:16/9;overflow:hidden}
-.sp-ph img{width:100%;height:100%;object-fit:cover}
-.sp-tag{position:absolute;left:0;top:clamp(16px,3vw,28px);background:#8c2f1c;color:#fff;font-family:var(--mincho);font-weight:600;letter-spacing:.14em;padding:8px 18px;font-size:clamp(14px,1.6vw,17px)}
-.sp-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(24px,4vw,56px);margin-top:clamp(24px,3vw,40px);align-items:start}
-.sp-body h3{font-size:clamp(22px,2.6vw,30px);color:#fff}
-.sp-body .price{color:#fff;margin-top:.3em;display:block}
-.sp-body p.txt{font-size:14.5px;margin-top:.8em}
-.sp-list{border:1px solid rgba(255,255,255,.25);padding:18px 22px;font-size:14px}
-.sp-list div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:6px 0}
-.sp-list div+div{border-top:1px solid rgba(255,255,255,.15)}
-.sp-list dt{color:#cbb896}
-
-/* official LINE + rich menu mock */
-.line-sec{background:#fff}
-.line-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,5vw,72px);align-items:center;justify-content:center}
-.line-grid h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:.6em}
-.line-grid ul{margin:1em 0 1.6em}
-.line-grid li{position:relative;padding:.3em 0 .3em 1.3em;font-size:14.5px}
-.line-grid li::before{content:"";position:absolute;left:.1em;top:1em;width:8px;height:8px;border-radius:50%;background:var(--green)}
-.lphone{border-radius:34px;background:#1c1c1e;padding:10px;box-shadow:0 20px 44px rgba(30,20,10,.2)}
-.lscreen{border-radius:25px;overflow:hidden;background:#8aa4c8;display:flex;flex-direction:column}
-.lbar{background:#fff;padding:12px 14px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
-.lbar i{width:28px;height:28px;border-radius:50%;background:var(--brown);flex:none}
-.lchat{padding:16px 12px 18px;display:grid;gap:10px;min-height:150px}
-.lmsg{background:#fff;border-radius:16px;padding:9px 13px;font-size:12.5px;line-height:1.6;max-width:85%}
-.rich{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#e7e2d8;padding:2px}
-.rich span{display:grid;place-items:center;gap:4px;aspect-ratio:1/.82;background:var(--brown);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;text-align:center}
-.rich span:nth-child(even){background:var(--brown-d)}
-.rich svg{width:26px;height:26px;opacity:.85}
-.lmenu-bar{background:#fff;text-align:center;font-size:12px;color:#555;padding:7px 0}
-.mock-note{text-align:center;font-size:12.5px;color:var(--sub);margin-top:12px}
-
-/* reservation app mock */
-.reserve{background:var(--wash)}
-.rsv-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
-.rsv-form{background:#fff;border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
-.rsv-form h3,.rsv-admin h3{font-size:19px;margin-bottom:1em}
-.field{display:grid;gap:6px;margin-bottom:16px}
-.field label{font-size:13.5px;font-weight:600}
-.field input,.field select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border:1px solid #cfc7bb;background:#fff;color:var(--ink);border-radius:0;width:100%;-webkit-appearance:none;appearance:none}
-.field select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center}
-.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-.rsv-form .btn{width:100%;margin-top:6px;cursor:pointer;font-family:inherit}
-.rsv-msg{margin-top:12px;font-size:13.5px;color:#8c2f1c;min-height:1.5em}
-.rsv-note{margin-top:14px;font-size:13px;color:var(--sub);border-left:3px solid var(--brown);padding-left:12px}
-.rsv-admin{background:var(--ink);color:#fff;padding:clamp(22px,3vw,32px)}
-.rsv-admin h3{color:#fff}
-.rsv-admin small{display:block;font-size:12px;color:#c9bfb1;margin:-.6em 0 1em}
-.rsv-admin li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.15);font-size:14px}
-.rsv-admin li b{font-weight:600}
-.rsv-admin li em{font-style:normal;font-size:12px;background:#4a3222;padding:1px 8px;align-self:center;white-space:nowrap}
-
-/* recruit */
-.recruit{background:#fff}
-.rec-table{max-width:760px;margin:clamp(24px,3vw,40px) auto 0;border:1px solid var(--line)}
-.rec-table div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:16px clamp(18px,3vw,28px)}
-.rec-table div+div{border-top:1px solid var(--line)}
-.rec-table dt{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
-.rec-apply{text-align:center;margin-top:28px}
-.rec-apply p{margin-bottom:14px}
-
-/* footer */
-.site-footer{background:var(--brown-d);color:#eee6da;padding:44px 0 calc(32px + env(safe-area-inset-bottom));text-align:center;font-size:13.5px}
-.site-footer .f-name{font-family:var(--mincho);font-size:20px;font-weight:600;letter-spacing:.14em;color:#fff}
-.site-footer address{font-style:normal;margin-top:.6em}
-.site-footer .sample{display:inline-block;margin-top:18px;border:1px solid #cbb896;color:#fff;padding:5px 16px;font-size:13px}
-.site-footer .copy{margin-top:16px;font-size:12px;color:#b3a794}
-
-@media (max-width:760px){
-  .site-header{flex-wrap:wrap;gap:0;padding-bottom:0}
-  .gnav{width:calc(100% + 2 * var(--pad));margin:4px calc(-1 * var(--pad)) 0;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}
-  .gnav::-webkit-scrollbar{display:none}
-  .gnav ul{padding:0 var(--pad);gap:22px;font-size:13.5px}
-  html{scroll-padding-top:110px}
-  .kodawari-txt,.sp-body,.line-grid,.rsv-grid{grid-template-columns:1fr}
-  .lphone{max-width:340px;margin:0 auto;width:100%}
-}
-@media (max-width:640px){
-  body{font-size:14.5px}
-  .hero{height:76svh;min-height:420px}
-  .wide-ph,.info-ph{aspect-ratio:4/3;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
-  .dish-ph{aspect-ratio:4/3;margin:0 calc(-1 * var(--pad))}
-  .info-list div{grid-template-columns:1fr;gap:2px}
-  .grades b{font-size:19px}
-  .news-list li{grid-template-columns:1fr}
-  .map{aspect-ratio:4/3.4}
-  .access-body .btn,.ig-foot .btn,.line-grid .btn,.rec-apply .btn{width:100%}
-  .sp-ph{aspect-ratio:4/3;margin:0 calc(-1 * var(--pad))}
-  .rec-table div{grid-template-columns:1fr;gap:2px}
-}
-
-/* ===== premium finishing ===== */
-::selection{background:var(--brown);color:#fff}
-html{scrollbar-color:#9c8670 #eee4d0}
-::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-track{background:#eee4d0}
-::-webkit-scrollbar-thumb{background:#9c8670;border:3px solid #eee4d0}
-::-webkit-scrollbar-thumb:hover{background:var(--brown)}
-
-/* menu: refined type + offset frame behind each photo */
-.dish h3{letter-spacing:.16em}
-.dish .price{color:var(--brown)}
-.dish-body{padding-top:24px}
-.grades{background:#f3ecda}
-@media (min-width:641px){
-  .dish{margin-bottom:clamp(72px,9vw,120px)}
-  .dish-ph{box-shadow:16px 16px 0 -1px var(--paper),16px 16px 0 0 #c8af7f;margin-right:16px}
-}
-
-/* collage: main photo + overlapping sub photo + vertical label */
-.collage{position:relative;padding-bottom:clamp(56px,10vw,128px)}
-.collage-sub{position:absolute;right:calc(-.5 * var(--pad));bottom:0;width:36%;aspect-ratio:4/3;overflow:hidden;border:8px solid var(--wash);box-shadow:0 18px 40px rgba(46,33,24,.18);z-index:1}
-.collage-sub img{width:100%;height:100%;object-fit:cover}
-.v-label{position:absolute;z-index:2;left:clamp(14px,2.4vw,32px);top:clamp(14px,3vw,36px);writing-mode:vertical-rl;font-family:var(--mincho);font-weight:600;font-size:clamp(14px,1.7vw,19px);letter-spacing:.6em;color:#fff;background:rgba(20,14,10,.45);padding:1.1em .7em .5em}
-@media (max-width:640px){
-  .collage-sub{right:0;width:46%;border-width:5px}
-  .v-label{left:0}
-}
-
-/* marquee band */
-.marquee{overflow:hidden;white-space:nowrap;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(14px,2vw,22px) 0;color:#a39380;font-family:var(--mincho);font-size:clamp(14px,1.7vw,19px);letter-spacing:.4em;line-height:1.6}
-.mq-track{display:flex;width:max-content;animation:marquee 70s linear infinite}
-.mq-track span{flex:none}
-.marquee.rev .mq-track{animation-direction:reverse}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-/* photo hover: slow zoom */
-.dish-ph img,.wide-ph img,.sp-ph img,.info-ph img,.collage-sub img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-
-/* staggered reveal (classes are added by JS only) */
-.rv{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.rv.is-in{opacity:1;transform:none}
-.rv-ph{opacity:0;transition:opacity 1.2s ease var(--d,0s)}
-.rv-ph img{transform:scale(1.06);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.rv-ph.is-in{opacity:1}
-.rv-ph.is-in img{transform:scale(1)}
-
-@media (hover:hover){
-  html .dish:hover .dish-ph img,html .wide-ph:hover img,html .sp-ph:hover img,html .info-ph:hover img,html .collage-sub:hover img{transform:scale(1.05)}
-}
-
-.count{font-variant-numeric:tabular-nums}
-
-/* ===== washi paper ground: real washi texture photo on a warm kinari base ===== */
-.menu,.line-sec,.insta,.recruit,.info{
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(180deg,rgba(233,222,198,.66),rgba(233,222,198,.58) 45%,rgba(233,222,198,.64)),
-    url("../img/washi.jpg");
-  background-size:auto,620px auto;
-}
-.kodawari,.news,.reserve,.access,.plan-note{
-  background-color:var(--wash);
-  background-image:
-    linear-gradient(rgba(241,233,215,.84),rgba(241,233,215,.84)),
-    url("../img/washi.jpg");
-  background-size:auto,620px auto;
-}
-/* warm cards resting on the paper ground */
-.btn:not(.btn-dark):not(.btn-line){background:var(--card)}
-.rsv-form,.info-list,.note-box{background:var(--card)}
-.field input,.field select{background-color:var(--card)}
-/* brass accents: heading rules in a muted brass gradient */
-.sec-head small::before,.sec-head small::after{background:linear-gradient(90deg,rgba(165,131,78,0),var(--brass),rgba(165,131,78,0));opacity:.85}
-.sec-head h2::after{background:linear-gradient(180deg,var(--brass),rgba(165,131,78,.12));opacity:1}
-/* photo finish: hairline frame + soft shadow */
-.dish-ph,.wide-ph,.info-ph,.sp-ph{outline:1px solid rgba(74,50,34,.25);outline-offset:-1px}
-.wide-ph,.info-ph,.sp-ph{box-shadow:0 16px 36px rgba(46,33,24,.12)}
-
-/* ===== modern × wa luxury ===== */
-:root{--ease:cubic-bezier(.22,1,.36,1)}
-.logo{letter-spacing:.22em}
-.gnav ul{font-size:13px;letter-spacing:.18em}
-.hero h1{letter-spacing:.16em}
-
-/* hero: hairline inner frame + english label + vertical text */
-.hero-frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.38);pointer-events:none;z-index:1}
-.hero-en{position:absolute;z-index:2;top:36px;left:38px;font-size:10.5px;letter-spacing:.5em;color:rgba(255,255,255,.88)}
-.hero-v{position:absolute;z-index:2;right:40px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mincho);font-weight:600;font-size:clamp(14px,1.8vw,18px);letter-spacing:.5em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.4)}
-html.op-done .hero-en{animation:heroIn 1.8s 1s var(--ease) both}
-html.op-done .hero-v{animation:fadeOnly 2.2s 1.3s ease both}
-@keyframes fadeOnly{from{opacity:0}to{opacity:1}}
-@media (max-width:640px){
-  .hero-frame{inset:10px}
-  .hero-en{top:24px;left:24px;font-size:9px;letter-spacing:.38em}
-  .hero-v{right:25px;font-size:13px;letter-spacing:.42em}
-}
-
-/* watermark kanji: one large, very faint character behind each section */
-.sec{position:relative}
-.sec[data-kanji]{overflow:hidden}
-.sec[data-kanji]::before{content:attr(data-kanji);position:absolute;top:clamp(4px,1.6vw,26px);right:calc(var(--pad)*.45);z-index:0;font-family:var(--mincho);font-weight:600;font-size:clamp(170px,24vw,300px);line-height:1;color:rgba(74,50,34,.05);pointer-events:none}
-.sec[data-kanji].wm-l::before{right:auto;left:calc(var(--pad)*.45)}
-.special[data-kanji]::before{color:rgba(243,236,226,.055)}
-.sec>.wrap{position:relative;z-index:1}
-
-/* motion quality: slower, softer easing everywhere */
-.rv{transition:opacity 1.5s var(--ease) var(--d,0s),transform 1.6s var(--ease) var(--d,0s)}
-.rv-ph{transition:opacity 1.4s ease var(--d,0s)}
-.rv-ph img{transition:transform 2.2s var(--ease) var(--d,0s)}
-.mq-track{animation-duration:90s}
-
-/* curtain reveal for wide photos: the image itself opens top-to-bottom */
-.rv-clip img{clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:transform 2.2s var(--ease) var(--d,0s),clip-path 1.7s var(--ease) var(--d,0s)}
-.rv-clip.is-in img{clip-path:inset(0 0 0% 0);transform:scale(1)}
-
-/* buttons + footer: quiet minimal */
-.btn{letter-spacing:.24em;padding:0 42px;font-size:13.5px;min-height:54px}
-.site-footer .f-name{font-size:24px;letter-spacing:.3em;padding-left:.3em}
-
-/* asymmetry (desktop): menu photos alternate widths, kodawari text is staggered */
-@media (min-width:641px){
-  .menu .dish:nth-of-type(odd) .dish-ph{width:94%}
-  .menu .dish:nth-of-type(even) .dish-ph{width:86%;margin-left:auto}
-  .menu .dish:nth-of-type(even) .dish-body,.menu .dish:nth-of-type(even) .dish-txt{margin-left:14%}
-}
-@media (min-width:761px){
-  .kodawari-txt{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-  .kodawari-txt>div:nth-child(2){margin-top:clamp(28px,4vw,54px)}
-}
-
-/* opening overlay: auto-dismisses by CSS animation even without JS */
-.op{position:fixed;inset:0;z-index:200;background:var(--brown-d);display:flex;align-items:center;justify-content:center;animation:opOut .6s cubic-bezier(.7,0,.2,1) 1.9s forwards}
-.op-inner{text-align:center;color:#f3ece2;padding:0 20px}
-.op-sub{font-family:var(--mincho);font-size:clamp(14px,2vw,17px);letter-spacing:.5em;padding-left:.5em;opacity:0;animation:opFade 1.1s ease .15s forwards}
-.op-name{font-family:var(--mincho);font-weight:600;font-size:clamp(52px,10vw,84px);letter-spacing:.22em;padding-left:.22em;line-height:1.25;opacity:0;animation:opFade 1.3s ease .35s forwards}
-.op-line{display:block;width:min(220px,50vw);height:1px;background:#cbb896;margin:26px auto 0;transform:scaleX(0);animation:opLine 1s cubic-bezier(.2,.7,.2,1) .85s forwards}
-.op.is-done{animation:none;transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s linear .5s}
-@keyframes opFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes opLine{to{transform:scaleX(1)}}
-@keyframes opOut{to{transform:translateY(-100%);visibility:hidden;pointer-events:none}}
-
-@media (prefers-reduced-motion:reduce){
-  .op{display:none}
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero img{translate:none!important;scale:none!important}
-  .rv,.rv-ph{opacity:1!important;transform:none!important}
-  .rv-ph img,.rv-clip img{clip-path:none!important}
-  .rv-ph img,html .dish:hover .dish-ph img,html .wide-ph:hover img,html .sp-ph:hover img,html .info-ph:hover img,html .collage-sub:hover img,.ig-grid a:hover img{transform:none!important}
-  .btn::after{display:none}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#171916">
+  <title>うなぎ処 松月 — 炭火の余韻を味わう。｜プレミアムプラン見本</title>
+  <meta name="description" content="山梨・甲府のうなぎ処 松月。炭火うなぎと季節の品、公式LINE・店舗情報をご紹介するプレミアムプランの制作サンプルです。">
+  <script>try{if(!sessionStorage.getItem('shogetsu-premium-opening')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.opening='on';sessionStorage.setItem('shogetsu-premium-opening','1')}}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.opening='on'}</script>
+  <link rel="preload" as="image" href="../img/exterior.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="../restaurant.css">
 </head>
-<body>
-
-<div class="op" id="op" aria-hidden="true">
-  <div class="op-inner">
-    <p class="op-sub">うなぎ処</p>
-    <p class="op-name">松月</p>
-    <span class="op-line"></span>
+<body data-plan="premium">
+  <div class="opening" aria-hidden="true">
+    <div class="opening__photo"><img src="../img/exterior.jpg" alt=""></div><span class="opening__frame"></span>
+    <div class="opening__content"><span class="opening__kicker">SUMIBI · KOSHU · YAMANASHI</span><span class="opening__title"><span>松</span><span>月</span></span><span class="opening__rule"></span><span class="opening__copy">炭火の余韻を、ゆっくりと。</span></div>
+    <span class="opening__index">SHOGETSU · A QUIET MOMENT AROUND THE TABLE</span>
   </div>
-</div>
 
-<header class="site-header">
-  <a class="logo" href="#top"><small>うなぎ処</small>松月</a>
-  <nav class="gnav" aria-label="メニュー">
-    <ul>
-      <li><a href="#special">丑の日</a></li>
-      <li><a href="#menu">お品書き</a></li>
-      <li><a href="#news">お知らせ</a></li>
-      <li><a href="#line">公式LINE</a></li>
-      <li><a href="#reserve">予約</a></li>
-      <li><a href="#access">アクセス</a></li>
-      <li><a href="#recruit">求人</a></li>
-    </ul>
-  </nav>
-</header>
-<p class="planbar"><b>プレミアムプランの見本です｜月12,800円</b><a href="../../index.html#unagi-compare">← プランの比較に戻る</a></p>
+  <aside class="sample-ribbon"><b>PREMIUM PLAN / WEBSITE SAMPLE</b><span>初期制作費0円 · 月額12,800円 · 月5回まで更新無料・優先対応 · LINE・求人・業務アプリ</span><a href="../../index.html#unagi-compare">プランを見る</a></aside>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="うなぎ処 松月 トップ"><span>松月</span><small>SUMIBI UNAGI · KOFU</small></a>
+    <nav class="main-nav" aria-label="メインナビゲーション"><a href="#story">松月のこと</a><a href="#menu">お品書き</a><a href="#line">公式LINE</a><a href="#access">店舗情報</a></nav>
+    <a class="head-call" href="#line">ご予約</a>
+  </header>
 
-<main id="top">
-  <section class="hero" aria-label="トップ">
-    <img src="../img/exterior.jpg" alt="夕方の松月の外観。のれんと提灯、店先の焼き場" width="1920" height="1280" fetchpriority="high">
-    <span class="hero-frame" aria-hidden="true"></span>
-    <p class="hero-en" aria-hidden="true">UNAGI-DOKORO&nbsp;&nbsp;SHOZETSU</p>
-    <p class="hero-v" aria-hidden="true">炭火で焼く、うなぎの店</p>
-    <div class="hero-copy">
-      <h1><small>うなぎ処</small><span class="h-name">松月</span></h1>
-      <p>注文を受けてから炭火で焼く、うなぎの店です。</p>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div class="mq-track"><span>うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ― うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ―&nbsp;</span><span>うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ― うな重 ― 蒲焼き ― 白焼き ― ひつまぶし ― 肝吸い ―&nbsp;</span></div></div>
-
-  <section class="kodawari sec" id="kodawari" data-kanji="炭">
-    <div class="wrap">
-      <div class="sec-head"><small>KODAWARI</small><h2>炭火とタレ</h2></div>
-      <div class="collage">
-        <div class="wide-ph"><img src="../img/grill.jpg" alt="炭火の焼き場でうなぎを焼いているところ" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <div class="collage-sub"><img src="../img/kabayaki.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <p class="v-label" aria-hidden="true">炭火とタレ</p>
+  <main id="top">
+    <section class="hero" aria-labelledby="premium-title">
+      <img class="hero__image" src="../img/exterior.jpg" alt="夜の松月。暖簾と提灯が静かに灯る木造の店構え" width="1920" height="1280" fetchpriority="high">
+      <div class="hero__inner">
+        <p class="hero__kicker">A TABLE FOR THE UNHURRIED</p>
+        <h1 class="hero__title" id="premium-title"><small>甲府の夜に、炭火の香り。</small><span>松月の</span><span>うなぎ。</span></h1>
+        <p class="hero__copy"><span class="wb">焼き上がりを待つ時間まで、</span><span class="wb">心ほどけるひとときに。</span><br><span class="wb">一尾ずつ、</span><span class="wb">炭火と職人の手で仕上げます。</span></p>
+        <div class="button-row"><a class="button" href="#menu">お品書きを見る</a><a class="button button--light" href="#line">LINEでご予約</a></div>
       </div>
-      <div class="kodawari-txt">
-        <div>
-          <h3>注文を受けてから、炭火で焼きます</h3>
-          <p>うなぎは注文を受けてから、備長炭の焼き場で焼きます。皮目からじっくり焼いて余分な脂を落とすので、皮はパリッと、身はふっくら仕上がります。焼き上がりまで20分ほどお待ちください。</p>
+      <p class="hero__side">山梨の旬と、炭火の仕事。</p><span class="hero__serial">SHOGETSU · KOFU / 01—25</span>
+    </section>
+
+    <section class="section section--story premium-reveal" id="story">
+      <div class="wrap story-grid">
+        <div class="story-copy"><span class="eyebrow">THE CRAFT · SINCE 1988</span><h2><span class="wb">急がず、焦らず。</span><br><span class="wb">炭火と向き合う。</span></h2><p>一尾ごとに違う脂のり、身の厚み、火の入り方。職人が炭の表情を見ながら焼き上げ、最後にたれをひと刷毛。積み重ねてきた手仕事を、季節のしつらえとともにお届けします。</p></div>
+        <figure class="story-photo"><img src="../img/grill.jpg" alt="炭火と職人の手仕事。うなぎを一尾ずつ焼き上げる焼き場" width="1920" height="1280" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <figure class="story-wide premium-reveal"><img src="../img/hitsumabushi.jpg" alt="湯気が立つひつまぶし。薬味とお出汁を添えて" width="1920" height="1280" loading="lazy"><figcaption class="story-wide__copy"><span class="eyebrow">A SEASONAL TABLE</span><h2><span class="wb">旬を囲む、</span><br><span class="wb">松月のひととき。</span></h2><p><span class="wb">お祝いの日も、何気ない昼下がりも。</span><span class="wb">心を尽くした一膳を。</span></p></figcaption></figure>
+
+    <section class="section section--menu premium-reveal" id="menu">
+      <div class="wrap">
+        <header class="section-heading center"><span class="eyebrow">THE MENU · SUMIBI & SEASON</span><h2 class="section-title">お品書き</h2><p class="section-lead">たれの香り、白焼きの滋味、季節の一品。<br>その日のおすすめもご用意しています。</p></header>
+        <div class="food-grid">
+          <article class="food-card"><div class="food-card__photo"><img src="../img/unaju.jpg" alt="炭火で焼き上げたうなぎを盛ったうな重" width="1920" height="1280" loading="lazy"></div><div class="food-card__meta"><h3>うな重</h3><p class="food-card__price">2,600<small>円から</small></p></div><p class="food-card__text">芳ばしく焼き上げ、代々受け継ぐたれをまとわせて。</p></article>
+          <article class="food-card"><div class="food-card__photo"><img src="../img/shirayaki.jpg" alt="うなぎの旨みを引き出した白焼き" width="1920" height="1280" loading="lazy"></div><div class="food-card__meta"><h3>白焼き</h3><p class="food-card__price">2,800<small>円から</small></p></div><p class="food-card__text">塩とわさびで、うなぎ本来の味わいを。</p></article>
+          <article class="food-card"><div class="food-card__photo"><img src="../img/hitsumabushi.jpg" alt="三つの味わいを楽しむひつまぶし" width="1920" height="1280" loading="lazy"></div><div class="food-card__meta"><h3>ひつまぶし</h3><p class="food-card__price">2,900<small>円から</small></p></div><p class="food-card__text">薬味を添えて。最後はお出汁でさらりと。</p></article>
+          <article class="food-card"><div class="food-card__photo"><img src="../img/kabayaki.jpg" alt="たれが照るうなぎの蒲焼" width="1920" height="1280" loading="lazy"></div><div class="food-card__meta"><h3>蒲焼</h3><p class="food-card__price">2,800<small>円から</small></p></div><p class="food-card__text">香ばしい皮目と、ふっくらほどける身。</p></article>
+          <article class="food-card"><div class="food-card__photo"><img src="../img/kimosui.jpg" alt="うなぎの旨みを生かした肝吸い" width="1920" height="1280" loading="lazy"></div><div class="food-card__meta"><h3>肝吸い</h3><p class="food-card__price">お料理とご一緒に</p></div><p class="food-card__text">やさしいお出汁と旬の香りを添えて。</p></article>
         </div>
-        <div>
-          <h3>タレは甘さ控えめ</h3>
-          <p>タレは醤油とみりんを煮詰めたもので、開店からつぎ足して使っています。甘さを控えめにしているので、最後まで重くならずに食べられます。タレの量は注文のときに「多め」「少なめ」を選べます。</p>
-        </div>
+        <p class="menu-note">献立・価格は制作サンプルです。実際の情報に合わせて更新します。</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="special sec" id="special" data-kanji="丑">
-    <div class="wrap">
-      <div class="sec-head"><small>SEASONAL</small><h2>土用の丑の日 特別メニュー</h2><p>丑の日の前後3日間だけ出す、ひつまぶしの御膳です。</p></div>
-      <div class="sp-ph">
-        <img src="../img/hitsumabushi.jpg" alt="おひつに入ったひつまぶしと薬味" width="1920" height="1280" loading="lazy" decoding="async">
-        <span class="sp-tag">丑の日限定</span>
+    <section class="section section--line premium-reveal" id="line">
+      <div class="wrap line-feature">
+        <div class="story-copy"><span class="eyebrow">YOUR TABLE, A MESSAGE AWAY</span><h2><span class="wb">ご予約も、</span><span class="wb">お知らせも。</span><br><span class="wb">公式LINEから。</span></h2><p>空席のお問い合わせや季節のお便りを、いつものLINEで。お店の公式アカウントにつなぎ、ご予約前後のやりとりをスムーズにします。</p><div class="button-row"><a class="button" href="#line-setup">LINE連携のご案内</a><a class="button button--light" href="recruit.html">採用情報</a></div></div>
+        <div class="line-card" id="line-setup"><h3>松月 公式LINE</h3><p>お席のご相談や季節のお知らせはこちらから。</p><div class="line-chat" aria-label="LINE連携の画面イメージ"><p class="line-bubble">今週末、2名で予約できますか？</p><p class="line-bubble">土曜日の夜、19時にお席をご用意できます。</p><p class="line-bubble">ありがとうございます。お願いします。</p></div><p class="small-note">連携画面のサンプルです。公開時に店舗の公式LINEアカウントへ接続します。</p></div>
       </div>
-      <div class="sp-body">
-        <div>
-          <h3>丑の日 ひつまぶし御膳</h3>
-          <span class="price">4,200<small>円</small></span>
-          <p class="txt">いつものひつまぶしに、肝吸いと香の物、食後のわらび餅を付けた御膳です。うなぎはいつもより2切れ多く入れます。</p>
-        </div>
-        <dl class="sp-list">
-          <div><dt>提供日</dt><dd>7月の土用の丑の日と、その前後</dd></div>
-          <div><dt>数量</dt><dd>昼・夜とも各<span class="count" data-to="20">20</span>食まで</dd></div>
-          <div><dt>予約</dt><dd>公式LINEか電話で、前日まで受け付けます</dd></div>
-          <div><dt>持ち帰り</dt><dd>おひつごとの持ち帰りもできます（同じ価格）</dd></div>
-        </dl>
+    </section>
+
+    <section class="section section--recruit premium-reveal" id="recruit">
+      <div class="wrap"><div class="recruit-card"><div><span class="eyebrow">WORK WITH SHOGETSU</span><h3><span class="wb">炭火の仕事を、</span><span class="wb">次の世代へ。</span></h3><p>松月の一日や仕事の内容、働く環境をご紹介する採用ページを設けています。募集条件は公開時に店舗に合わせて掲載します。</p></div><a class="button" href="recruit.html">松月の採用ページ</a></div></div>
+    </section>
+
+    <section class="section section--tool premium-reveal" id="tool">
+      <div class="wrap"><header class="section-heading"><span class="eyebrow">A SMALL TOOL FOR THE DAILY WORK</span><h2 class="section-title"><span class="wb">お店の毎日を、</span><br><span class="wb">少しだけ</span><span class="wb">軽やかに。</span></h2><p class="section-lead"><span class="wb">ご予約の確認や共有を助ける</span><span class="wb">小さな業務アプリのイメージです。</span></p></header>
+        <div class="tool-preview"><div class="tool-preview__screen"><div class="tool-top"><span>松月 · ご予約一覧</span><span>本日の受付</span></div><table class="tool-table"><thead><tr><th>時間</th><th>お名前</th><th>人数</th><th>状況</th></tr></thead><tbody><tr><td>11:30</td><td>山本さま</td><td>2名</td><td><span class="tool-tag">確認済み</span></td></tr><tr><td>12:15</td><td>佐藤さま</td><td>4名</td><td><span class="tool-tag">確認待ち</span></td></tr><tr><td>18:00</td><td>田中さま</td><td>2名</td><td><span class="tool-tag">確認済み</span></td></tr></tbody></table></div><div class="tool-copy"><h3>予約をひと目で。<br>共有を簡単に。</h3><p>お店の業務に合わせた定型の軽いアプリを1つご用意します。画面は操作イメージで、実データは含みません。</p><div class="button-row"><a class="button button--light" href="operations.html">業務アプリ見本を見る</a></div></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="menu sec wm-l" id="menu" data-kanji="重">
-    <div class="wrap">
-      <div class="sec-head"><small>MENU</small><h2>お品書き</h2></div>
+    <section class="section section--social premium-reveal" id="instagram">
+      <div class="wrap"><header class="section-heading center"><span class="eyebrow">NOTES FROM THE KITCHEN</span><h2 class="section-title">松月の便り</h2><p class="section-lead"><span class="wb">焼き場の様子、季節の一皿、</span><span class="wb">日々のお知らせ。</span></p></header></div>
+      <div class="social-grid" aria-label="Instagram連携表示のサンプル"><a href="#instagram" aria-label="うな重の投稿サンプル"><img src="../img/unaju.jpg" alt="うな重" width="1920" height="1280" loading="lazy"></a><a href="#instagram" aria-label="炭火焼きの投稿サンプル"><img src="../img/grill.jpg" alt="炭火焼き" width="1920" height="1280" loading="lazy"></a><a href="#instagram" aria-label="ひつまぶしの投稿サンプル"><img src="../img/hitsumabushi.jpg" alt="ひつまぶし" width="1920" height="1280" loading="lazy"></a><a href="#instagram" aria-label="店内の投稿サンプル"><img src="../img/interior.jpg" alt="店内" width="1920" height="1280" loading="lazy"></a><a href="#instagram" aria-label="白焼きの投稿サンプル"><img src="../img/shirayaki.jpg" alt="白焼き" width="1920" height="1280" loading="lazy"></a><a href="#instagram" aria-label="松月の外観サンプル"><img src="../img/exterior.jpg" alt="松月の外観" width="1920" height="1280" loading="lazy"></a></div>
+      <p class="social-note">Instagram連携の表示例です。公開時に店舗公式アカウントと接続します。</p>
+    </section>
 
-      <article class="dish">
-        <div class="dish-ph"><img src="../img/unaju.jpg" alt="うな重" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <div class="dish-body"><h3>うな重</h3><p class="price">2,600<small>円〜</small></p></div>
-        <ul class="grades">
-          <li><b>松</b><span>うなぎ1尾</span><em>3,800円</em></li>
-          <li><b>竹</b><span>うなぎ3/4尾</span><em>3,200円</em></li>
-          <li><b>梅</b><span>うなぎ1/2尾</span><em>2,600円</em></li>
-        </ul>
-        <p class="dish-txt">いちばん多く出る品です。肝吸いを付ける場合は＋300円です。</p>
-      </article>
+    <section class="section section--location premium-reveal" id="access">
+      <div class="wrap location-grid"><div class="location-copy"><span class="eyebrow">VISIT SHOGETSU</span><h2>店舗のご案内</h2><dl class="info-table"><div><dt>所在地</dt><dd>山梨県甲府市<span class="wb">（住所は公開時に設定）</span></dd></div><div><dt>営業時間</dt><dd>昼 11:00–14:30 ／ 夜 17:00–20:30</dd></div><div><dt>定休日</dt><dd>水曜日（サンプル）</dd></div><div><dt>ご予約</dt><dd>公式LINE・お電話</dd></div></dl><p class="small-note">店舗・地図情報は制作サンプルです。公開時に実際の情報へ差し替えます。</p><div class="button-row"><a class="button button--light" href="https://maps.google.com/?q=Kofu+Station%2C+Yamanashi" target="_blank" rel="noopener">Googleマップで見る</a></div></div><div class="map-frame"><iframe title="甲府駅周辺のGoogleマップ連携サンプル" src="https://maps.google.com/maps?q=Kofu%20Station%2C%20Yamanashi&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+    </section>
+    <section class="cta-panel"><h2><span class="wb">今夜の一席を、</span><span class="wb">松月で。</span></h2><p><span class="wb">お席のご相談は、</span><span class="wb">公式LINEまたはお電話から。</span></p><a class="button" href="#line">LINEでご予約・お問い合わせ</a></section>
+  </main>
 
-      <article class="dish">
-        <div class="dish-ph"><img src="../img/kabayaki.jpg" alt="うなぎの蒲焼き" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <div class="dish-body"><h3>蒲焼き（単品）</h3><p class="price">2,800<small>円</small></p></div>
-        <p class="dish-txt">ごはんなしの蒲焼きです。お酒と一緒に頼まれる方が多い品です。</p>
-      </article>
-
-      <article class="dish">
-        <div class="dish-ph"><img src="../img/shirayaki.jpg" alt="うなぎの白焼き" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <div class="dish-body"><h3>白焼き</h3><p class="price">2,800<small>円</small></p></div>
-        <p class="dish-txt">タレをつけずに焼いたうなぎです。わさびと塩で食べます。</p>
-      </article>
-
-      <article class="dish">
-        <div class="dish-ph"><img src="../img/hitsumabushi.jpg" alt="おひつに入ったひつまぶしと薬味" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <div class="dish-body"><h3>ひつまぶし</h3><p class="price">3,600<small>円</small></p></div>
-        <p class="dish-txt">刻んだうなぎをおひつで出します。そのまま、薬味をのせて、だしをかけて、の3通りで食べられます。</p>
-      </article>
-
-      <article class="dish">
-        <div class="dish-ph"><img src="../img/kimosui.jpg" alt="肝吸い" width="1920" height="1280" loading="lazy" decoding="async"></div>
-        <div class="dish-body"><h3>肝吸い</h3><p class="price">300<small>円</small></p></div>
-        <p class="dish-txt">うなぎの肝を入れたお吸い物です。1日の数に限りがあります。</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="news sec" id="news" data-kanji="知">
-    <div class="wrap">
-      <div class="sec-head"><small>NEWS</small><h2>お知らせ</h2></div>
-      <ul class="news-list">
-        <li><time>12月29日〜1月3日</time><p>年末年始はお休みします。1月4日の昼から通常どおり営業します。</p></li>
-        <li><time>12月1日</time><p>12月は夜の部の最終入店を19:30にします。</p></li>
-        <li><time>11月20日</time><p>うな重の持ち帰りを始めました。前日までに電話で予約してください。</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="line-sec sec wm-l" id="line" data-kanji="結">
-    <div class="wrap">
-      <div class="sec-head"><small>LINE</small><h2>公式LINE</h2></div>
-      <div class="line-grid">
-        <div>
-          <h3>友だち追加で、予約や営業日の確認がLINEでできます</h3>
-          <p>トーク画面の下のメニューから、お品書き・営業時間・予約・地図をすぐに開けます。</p>
-          <ul>
-            <li>臨時休業や丑の日の予約開始をLINEでお知らせします</li>
-            <li>友だち限定のクーポンを配信します</li>
-            <li>予約や持ち帰りの相談もトークで受け付けます</li>
-          </ul>
-          <a class="btn btn-line" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>友だち追加</a>
-        </div>
-        <div>
-          <div class="lphone" aria-label="公式LINEのリッチメニューの見本" role="img">
-            <div class="lscreen">
-              <div class="lbar"><i></i>うなぎ処 松月</div>
-              <div class="lchat">
-                <p class="lmsg">友だち追加ありがとうございます。下のメニューから、営業時間の確認や予約ができます。</p>
-                <p class="lmsg">12月29日〜1月3日はお休みです。</p>
-              </div>
-              <div class="rich" aria-hidden="true">
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>メニュー</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>営業時間</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>予約</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10" stroke-dasharray="2 2"/></svg>クーポン</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg>アクセス</span>
-                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>お問い合わせ</span>
-              </div>
-              <p class="lmenu-bar">メニュー ▾</p>
-            </div>
-          </div>
-          <p class="mock-note">リッチメニューの見本（押せません）</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reserve sec" id="reserve" data-kanji="席">
-    <div class="wrap">
-      <div class="sec-head"><small>RESERVATION</small><h2>ご予約</h2><p>席の予約と持ち帰りの予約を、24時間受け付けています。</p></div>
-      <div class="rsv-grid">
-        <form class="rsv-form" id="rsvForm" action="#" onsubmit="return false" novalidate>
-          <h3>予約フォーム</h3>
-          <div class="field-row">
-            <div class="field"><label for="rDate">日付</label><input type="date" id="rDate" name="date"></div>
-            <div class="field"><label for="rTime">時間</label>
-              <select id="rTime" name="time">
-                <option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
-                <option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option>
-              </select>
-            </div>
-          </div>
-          <div class="field"><label for="rNum">人数</label>
-            <select id="rNum" name="num"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option><option>5名</option><option>6名</option><option>7名以上（電話でご相談ください）</option></select>
-          </div>
-          <div class="field"><label for="rName">お名前</label><input type="text" id="rName" name="name" placeholder="例：松月 太郎" autocomplete="off"></div>
-          <div class="field"><label for="rTel">電話番号</label><input type="tel" id="rTel" name="tel" placeholder="例：000-0000-0000" autocomplete="off"></div>
-          <button type="button" class="btn btn-dark" id="rsvBtn">予約する</button>
-          <p class="rsv-msg" id="rsvMsg" aria-live="polite"></p>
-          <p class="rsv-note">これは予約フォームの見本です。入力しても送信はされません。</p>
-        </form>
-        <div class="rsv-admin" aria-label="お店側の予約管理画面の見本">
-          <h3>お店側の画面（見本）</h3>
-          <small>届いた予約は、お店のスマホでこのように一覧で確認できます。</small>
-          <ul>
-            <li><b>11:30</b><span>○○様　2名</span><em>確認済み</em></li>
-            <li><b>12:00</b><span>○○様　4名</span><em>確認済み</em></li>
-            <li><b>17:30</b><span>○○様　3名</span><em>新着</em></li>
-            <li><b>18:00</b><span>持ち帰り　うな重 竹×2</span><em>新着</em></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="insta sec wm-l" id="insta" data-kanji="写">
-    <div class="wrap">
-      <div class="sec-head"><small>INSTAGRAM</small><h2>Instagram</h2></div>
-      <div class="ig-grid">
-        <a href="#" aria-label="Instagramの投稿（うな重）"><img src="../img/unaju.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></a>
-        <a href="#" aria-label="Instagramの投稿（焼き場）"><img src="../img/grill.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></a>
-        <a href="#" aria-label="Instagramの投稿（ひつまぶし）"><img src="../img/hitsumabushi.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></a>
-        <a href="#" aria-label="Instagramの投稿（店内）"><img src="../img/interior.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></a>
-        <a href="#" aria-label="Instagramの投稿（白焼き）"><img src="../img/shirayaki.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></a>
-        <a href="#" aria-label="Instagramの投稿（外観）"><img src="../img/exterior.jpg" alt="" width="1920" height="1280" loading="lazy" decoding="async"></a>
-      </div>
-      <div class="ig-foot">
-        <p>Instagramで最新情報を発信しています。</p>
-        <a class="btn" href="#"><svg class="ig-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagramを見る</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="access sec" id="access" data-kanji="道">
-    <div class="wrap">
-      <div class="sec-head"><small>ACCESS</small><h2>アクセス</h2></div>
-      <div class="map" role="img" aria-label="お店の場所を示す地図（見本のイメージ）">
-        <div class="map-card"><b>うなぎ処 松月</b>山梨県○○市○○町 0-0-0<br><span>拡大地図を表示</span></div>
-        <span class="map-pin"></span>
-        <span class="map-label">うなぎ処 松月</span>
-        <div class="map-zoom" aria-hidden="true"><i>+</i><i>−</i></div>
-      </div>
-      <p class="map-note">※地図は見本のイメージです。実際のサイトではGoogleマップを埋め込みます。</p>
-      <div class="access-body">
-        <p>〒000-0000<br>山梨県○○市○○町 0-0-0</p>
-        <a class="btn btn-dark" href="#">Googleマップで開く →</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee rev" aria-hidden="true"><div class="mq-track"><span>うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ―&nbsp;</span><span>うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ― うなぎ処 松月 ―&nbsp;</span></div></div>
-
-  <section class="recruit sec wm-l" id="recruit" data-kanji="募">
-    <div class="wrap">
-      <div class="sec-head"><small>RECRUIT</small><h2>スタッフ募集</h2><p>ホールで接客をしてくれる人を探しています。未経験でも大丈夫です。</p></div>
-      <div class="wide-ph"><img src="../img/interior.jpg" alt="松月の店内" width="1920" height="1280" loading="lazy" decoding="async"></div>
-      <dl class="rec-table">
-        <div><dt>仕事内容</dt><dd>ホールでの案内・注文取り・配膳・会計、閉店後の片付け</dd></div>
-        <div><dt>勤務時間</dt><dd>昼 10:30〜14:30／夜 16:30〜20:30<br>週2日・昼だけ、夜だけでも相談できます</dd></div>
-        <div><dt>時給</dt><dd>1,100円〜（土日・丑の日の前後は＋100円）</dd></div>
-        <div><dt>待遇</dt><dd>まかないあり、交通費は規定により支給、制服貸与</dd></div>
-        <div><dt>休み</dt><dd>水曜日は定休日。ほかはシフトで相談して決めます</dd></div>
-      </dl>
-      <div class="rec-apply">
-        <p>応募は公式LINEから「求人を見ました」と送ってください。</p>
-        <a class="btn btn-line" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで応募する</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="info sec" id="info" data-kanji="松">
-    <div class="wrap">
-      <div class="sec-head"><small>SHOP</small><h2>店舗情報</h2></div>
-      <div class="info-ph"><img src="../img/interior.jpg" alt="松月の店内" width="1920" height="1280" loading="lazy" decoding="async"></div>
-      <dl class="info-list">
-        <div><dt>店名</dt><dd>うなぎ処 松月（しょうげつ）</dd></div>
-        <div><dt>住所</dt><dd>〒000-0000<br>山梨県○○市○○町 0-0-0</dd></div>
-        <div><dt>電話</dt><dd>000-0000-0000</dd></div>
-        <div><dt>営業時間</dt><dd>昼 11:00〜14:00<br>夜 17:00〜20:00</dd></div>
-        <div><dt>定休日</dt><dd>水曜日</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="plan-note" aria-label="このサイトについて">
-    <div class="wrap">
-      <div class="note-box">
-        <h2>このサイトについて</h2>
-        <ul>
-          <li>プレミアムプラン（月12,800円）の見本です</li>
-          <li>公式LINE連携・求人ページ・予約フォームが含まれます</li>
-          <li>独自ドメインで公開します。更新は月5回まで（優先対応）</li>
-        </ul>
-        <a class="back" href="../../index.html#unagi-compare">← 3つのプランの見本を比べる</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p class="f-name">うなぎ処 松月</p>
-    <address>〒000-0000 山梨県○○市○○町 0-0-0／電話 000-0000-0000</address>
-    <p class="sample">制作サンプル（架空のお店です）</p>
-    <p class="copy">© うなぎ処 松月（制作サンプル）</p>
-  </div>
-</footer>
-
-<script>
-document.getElementById('rsvBtn').addEventListener('click', function () {
-  document.getElementById('rsvMsg').textContent = '見本のため、予約は送信されません。';
-});
-
-(function () {
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  /* hero parallax */
-  var hero = document.querySelector('.hero');
-  var himg = hero && hero.querySelector('img');
-  if (himg) {
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var r = hero.getBoundingClientRect();
-      if (r.bottom < 0) return;
-      var y = Math.min(Math.max(-r.top, 0), r.height) * 0.16;
-      himg.style.setProperty('--py', y.toFixed(1) + 'px');
-    };
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  }
-
-  if (!('IntersectionObserver' in window)) return;
-
-  /* count-up */
-  var counts = document.querySelectorAll('.count');
-  var cio = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      cio.unobserve(e.target);
-      var el = e.target, to = +el.dataset.to, dur = 1400, t0 = null;
-      setTimeout(function () {
-        requestAnimationFrame(function step(t) {
-          if (t0 === null) t0 = t;
-          var p = Math.min((t - t0) / dur, 1);
-          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        });
-      }, 300);
-    });
-  }, { threshold: 0.6 });
-  counts.forEach(function (el) { el.textContent = '0'; cio.observe(el); });
-
-  /* staggered reveal */
-  var phSel = '.wide-ph,.collage-sub,.sp-ph,.dish-ph,.info-ph';
-  var txtSel = '.sec-head>*,.v-label,.kodawari-txt>div,.sp-body>*,.dish-body,.grades,.dish-txt,.news-list li,.line-grid>div,.rsv-grid>*,.ig-grid a,.ig-foot,.map,.map-note,.access-body,.rec-table,.rec-apply,.info-list,.note-box';
-  var els = document.querySelectorAll(phSel + ',' + txtSel);
-  var counters = new Map();
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target;
-      el.classList.add('is-in');
-      io.unobserve(el);
-      setTimeout(function () { el.style.setProperty('--d', '0s'); }, 2600);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  els.forEach(function (el) {
-    var p = el.parentNode, i = counters.get(p) || 0;
-    counters.set(p, i + 1);
-    el.style.setProperty('--d', Math.min(i * 0.14, 0.7).toFixed(2) + 's');
-    var isPh = el.matches(phSel);
-    el.classList.add(isPh ? 'rv-ph' : 'rv');
-    if (isPh && el.matches('.wide-ph,.sp-ph,.info-ph')) el.classList.add('rv-clip');
-    io.observe(el);
-  });
-})();
-</script>
-<script>
-/* opening: skip on tap/click; hero intro starts when the opening ends.
-   The overlay also dismisses itself via CSS animation if this JS fails. */
-(function () {
-  var op = document.getElementById('op');
-  var root = document.documentElement;
-  var finished = false;
-  function done() {
-    if (finished) return;
-    finished = true;
-    root.classList.add('op-done');
-    if (op) {
-      op.classList.add('is-done');
-      setTimeout(function () { if (op.parentNode) op.parentNode.removeChild(op); }, 800);
-    }
-  }
-  if (op) {
-    op.addEventListener('click', done);
-    op.addEventListener('animationend', function (e) {
-      if (e.animationName === 'opOut') done();
-    });
-  }
-  setTimeout(done, 3200);
-})();
-</script>
+  <footer class="site-footer"><p class="site-footer__brand">うなぎ処 松月</p><div class="site-footer__line"></div><p class="site-footer__meta">山梨県甲府市 · 炭火うなぎ<br>制作サンプル — 店舗名・住所・営業時間・連絡先・SNSは架空の設定です。</p><nav class="site-footer__links"><a href="#story">松月のこと</a><a href="#menu">お品書き</a><a href="#line">公式LINE</a><a href="recruit.html">採用ページ</a><a href="operations.html">業務アプリ見本</a><a href="../../index.html#unagi-compare">制作プラン</a></nav><p class="site-footer__legal">プレミアムプラン見本：初期制作費0円・月額12,800円。月5回まで更新無料・優先対応、公式LINE連携、求人または特設ページ1ページ、定型の軽い業務アプリ1つ込み。最低利用期間は6ヶ月です。6ヶ月未満の解約は、解約事務手数料15,000円または残り月数×基本月額のいずれか安い方。解約時はサイトファイルをお渡しし、ドメインは店舗名義・店舗所有のままです。公式LINE運用サポートは月4,980円、業務アプリ保守は月2,000円で追加できます。</p></footer>
+  <a class="mobile-call" href="#line">LINEでご予約</a>
+  <script>
+    (()=>{
+      const opening=document.querySelector('.opening');
+      if(opening&&document.documentElement.dataset.opening==='on'){
+        opening.addEventListener('animationend',e=>{if(e.animationName==='opening-exit'){opening.remove();document.documentElement.removeAttribute('data-opening')}});
+      }
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      document.body.classList.add('motion-ready');
+      const items=[...document.querySelectorAll('.premium-reveal')];
+      if(!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});
+      items.forEach(el=>observer.observe(el));
+    })();
+  </script>
 </body>
 </html>

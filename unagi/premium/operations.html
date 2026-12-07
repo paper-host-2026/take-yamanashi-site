@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#eeece4">
+  <title>松月 ご予約一覧｜業務アプリ見本</title>
+  <meta name="description" content="プレミアムプランに含まれる軽い業務アプリの見本。操作用の架空データを表示します。">
+  <link rel="stylesheet" href="../restaurant.css">
+</head>
+<body class="staff-page" data-plan="premium">
+  <header class="staff-top"><span>松月 · 店舗スタッフ用</span><a href="index.html" style="color:inherit;text-underline-offset:3px">店舗サイトに戻る ↗</a></header>
+  <main class="staff-main">
+    <div class="staff-heading"><div><span class="eyebrow">DAILY OPERATIONS · SAMPLE</span><h1>ご予約一覧</h1></div><label class="staff-date">営業日　<input type="date" id="serviceDate" aria-label="営業日"></label></div>
+    <div class="staff-status" aria-label="本日の予約状況"><span>本日のご予約　<b id="bookingCount">3組</b></span><span>確認待ち　<b id="pendingCount">2組</b></span><span>席数　<b>18席</b></span></div>
+    <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>時間</th><th>お名前</th><th>人数</th><th>お席</th><th>状況</th><th>操作</th></tr></thead><tbody id="bookingRows">
+      <tr><td>11:30</td><td>山本 さま</td><td>2名</td><td>テーブル</td><td><span class="tool-tag">確認済み</span></td><td>—</td></tr>
+      <tr data-pending="true"><td>12:15</td><td>佐藤 さま</td><td>4名</td><td>座敷</td><td><span class="tool-tag">確認待ち</span></td><td><button type="button">確認を記録</button></td></tr>
+      <tr data-pending="true"><td>18:00</td><td>田中 さま</td><td>2名</td><td>テーブル</td><td><span class="tool-tag">確認待ち</span></td><td><button type="button">確認を記録</button></td></tr>
+    </tbody></table></div>
+    <p class="staff-help">これは操作イメージのサンプルです。表示中の予約情報は架空で、保存・送信されません。実際の業務アプリはお店の運用に合わせて設定します。<br>定型の軽い業務アプリ1つはプレミアムプランに含まれます。運用開始後の保守は月額2,000円で追加できます。</p>
+  </main>
+  <script>
+    (()=>{
+      const input=document.getElementById('serviceDate');
+      if(input)input.value=new Date().toLocaleDateString('sv-SE');
+      document.querySelectorAll('#bookingRows button').forEach(button=>button.addEventListener('click',()=>{
+        const row=button.closest('tr');
+        if(!row||row.dataset.pending!=='true')return;
+        row.dataset.pending='false';
+        row.querySelector('.tool-tag').textContent='確認済み';
+        button.replaceWith(document.createTextNode('記録済み'));
+        const pending=document.querySelectorAll('#bookingRows tr[data-pending="true"]').length;
+        document.getElementById('pendingCount').textContent=pending+'組';
+      }));
+    })();
+  </script>
+</body>
+</html>
