@@ -56,9 +56,9 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
   translate:0 var(--py,0px);animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
 @keyframes kenburns{from{scale:1.02}to{scale:1.14}}
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero h1 small{animation:heroIn 1.3s .3s cubic-bezier(.2,.7,.2,1) both}
-.hero h1 .h-name{display:block;animation:heroIn 1.5s .7s cubic-bezier(.2,.7,.2,1) both}
-.hero-copy p{animation:heroIn 1.4s 1.4s cubic-bezier(.2,.7,.2,1) both}
+html.op-done .hero h1 small{animation:heroIn 1.3s .05s cubic-bezier(.2,.7,.2,1) both}
+html.op-done .hero h1 .h-name{display:block;animation:heroIn 1.5s .35s cubic-bezier(.2,.7,.2,1) both}
+html.op-done .hero-copy p{animation:heroIn 1.4s .95s cubic-bezier(.2,.7,.2,1) both}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,0) 40%,rgba(20,14,10,.75) 100%)}
 .hero-copy{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(32px,6vw,64px);color:#fff;max-width:1040px;margin:0 auto}
 .hero-copy p{font-size:clamp(14px,1.6vw,17px);letter-spacing:.12em}
@@ -303,7 +303,27 @@ html{scrollbar-color:#9c8670 #f3efe8}
 
 .count{font-variant-numeric:tabular-nums}
 
+/* washi paper texture on white sections (very subtle; photos untouched) */
+.menu,.line-sec,.insta,.recruit,.info{
+  background-color:#fff;
+  background-image:
+    linear-gradient(180deg,rgba(246,243,238,.55),rgba(246,243,238,0) 34%,rgba(246,243,238,0) 70%,rgba(246,243,238,.38)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* opening overlay: auto-dismisses by CSS animation even without JS */
+.op{position:fixed;inset:0;z-index:200;background:var(--brown-d);display:flex;align-items:center;justify-content:center;animation:opOut .6s cubic-bezier(.7,0,.2,1) 1.9s forwards}
+.op-inner{text-align:center;color:#f3ece2;padding:0 20px}
+.op-sub{font-family:var(--mincho);font-size:clamp(14px,2vw,17px);letter-spacing:.5em;padding-left:.5em;opacity:0;animation:opFade 1.1s ease .15s forwards}
+.op-name{font-family:var(--mincho);font-weight:600;font-size:clamp(52px,10vw,84px);letter-spacing:.22em;padding-left:.22em;line-height:1.25;opacity:0;animation:opFade 1.3s ease .35s forwards}
+.op-line{display:block;width:min(220px,50vw);height:1px;background:#cbb896;margin:26px auto 0;transform:scaleX(0);animation:opLine 1s cubic-bezier(.2,.7,.2,1) .85s forwards}
+.op.is-done{animation:none;transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s linear .5s}
+@keyframes opFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes opLine{to{transform:scaleX(1)}}
+@keyframes opOut{to{transform:translateY(-100%);visibility:hidden;pointer-events:none}}
+
 @media (prefers-reduced-motion:reduce){
+  .op{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero img{translate:none!important;scale:none!important}
@@ -314,6 +334,14 @@ html{scrollbar-color:#9c8670 #f3efe8}
 </style>
 </head>
 <body>
+
+<div class="op" id="op" aria-hidden="true">
+  <div class="op-inner">
+    <p class="op-sub">うなぎ処</p>
+    <p class="op-name">松月</p>
+    <span class="op-line"></span>
+  </div>
+</div>
 
 <header class="site-header">
   <a class="logo" href="#top"><small>うなぎ処</small>松月</a>
@@ -676,6 +704,31 @@ document.getElementById('rsvBtn').addEventListener('click', function () {
     el.classList.add(el.matches(phSel) ? 'rv-ph' : 'rv');
     io.observe(el);
   });
+})();
+</script>
+<script>
+/* opening: skip on tap/click; hero intro starts when the opening ends.
+   The overlay also dismisses itself via CSS animation if this JS fails. */
+(function () {
+  var op = document.getElementById('op');
+  var root = document.documentElement;
+  var finished = false;
+  function done() {
+    if (finished) return;
+    finished = true;
+    root.classList.add('op-done');
+    if (op) {
+      op.classList.add('is-done');
+      setTimeout(function () { if (op.parentNode) op.parentNode.removeChild(op); }, 800);
+    }
+  }
+  if (op) {
+    op.addEventListener('click', done);
+    op.addEventListener('animationend', function (e) {
+      if (e.animationName === 'opOut') done();
+    });
+  }
+  setTimeout(done, 3200);
 })();
 </script>
 </body>
