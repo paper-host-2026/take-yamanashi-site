@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <style>
 :root{
-  --ink:#1f1b17;--brown:#4a3222;--brown-d:#2e2118;--sub:#6b625a;--line:#e4ddd2;--wash:#f6f3ee;--bg:#fff;--green:#06C755;
+  --ink:#1f1b17;--brown:#4a3222;--brown-d:#2e2118;--sub:#6f6154;--line:#ddcfb6;--wash:#f1e9d7;--bg:#ece1cb;--paper:#e9dec6;--card:#faf5ea;--brass:#a5834e;--green:#06C755;
   --mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
   --gothic:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo",sans-serif;
   --pad:max(5vw,20px);
@@ -39,7 +39,7 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;letter-spacing:.1em}
 .btn:hover::after,.btn:focus-visible::after{left:135%;transition:left .9s cubic-bezier(.2,.7,.2,1)}
 
 /* header + plan label */
-.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:rgba(243,236,220,.96);border-bottom:1px solid rgba(165,131,78,.4)}
 .logo{font-family:var(--mincho);font-size:22px;font-weight:600;letter-spacing:.14em;text-decoration:none;white-space:nowrap}
 .logo small{font-size:.62em;margin-right:.4em;letter-spacing:.1em}
 .gnav ul{display:flex;gap:clamp(14px,2.4vw,30px);font-size:14px}
@@ -253,20 +253,20 @@ html.op-done .hero-copy p{animation:heroIn 1.4s .95s cubic-bezier(.2,.7,.2,1) bo
 
 /* ===== premium finishing ===== */
 ::selection{background:var(--brown);color:#fff}
-html{scrollbar-color:#9c8670 #f3efe8}
+html{scrollbar-color:#9c8670 #eee4d0}
 ::-webkit-scrollbar{width:11px;height:11px}
-::-webkit-scrollbar-track{background:#f3efe8}
-::-webkit-scrollbar-thumb{background:#9c8670;border:3px solid #f3efe8}
+::-webkit-scrollbar-track{background:#eee4d0}
+::-webkit-scrollbar-thumb{background:#9c8670;border:3px solid #eee4d0}
 ::-webkit-scrollbar-thumb:hover{background:var(--brown)}
 
 /* menu: refined type + offset frame behind each photo */
 .dish h3{letter-spacing:.16em}
 .dish .price{color:var(--brown)}
 .dish-body{padding-top:24px}
-.grades{background:#faf8f4}
+.grades{background:#f3ecda}
 @media (min-width:641px){
   .dish{margin-bottom:clamp(72px,9vw,120px)}
-  .dish-ph{box-shadow:16px 16px 0 -1px #fff,16px 16px 0 0 #d8ccb9;margin-right:16px}
+  .dish-ph{box-shadow:16px 16px 0 -1px var(--paper),16px 16px 0 0 #c8af7f;margin-right:16px}
 }
 
 /* collage: main photo + overlapping sub photo + vertical label */
@@ -280,7 +280,7 @@ html{scrollbar-color:#9c8670 #f3efe8}
 }
 
 /* marquee band */
-.marquee{overflow:hidden;white-space:nowrap;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(14px,2vw,22px) 0;color:#a39380;font-family:var(--mincho);font-size:clamp(14px,1.7vw,19px);letter-spacing:.4em;line-height:1.6}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(14px,2vw,22px) 0;color:#a39380;font-family:var(--mincho);font-size:clamp(14px,1.7vw,19px);letter-spacing:.4em;line-height:1.6}
 .mq-track{display:flex;width:max-content;animation:marquee 70s linear infinite}
 .mq-track span{flex:none}
 .marquee.rev .mq-track{animation-direction:reverse}
@@ -303,13 +303,31 @@ html{scrollbar-color:#9c8670 #f3efe8}
 
 .count{font-variant-numeric:tabular-nums}
 
-/* washi paper texture on white sections (very subtle; photos untouched) */
+/* ===== washi paper ground: real washi texture photo on a warm kinari base ===== */
 .menu,.line-sec,.insta,.recruit,.info{
-  background-color:#fff;
+  background-color:var(--paper);
   background-image:
-    linear-gradient(180deg,rgba(246,243,238,.55),rgba(246,243,238,0) 34%,rgba(246,243,238,0) 70%,rgba(246,243,238,.38)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    linear-gradient(180deg,rgba(233,222,198,.66),rgba(233,222,198,.58) 45%,rgba(233,222,198,.64)),
+    url("../img/washi.jpg");
+  background-size:auto,620px auto;
 }
+.kodawari,.news,.reserve,.access,.plan-note{
+  background-color:var(--wash);
+  background-image:
+    linear-gradient(rgba(241,233,215,.84),rgba(241,233,215,.84)),
+    url("../img/washi.jpg");
+  background-size:auto,620px auto;
+}
+/* warm cards resting on the paper ground */
+.btn:not(.btn-dark):not(.btn-line){background:var(--card)}
+.rsv-form,.info-list,.note-box{background:var(--card)}
+.field input,.field select{background-color:var(--card)}
+/* brass accents: heading rules in a muted brass gradient */
+.sec-head small::before,.sec-head small::after{background:linear-gradient(90deg,rgba(165,131,78,0),var(--brass),rgba(165,131,78,0));opacity:.85}
+.sec-head h2::after{background:linear-gradient(180deg,var(--brass),rgba(165,131,78,.12));opacity:1}
+/* photo finish: hairline frame + soft shadow */
+.dish-ph,.wide-ph,.info-ph,.sp-ph{outline:1px solid rgba(74,50,34,.25);outline-offset:-1px}
+.wide-ph,.info-ph,.sp-ph{box-shadow:0 16px 36px rgba(46,33,24,.12)}
 
 /* opening overlay: auto-dismisses by CSS animation even without JS */
 .op{position:fixed;inset:0;z-index:200;background:var(--brown-d);display:flex;align-items:center;justify-content:center;animation:opOut .6s cubic-bezier(.7,0,.2,1) 1.9s forwards}
