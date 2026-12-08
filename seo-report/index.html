@@ -64,6 +64,10 @@ label.f input{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1
 .note{font-size:12.5px;color:var(--sub)}
 .it{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .it:last-child{border:0}
+.wk{display:inline-flex;gap:6px;align-items:center;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer}
+.wk.on{background:#ecf7f0;border-color:#b8d8c3;color:var(--ok)}
+.wk input{accent-color:var(--ok)}
+.struck{text-decoration:line-through;color:var(--sub)}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:12.5px;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -106,6 +110,7 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
     <section class="box"><h2>今週の Google ビジネスプロフィール投稿文 <small>自動で下書き</small></h2><div id="post"></div></section>
     <section class="box"><h2>点数の移り変わり</h2><div id="hist"></div></section>
     <section class="box"><h2>見送ったもの</h2><div id="skipped"></div></section>
+    <section class="box"><h2>完了にした作業</h2><div id="doneList"></div></section>
     <section class="box"><h2>すべての点検結果</h2><div class="filters" id="filters"></div><div id="items"></div></section>
     <section class="box"><h2>自動で直したこと <small>前回の実行</small></h2><ul id="fixes" style="padding-left:1.2em;font-size:14px"></ul></section>
   </section>
@@ -130,7 +135,7 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = { get: k => { try { return localStorage.getItem('seo:' + k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('seo:' + k) : localStorage.setItem('seo:' + k, v); } catch {} } };
-const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤', skipped: '⏸' };
+const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤', skipped: '⏸', done: '✔️' };
 let R = null, H = [], filter = 'todo';
 const status = (m, ms = 3500) => { const s = $('#status'); s.textContent = m; s.hidden = false; clearTimeout(status.t); if (ms) status.t = setTimeout(() => s.hidden = true, ms); };
 
@@ -198,7 +203,7 @@ async function poll() {
 async function reload() {
   try {
     await load(store.get('pass') || sessionStorage.getItem('seo:pass') || '');
-    setPend(pend().filter(x => x.ids.some(id => R.items.some(i => i.fix?.id === id && !['ok', 'skipped'].includes(i.level)))));
+    setPend(pend().filter(x => x.kind === 'SEO完了' ? x.ids.some(id => R.items.some(i => i.mid === id && i.level !== 'done')) : x.kind === 'SEO完了取消' ? x.ids.some(id => R.items.some(i => i.mid === id && i.level === 'done')) : x.ids.some(id => R.items.some(i => i.fix?.id === id && !['ok', 'skipped'].includes(i.level)))));
     render();
   } catch {}
 }
@@ -209,7 +214,7 @@ function render() {
   $('#at').textContent = '最終点検 ' + new Date(R.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   $('#total').textContent = R.total;
   $('#cats').innerHTML = Object.entries(R.score).map(([k, v]) => `<div class="cat"><small>${esc(k)}</small><b>${v ?? '-'}</b><div class="bar"><i style="width:${Number(v) || 0}%"></i></div></div>`).join('');
-  $('#counts').innerHTML = `<span>✅ ${R.counts.ok}</span><span>⚠️ ${R.counts.warn}</span><span>❌ ${R.counts.fail}</span><span>👤 ${R.counts.manual}</span><span>⏸ 見送り ${R.counts.skipped || 0}</span>`;
+  $('#counts').innerHTML = `<span>✅ ${R.counts.ok}</span><span>⚠️ ${R.counts.warn}</span><span>❌ ${R.counts.fail}</span><span>👤 ${R.counts.manual}</span><span>⏸ 見送り ${R.counts.skipped || 0}</span><span>✔️ 完了 ${R.counts.done || 0}</span>`;
   const pIds = new Set(pend().flatMap(x => x.ids));
   const ap = R.items.filter(i => i.fix && !['ok', 'skipped'].includes(i.level));
   $('#bulk').innerHTML = ap.length ? `<button class="btn ok" id="apSel">選んだものを承認</button><button class="btn no" id="rjSel">選んだものを承認しない</button><label class="note"><input type="checkbox" id="selAll"> すべて選ぶ</label>` : '';
@@ -223,7 +228,18 @@ function render() {
     </div></div></div>`;
   }).join('') : '<p class="note">承認待ちの修正はありません。</p>';
   const man = R.items.filter(i => i.level === 'manual' || (['fail', 'warn'].includes(i.level) && !i.fix && !i.fixRef));
-  $('#manual').innerHTML = man.length ? man.map(i => `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div>${esc(i.msg)}${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') : '<p class="note">ありません。</p>';
+  const wkKey = mid => `wk:${R.week || ''}:${mid}`;
+  const weekly = man.filter(i => i.kind === 'weekly'), others = man.filter(i => i.kind !== 'weekly');
+  const doneW = weekly.filter(i => store.get(wkKey(i.mid))).length;
+  const row = i => {
+    let act = '';
+    if (i.kind === 'weekly') { const on = !!store.get(wkKey(i.mid)); act = `<label class="wk ${on ? 'on' : ''}"><input type="checkbox" data-wk="${esc(i.mid)}" ${on ? 'checked' : ''}> 今週やった</label>`; }
+    else if (i.kind === 'once') act = pIds.has(i.mid) ? '<span class="note">⏳ 処理中…</span>' : `<button class="btn sm" data-done="${esc(i.mid)}">完了にする</button>`;
+    return `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}${i.kind === 'once' ? ' <span class="tag">1回だけ</span>' : i.kind === 'weekly' ? ' <span class="tag">毎週</span>' : ''}</div><div class="${i.kind === 'weekly' && store.get(wkKey(i.mid)) ? 'struck' : ''}">${esc(i.msg)}</div>${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}${act ? `<div style="margin-top:6px">${act}</div>` : ''}</div></div>`;
+  };
+  $('#manual').innerHTML = (weekly.length ? `<p class="note" style="margin-bottom:4px">今週の作業：${doneW} / ${weekly.length} 完了（月曜の点検でリセットされます）</p>` + weekly.map(row).join('') : '') + others.map(row).join('') || '<p class="note">ありません。</p>';
+  const dn = R.items.filter(i => i.level === 'done');
+  $('#doneList').innerHTML = dn.length ? dn.map(i => `<div class="it"><span>✔️</span><div>${esc(i.msg)}<div><button class="btn sm" data-undone="${esc(i.mid)}" ${pIds.has(i.mid) ? 'disabled' : ''}>完了を取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
   const sk = R.items.filter(i => i.level === 'skipped' && i.fix);
   $('#skipped').innerHTML = sk.length ? sk.map(i => `<div class="it"><span>⏸</span><div>${esc(i.msg)} <span class="note">（${esc(i.page)}）</span><div><button class="btn sm" data-un="${esc(i.fix.id)}" ${pIds.has(i.fix.id) ? 'disabled' : ''}>見送りを取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
   const post = R.gbpPost;
@@ -239,8 +255,8 @@ function render() {
 function drawItems() {
   const F = { todo: '直す・やること', fail: '❌', warn: '⚠️', manual: '👤', ok: '✅', all: 'すべて' };
   $('#filters').innerHTML = Object.entries(F).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
-  const order = { fail: 0, warn: 1, manual: 2, skipped: 3, ok: 4 };
-  const xs = R.items.filter(i => filter === 'all' || (filter === 'todo' ? !['ok', 'skipped'].includes(i.level) : i.level === filter)).sort((a, b) => order[a.level] - order[b.level]);
+  const order = { fail: 0, warn: 1, manual: 2, skipped: 3, done: 4, ok: 5 };
+  const xs = R.items.filter(i => filter === 'all' || (filter === 'todo' ? !['ok', 'skipped', 'done'].includes(i.level) : i.level === filter)).sort((a, b) => order[a.level] - order[b.level]);
   $('#items').innerHTML = xs.map(i => `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div>${esc(i.msg)}${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') || '<p class="note">該当なし</p>';
 }
 
@@ -251,11 +267,15 @@ document.addEventListener('click', e => {
   if (t.dataset.ap) send('SEO承認', [t.dataset.ap]);
   if (t.dataset.rj) send('SEO見送り', [t.dataset.rj]);
   if (t.dataset.un) send('SEO見送り取消', [t.dataset.un]);
+  if (t.dataset.done) send('SEO完了', [t.dataset.done]);
+  if (t.dataset.undone) send('SEO完了取消', [t.dataset.undone]);
   const sel = () => [...document.querySelectorAll('[data-sel]:checked')].map(x => x.dataset.sel);
   if (t.id === 'apSel') { const s = sel(); s.length ? send('SEO承認', s) : status('承認するものを選んでください'); }
   if (t.id === 'rjSel') { const s = sel(); s.length ? send('SEO見送り', s) : status('選んでください'); }
 });
-document.addEventListener('change', e => { if (e.target.id === 'selAll') document.querySelectorAll('[data-sel]:not(:disabled)').forEach(c => c.checked = e.target.checked); });
+document.addEventListener('change', e => {
+  if (e.target.dataset?.wk) { const k = `wk:${R.week || ''}:${e.target.dataset.wk}`; store.set(k, e.target.checked ? '1' : null); render(); return; }
+  if (e.target.id === 'selAll') document.querySelectorAll('[data-sel]:not(:disabled)').forEach(c => c.checked = e.target.checked); });
 $('#openBtn').onclick = async () => {
   const pass = $('#pass').value; $('#lockErr').hidden = true;
   if (!pass) return;

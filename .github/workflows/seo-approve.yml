@@ -1,5 +1,5 @@
 # 点検アプリの「承認」「承認しない」を受け取って実行する
-# 承認は Issue（タイトルが [SEO承認] / [SEO見送り] / [SEO見送り取消]）として届きます。
+# 承認は Issue（タイトルが [SEO承認] / [SEO見送り] / [SEO見送り取消] / [SEO完了] / [SEO完了取消]）として届きます。
 # リポジトリの持ち主・メンバーからの Issue だけを処理します（だれかが勝手に出しても動きません）。
 name: SEO 承認の実行
 
@@ -25,7 +25,7 @@ jobs:
   apply:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      ((startsWith(github.event.issue.title, '[SEO承認]') || startsWith(github.event.issue.title, '[SEO見送り]')) &&
+      ((startsWith(github.event.issue.title, '[SEO承認]') || startsWith(github.event.issue.title, '[SEO見送り]') || startsWith(github.event.issue.title, '[SEO完了]')) &&
        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 20
