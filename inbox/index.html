@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Take 相談受付</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--sub:#536078;--blue:#3157ef;--lime:#c6ff58;--bg:#f3f5f1;--card:#fff;--line:#d8ded7;--red:#d6453d;--ok:#058d42;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:rgba(243,245,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.05em;color:var(--blue)}
+.top h1{font-size:15px;letter-spacing:.08em}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.pill.on{color:var(--ok);border-color:#b9e3c8;background:#effaf3}
+.pill.demo{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--ink);background:#fff;cursor:pointer;font-size:14px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+main{padding:22px max(4vw,16px) 60px;max-width:1280px;margin:0 auto}
+.setup{max-width:620px;margin:6vh auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px)}
+.setup h2{font-size:22px;letter-spacing:.04em;margin-bottom:6px}
+.setup p{color:var(--sub);font-size:14px}
+label.f{display:block;margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.06em}
+label.f input,label.f select,textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea{resize:vertical;min-height:90px;line-height:1.7}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--red);font-size:13px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat small{display:block;font-size:12px;color:var(--sub);letter-spacing:.08em}
+.stat b{font-size:26px;letter-spacing:-.02em}
+.layout{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px;align-items:start}
+.list{display:flex;flex-direction:column;gap:8px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;cursor:pointer}
+.item[aria-current="true"]{border-color:var(--blue);box-shadow:0 0 0 2px rgba(49,87,239,.15)}
+.item .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item .h b{font-size:15px}
+.item p{font-size:13px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+.item time{font-size:11.5px;color:var(--sub)}
+.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.st.new{background:var(--blue);color:#fff;border-color:var(--blue)}
+.st.scheduled{background:var(--lime);border-color:var(--lime)}
+.st.won{background:#effaf3;color:var(--ok);border-color:#b9e3c8}
+.st.lost{color:#999}
+.urg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#fdecea;color:var(--red)}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px);min-height:60vh}
+.detail .head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.detail h2{font-size:22px;letter-spacing:.03em;line-height:1.4}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:6px}
+.msg{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.box h3{font-size:13px;letter-spacing:.12em;color:var(--sub);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;padding:5px 11px;border-radius:99px;background:#eef2ff;color:var(--blue);font-weight:700}
+.chip small{font-weight:400;color:var(--sub);margin-left:4px}
+ul.clean{list-style:none;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.clean li{font-size:14px}
+.check{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px;width:16px;height:16px;accent-color:var(--blue)}
+.check.done span{color:var(--sub);text-decoration:line-through}
+ol.q{padding-left:1.3em;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--ink);color:#fff}
+.slot b{font-size:16px;letter-spacing:.02em}
+.slot small{font-size:11.5px;color:var(--lime)}
+.slot.off{background:#3a4560}
+.slot.off small{color:#cfd6e6}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px}
+.ideas li::before{content:"→ ";color:var(--blue);font-weight:800}
+.ai{white-space:pre-wrap;font-size:14px;background:#f7f9ff;border-radius:12px;padding:12px 14px}
+.empty{color:var(--sub);text-align:center;padding:60px 10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.back{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  body.has-detail .list-wrap{display:none}
+  body:not(.has-detail) .detail{display:none}
+  .back{display:inline-flex;margin-bottom:12px}
+}
+@media (max-width:520px){
+  .top{gap:8px}
+  .top h1{display:none}
+  .pill{font-size:11px;padding:3px 8px}
+  .slot b{font-size:15px}
+}
+.btn,.pill{white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="logo">Take</span><h1>相談受付</h1>
+  <span class="sp"></span>
+  <span class="pill" id="calPill" hidden>カレンダー</span>
+  <span class="pill demo" id="demoPill" hidden>サンプル表示中</span>
+  <button class="btn sm" id="reloadBtn" hidden>更新</button>
+  <button class="btn sm" id="settingsBtn" hidden>設定</button>
+</header>
+
+<main>
+  <!-- 最初の設定 -->
+  <section class="setup" id="setup" hidden>
+    <h2>相談受付アプリ</h2>
+    <p>サイトのお問い合わせフォームから届いた相談を一覧で見て、カレンダーの空きから面談の候補日と、持っていく資料を自動でまとめます。</p>
+    <label class="f">受付のURL（Google Apps Script の「ウェブアプリ」のURL）
+      <input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off"></label>
+    <label class="f">合言葉（スクリプト プロパティの ADMIN_TOKEN）
+      <input id="token" type="password" autocomplete="current-password"></label>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="remember" checked><span>この端末に覚えておく</span></label>
+    <p class="err" id="setupErr" hidden></p>
+    <div class="row" style="margin-top:20px">
+      <button class="btn pri" id="connectBtn">つなぐ</button>
+      <button class="btn" id="demoBtn">サンプルで試す</button>
+    </div>
+  </section>
+
+  <!-- 本体 -->
+  <section id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="layout">
+      <div class="list-wrap">
+        <div class="filters" id="filters"></div>
+        <div class="list" id="list"></div>
+      </div>
+      <article class="detail" id="detail"><p class="empty">左の一覧から相談を選んでください。</p></article>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { analyze, replyDraft, INDUSTRIES } from './lib/analyze.js';
+import { suggestSlots, PREFS } from './lib/slots.js';
+
+// ここに受付のURLを書いておくと、最初の画面で入力しなくて済みます
+const DEFAULT_API_URL = '';
+
+const STATUS = { new: '新規', replied: '連絡済み', scheduled: '面談予定', won: '契約', lost: '見送り' };
+const CONTACT = { line: 'LINE', email: 'メール', tel: '電話' };
+const METHOD = { visit: 'お店に伺う', online: 'オンライン', line: 'LINEで' };
+const INTEREST = { auto: '仕組みづくり', web: 'ホームページ', app: 'アプリ', unknown: 'まだ決めていない' };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k) { try { return localStorage.getItem('take-inbox:' + k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem('take-inbox:' + k) : localStorage.setItem('take-inbox:' + k, v); } catch {} },
+};
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); };
+
+const state = { api: store.get('api') || DEFAULT_API_URL, token: store.get('token') || '', demo: false, items: [], busy: [], calendar: 'off', filter: 'open', current: null };
+
+// ---------- 通信 ----------
+async function call(action, extra = {}) {
+  if (state.demo) return demoCall(action, extra);
+  const res = await fetch(state.api, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: state.token, ...extra }) });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || 'うまくいきませんでした');
+  return data;
+}
+
+async function loadAll() {
+  const [list, busy] = await Promise.all([call('list'), call('busy', { days: 21 }).catch(e => ({ error: e.message }))]);
+  state.items = list.items;
+  if (busy && busy.busy) { state.busy = busy.busy; state.calendar = 'on'; } else { state.busy = []; state.calendar = 'error'; }
+  const pill = $('#calPill');
+  pill.hidden = false;
+  pill.className = 'pill' + (state.calendar === 'on' ? ' on' : '');
+  pill.textContent = state.calendar === 'on' ? '● カレンダー連携中' : 'カレンダー未連携';
+  render();
+}
+
+// ---------- 画面 ----------
+function showApp() {
+  $('#setup').hidden = true; $('#app').hidden = false;
+  $('#reloadBtn').hidden = state.demo; $('#settingsBtn').hidden = false; $('#demoPill').hidden = !state.demo;
+}
+
+function render() {
+  const it = state.items;
+  const weekAgo = Date.now() - 7 * 86400000;
+  $('#stats').innerHTML = [
+    ['今週の相談', it.filter(x => x.created_at > weekAgo).length],
+    ['新規（未対応）', it.filter(x => x.status === 'new').length],
+    ['面談予定', it.filter(x => x.status === 'scheduled').length],
+    ['契約', it.filter(x => x.status === 'won').length],
+  ].map(([l, n]) => `<div class="stat"><small>${l}</small><b>${n}</b></div>`).join('');
+
+  const filters = { open: '対応中', new: '新規', scheduled: '面談予定', all: 'すべて' };
+  $('#filters').innerHTML = Object.entries(filters).map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${state.filter === k}">${l}</button>`).join('');
+  const shown = it.filter(x => state.filter === 'all' ? true : state.filter === 'open' ? !['won', 'lost'].includes(x.status) : x.status === state.filter);
+  $('#list').innerHTML = shown.length ? shown.map(x => {
+    const a = analyze(x);
+    return `<button type="button" class="item" data-id="${esc(x.id)}" aria-current="${String(state.current) === String(x.id)}">
+      <div class="h"><span class="st ${esc(x.status)}">${STATUS[x.status] || x.status}</span>${a.urgent ? '<span class="urg">急ぎ</span>' : ''}<b>${esc(x.shop || x.name)}</b></div>
+      <p>${esc(x.message)}</p>
+      <time>${new Date(x.created_at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}・${esc((INDUSTRIES[x.industry] || INDUSTRIES.other).label)}</time>
+    </button>`;
+  }).join('') : '<p class="empty">ここに表示する相談はありません。</p>';
+  if (state.current != null) renderDetail(state.current);
+}
+
+function renderDetail(id) {
+  const x = state.items.find(i => String(i.id) === String(id));
+  if (!x) return;
+  state.current = id;
+  document.body.classList.add('has-detail');
+  const a = analyze(x);
+  const method = x.method;
+  const sched = suggestSlots({ busy: state.busy, prefs: x.prefs });
+  const reply = replyDraft(x, sched.slots, method);
+  const doneKey = 'done:' + x.id;
+  const done = new Set(JSON.parse(store.get(doneKey) || '[]'));
+  const prefs = (x.prefs || []).map(p => PREFS[p]?.label).filter(Boolean).join('、') || '指定なし';
+  const contactLink = x.contact_type === 'email' ? `mailto:${encodeURIComponent(x.contact)}?subject=${encodeURIComponent('【Take】ご相談ありがとうございます')}&body=${encodeURIComponent(reply)}`
+    : x.contact_type === 'tel' ? `tel:${String(x.contact).replace(/[^\d+]/g, '')}` : null;
+
+  $('#detail').innerHTML = `
+    <button type="button" class="btn sm back" id="backBtn">← 一覧へ</button>
+    <div class="head">
+      <div>
+        <div class="row"><span class="st ${esc(x.status)}">${STATUS[x.status]}</span>${a.urgent ? '<span class="urg">急ぎ</span>' : ''}<span class="pill">No.${esc(x.id)}</span></div>
+        <h2>${esc(x.shop || '（お店の名前なし）')}　<small style="font-size:15px">${esc(x.name)} 様</small></h2>
+        <div class="meta"><span>${esc(a.industry)}</span><span>${esc(x.area || '地域未記入')}</span><span>${CONTACT[x.contact_type] || ''}：${esc(x.contact)}</span><span>相談：${INTEREST[x.interest] || ''}</span><span>${METHOD[x.method] || ''}</span><span>希望：${esc(prefs)}</span></div>
+      </div>
+      <div class="row">
+        <select id="status" aria-label="状態">${Object.entries(STATUS).map(([k, l]) => `<option value="${k}" ${x.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="msg">${esc(x.message)}</div>
+
+    <div class="grid2">
+      <section class="box">
+        <h3>自動分析：どんな悩みか</h3>
+        <div class="chips">${a.needs.length ? a.needs.map(n => `<span class="chip">${esc(n.label)}<small>「${esc(n.because.join('」「'))}」から</small></span>`).join('') : '<span class="note">はっきりした悩みの言葉が見つかりませんでした。面談で1日の流れから聞きましょう。</span>'}</div>
+        <ul class="clean ideas" style="margin-top:12px">${a.ideas.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+      </section>
+
+      <section class="box">
+        <h3>おすすめの面談日程 <span class="pill ${state.calendar === 'on' ? 'on' : ''}">${state.calendar === 'on' ? 'カレンダー確認済み' : 'カレンダー未確認'}</span></h3>
+        <div class="slots">${sched.slots.map(s => `<div class="slot ${s.match ? '' : 'off'}"><b>${esc(s.label)}</b><small>${s.match ? '希望に合う' : '希望の時間外'}</small></div>`).join('') || '<p class="note">2週間以内に空きが見つかりませんでした。</p>'}</div>
+        ${sched.note ? `<p class="note">${esc(sched.note)}</p>` : ''}
+        <p class="note">平日18〜21時・土日10〜18時のうち、予定の前後30分をあけて選んでいます。</p>
+      </section>
+
+      <section class="box">
+        <h3>持っていく資料</h3>
+        <ul class="clean">${a.materials.map((m, i) => `<li><label class="check ${done.has(i) ? 'done' : ''}"><input type="checkbox" data-mat="${i}" ${done.has(i) ? 'checked' : ''}><span>${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>` : esc(m.label)}</span></label></li>`).join('')}</ul>
+      </section>
+
+      <section class="box">
+        <h3>面談で聞くこと</h3>
+        <ol class="q">${a.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>
+      </section>
+    </div>
+
+    <section class="box" style="margin-top:16px">
+      <h3>AIの準備メモ <button type="button" class="btn sm" id="aiBtn">${x.ai_summary ? '表示中' : 'AIにまとめてもらう'}</button></h3>
+      <div id="aiOut">${x.ai_summary ? `<div class="ai">${esc(x.ai_summary)}</div>` : '<p class="note">AIのキーを設定している場合だけ使えます。上の自動分析は、キーがなくても動きます。</p>'}</div>
+    </section>
+
+    <section class="box" style="margin-top:16px">
+      <h3>返信の下書き</h3>
+      <textarea id="reply" rows="12">${esc(reply)}</textarea>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="btn blue" id="copyBtn">コピーする</button>
+        ${contactLink ? `<a class="btn" href="${esc(contactLink)}">${x.contact_type === 'email' ? 'メールで開く' : '電話をかける'}</a>` : '<span class="note">LINEの場合は、コピーしてトークに貼り付けてください。</span>'}
+      </div>
+    </section>
+
+    <section class="box" style="margin-top:16px">
+      <h3>メモ</h3>
+      <textarea id="memo" rows="3" placeholder="面談で聞いたこと、次にやること">${esc(x.memo)}</textarea>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="memoBtn">メモを保存</button></div>
+    </section>`;
+
+  document.querySelectorAll('.item').forEach(b => b.setAttribute('aria-current', String(b.dataset.id === String(id))));
+  $('#backBtn').onclick = () => { document.body.classList.remove('has-detail'); state.current = null; history.replaceState(null, '', location.pathname + location.search); render(); };
+  $('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText($('#reply').value); toast('コピーしました'); } catch { $('#reply').select(); toast('選択しました。コピーしてください'); } };
+  $('#status').onchange = async e => { await save(x, { status: e.target.value }); };
+  $('#memoBtn').onclick = async () => { await save(x, { memo: $('#memo').value }); };
+  document.querySelectorAll('[data-mat]').forEach(c => c.onchange = () => {
+    const i = +c.dataset.mat; c.checked ? done.add(i) : done.delete(i);
+    c.closest('.check').classList.toggle('done', c.checked);
+    store.set(doneKey, JSON.stringify([...done]));
+  });
+  $('#aiBtn').onclick = async () => {
+    if (x.ai_summary) return;
+    $('#aiBtn').disabled = true; $('#aiOut').innerHTML = '<p class="note">まとめています…</p>';
+    try { const r = await call('ai', { id: x.id }); x.ai_summary = r.ai; $('#aiOut').innerHTML = `<div class="ai">${esc(r.ai)}</div>`; $('#aiBtn').textContent = '表示中'; }
+    catch (e) { $('#aiOut').innerHTML = `<p class="err">${esc(e.message)}</p>`; $('#aiBtn').disabled = false; }
+  };
+}
+
+async function save(x, patch) {
+  try { await call('update', { id: x.id, ...patch }); Object.assign(x, patch); toast('保存しました'); render(); }
+  catch (e) { toast(e.message); }
+}
+
+// ---------- イベント ----------
+$('#list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return; history.replaceState(null, '', '#' + b.dataset.id); renderDetail(b.dataset.id); scrollTo(0, 0); });
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; state.filter = b.dataset.f; render(); });
+$('#reloadBtn').onclick = () => loadAll().then(() => toast('更新しました')).catch(e => toast(e.message));
+$('#settingsBtn').onclick = () => { state.demo = false; $('#app').hidden = true; $('#setup').hidden = false; $('#demoPill').hidden = true; $('#apiUrl').value = state.api; };
+$('#demoBtn').onclick = () => { state.demo = true; showApp(); loadAll().then(openFromHash); };
+$('#connectBtn').onclick = async () => {
+  const err = $('#setupErr'); err.hidden = true;
+  state.api = $('#apiUrl').value.trim(); state.token = $('#token').value;
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(state.api)) { err.textContent = '受付のURLは https://script.google.com/ から始まるURLを入れてください。'; err.hidden = false; return; }
+  try {
+    state.demo = false;
+    await loadAll();
+    if ($('#remember').checked) { store.set('api', state.api); store.set('token', state.token); } else { store.set('token', null); }
+    showApp(); openFromHash();
+  } catch (e) { err.textContent = 'つなげませんでした：' + e.message; err.hidden = false; }
+};
+function openFromHash() { const id = location.hash.slice(1); if (id && state.items.some(i => String(i.id) === id)) renderDetail(id); }
+
+// ---------- サンプル（受付をつなぐ前に試せる） ----------
+function demoData() {
+  const now = Date.now(), h = 3600000, d = 86400000;
+  const items = [
+    { id: 3, created_at: now - 2 * h, name: '佐藤', shop: '麺屋 しろくま', industry: 'ramen', area: '甲府市', contact_type: 'line', contact: 'LINE ID: shirokuma-ramen', message: '営業中に「何時まで？」「並んでる？」の電話が多くて、調理が止まってしまいます。ホームページも古いので、できればまとめて相談したいです。今月中に話を聞けたら助かります。', interest: 'auto', method: 'visit', prefs: ['weekday_night'], status: 'new', memo: '', ai_summary: '' },
+    { id: 2, created_at: now - 1 * d, name: '望月', shop: 'Hair salon nagi', industry: 'salon', area: '甲斐市', contact_type: 'email', contact: 'nagi@example.com', message: '無断キャンセルが月に5件くらいあって困っています。前日に電話で確認していますが、手間もかかります。', interest: 'auto', method: 'online', prefs: ['weekday_day', 'weekend'], status: 'replied', memo: '', ai_summary: '' },
+    { id: 1, created_at: now - 4 * d, name: '小林', shop: 'こむぎ堂', industry: 'bakery', area: '南アルプス市', contact_type: 'tel', contact: '055-000-0000', message: '仕込みの量がいつも勘で、雨の日は売れ残りが多いです。スタッフのシフト作りも毎月大変。', interest: 'app', method: 'visit', prefs: ['weekend'], status: 'scheduled', memo: '12/13 10時に訪問予定', ai_summary: '' },
+  ];
+  // サンプルの予定：平日の夜はバイトが入っている日がある、という想定
+  const busy = [];
+  const base = new Date(); base.setHours(0, 0, 0, 0);
+  for (let i = 1; i < 21; i++) {
+    const day = new Date(base.getTime() + i * d);
+    if ([2, 5].includes(day.getDay())) busy.push({ start: day.getTime() + 18.5 * h, end: day.getTime() + 21.5 * h, allDay: false });
+    if (day.getDay() === 6 && i < 8) busy.push({ start: day.getTime(), end: day.getTime() + d, allDay: true });
+  }
+  return { items, busy };
+}
+let demo = null;
+async function demoCall(action, extra) {
+  demo = demo || demoData();
+  if (action === 'list') return { ok: true, items: demo.items };
+  if (action === 'busy') return { ok: true, busy: demo.busy };
+  if (action === 'update') { const x = demo.items.find(i => i.id == extra.id); Object.assign(x, extra.status ? { status: extra.status } : {}, typeof extra.memo === 'string' ? { memo: extra.memo } : {}); return { ok: true }; }
+  if (action === 'ai') throw new Error('サンプル表示ではAIは使えません（実際の受付でキーを設定すると使えます）');
+  return { ok: true };
+}
+
+// ---------- 起動 ----------
+const params = new URLSearchParams(location.search);
+if (params.has('demo')) { state.demo = true; showApp(); loadAll().then(openFromHash); }
+else if (state.api && state.token) { loadAll().then(() => { showApp(); openFromHash(); }).catch(() => { $('#setup').hidden = false; $('#apiUrl').value = state.api; }); }
+else { $('#setup').hidden = false; $('#apiUrl').value = state.api; }
+</script>
+</body>
+</html>

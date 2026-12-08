@@ -500,8 +500,8 @@ table{border-collapse:collapse;width:100%}
         <li><a href="#cases">具体例</a></li>
         <li><a href="web/">ホームページ制作</a></li>
         <li><a href="app/">アプリ開発</a></li>
-        <li><a href="#about">自己紹介</a></li>
         <li><a href="#faq">質問</a></li>
+        <li><a href="#inquiry">お問い合わせ</a></li>
       </ul>
     </nav>
     <a class="btn btn-line btn-sm line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">
@@ -850,11 +850,66 @@ table{border-collapse:collapse;width:100%}
     <h2 class="rv up" style="--d:.1s">まずは、気軽に<br>相談してください。</h2>
     <p class="rv up" style="--d:.2s"><span class="wb">相談と見積もりは無料です。</span><span class="wb">「こんなこと、自動にできる？」</span><span class="wb">だけでも大丈夫です。</span></p>
     <div class="btns rv up" style="--d:.3s">
+      <a class="btn" href="#inquiry">フォームで相談する <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn-line line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">LINEで相談する <span class="arr" aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="https://www.instagram.com/take_yamanashi_site_/" target="_blank" rel="noopener">Instagramを見る <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
+<!-- ========== INQUIRY ========== -->
+<section class="inquiry sec" id="inquiry" data-screen="inquiry" data-label="お問い合わせ">
+  <div class="wrap">
+    <div class="sec-head center rv up">
+      <span class="script">Contact form</span>
+      <h2>お問い合わせ</h2>
+      <p class="lead"><span class="wb">困っていることを、</span><span class="wb">思いつくまま書いてください。</span><span class="wb">内容を読んで、</span><span class="wb">面談の候補日をお送りします。</span></p>
+    </div>
+    <!-- 受付のURL（Google Apps Script のウェブアプリURL）を data-endpoint に入れると、フォームが使えるようになります -->
+    <form class="inq-form" id="inqForm" data-endpoint="" novalidate hidden>
+      <div class="inq-grid">
+        <label>お名前<b>必須</b><input name="name" required maxlength="50" autocomplete="name"></label>
+        <label>お店の名前<input name="shop" maxlength="80" autocomplete="organization"></label>
+        <label>業種<select name="industry"><option value="ramen">ラーメン店</option><option value="izakaya">居酒屋・飲食店</option><option value="soba">そば・和食</option><option value="bakery">パン屋・カフェ</option><option value="flower">花屋</option><option value="salon">美容室・サロン</option><option value="seikotsu">整骨院・治療院</option><option value="auto">車屋・整備工場</option><option value="ryokan">旅館・宿</option><option value="winery">ワイナリー・酒屋</option><option value="other">その他</option></select></label>
+        <label>地域（市町村）<input name="area" maxlength="40" placeholder="例：甲府市"></label>
+        <label>連絡方法<select name="contact_type"><option value="line">LINE</option><option value="email">メール</option><option value="tel">電話</option></select></label>
+        <label>連絡先<b>必須</b><input name="contact" required maxlength="120" placeholder="LINE ID・メールアドレス・電話番号"></label>
+      </div>
+      <label class="wide">困っていること・相談したいこと<b>必須</b><textarea name="message" required maxlength="2000" rows="6" placeholder="例：営業中に電話の問い合わせが多くて、調理の手が止まってしまう。ホームページも古くなってきた。"></textarea></label>
+      <div class="inq-grid">
+        <fieldset><legend>相談したいこと</legend>
+          <label class="opt"><input type="radio" name="interest" value="auto" checked>仕組みづくり（自動化）</label>
+          <label class="opt"><input type="radio" name="interest" value="web">ホームページ</label>
+          <label class="opt"><input type="radio" name="interest" value="app">アプリ</label>
+          <label class="opt"><input type="radio" name="interest" value="unknown">まだ分からない</label>
+        </fieldset>
+        <fieldset><legend>面談の方法</legend>
+          <label class="opt"><input type="radio" name="method" value="visit" checked>お店に来てほしい</label>
+          <label class="opt"><input type="radio" name="method" value="online">オンライン</label>
+          <label class="opt"><input type="radio" name="method" value="line">LINEでやり取り</label>
+        </fieldset>
+        <fieldset><legend>都合のよい時間帯（いくつでも）</legend>
+          <label class="opt"><input type="checkbox" name="prefs" value="weekday_day">平日の昼（10〜17時）</label>
+          <label class="opt"><input type="checkbox" name="prefs" value="weekday_night">平日の夜（17〜21時）</label>
+          <label class="opt"><input type="checkbox" name="prefs" value="weekend">土日</label>
+        </fieldset>
+      </div>
+      <label class="hp" aria-hidden="true">この欄は空のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="inq-privacy">いただいた内容は、ご相談への返信と面談の準備のためだけに使い、ほかの人に渡すことはありません。準備のために、AIのサービスで内容を整理することがあります。</p>
+      <label class="opt agree"><input type="checkbox" name="agree" required>上の内容に同意して送信します</label>
+      <p class="inq-err" id="inqErr" role="alert" hidden></p>
+      <div class="btns"><button class="btn btn-line" type="submit" id="inqSubmit">送信する <span class="arr" aria-hidden="true">→</span></button></div>
+    </form>
+    <div class="inq-done" id="inqDone" hidden role="status">
+      <h3>送信しました。ありがとうございます。</h3>
+      <p>内容を確認して、面談の候補日をご連絡します。急ぎの場合は、LINEでもお気軽にどうぞ。</p>
+    </div>
+    <div class="inq-off" id="inqOff">
+      <p>フォームは準備中です。いまはLINEからご相談ください。</p>
+      <div class="btns"><a class="btn btn-line line-link" href="https://lin.ee/YgR0TiO" target="_blank" rel="noopener">LINEで相談する <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-footer">
@@ -870,6 +925,7 @@ table{border-collapse:collapse;width:100%}
           <li><a href="#about">自己紹介</a></li>
           <li><a href="#flow">流れ</a></li>
           <li><a href="#faq">質問</a></li>
+          <li><a href="#inquiry">お問い合わせ</a></li>
         </ul>
       </nav>
       <div class="foot-sns">
@@ -1043,5 +1099,6 @@ const LINE_URL = "https://lin.ee/YgR0TiO";
 })();
 </script>
 <script src="screens.js"></script>
+<script src="inquiry.js"></script>
 </body>
 </html>
