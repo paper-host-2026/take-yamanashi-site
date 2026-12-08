@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SEO・MEO 点検レポート｜Take</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3157ef">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 :root{--ink:#14213d;--sub:#536078;--blue:#3157ef;--lime:#c6ff58;--bg:#f3f5f1;--card:#fff;--line:#d8ded7;--ok:#058d42;--warn:#b7791f;--fail:#d6453d}
@@ -94,5 +97,6 @@ Promise.all([fetch('report.json', { cache: 'no-store' }).then(r => r.json()), fe
   draw();
 }).catch(() => { document.getElementById('items').innerHTML = '<p class="empty">レポートを読み込めませんでした。</p>'; });
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
