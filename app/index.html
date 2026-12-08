@@ -474,6 +474,7 @@ table{border-collapse:collapse;width:100%}
 }
 </style>
 <link rel="stylesheet" href="../brand.css">
+<link rel="stylesheet" href="../screens.css">
 </head>
 <body>
 
@@ -512,7 +513,7 @@ table{border-collapse:collapse;width:100%}
 
 <main>
 <!-- ========== HERO ========== -->
-<section class="hero" id="hero" aria-label="トップ">
+<section class="hero" id="hero" aria-label="トップ" data-screen="hero" data-label="トップ">
   <div class="hero-photo" data-speed="0.12">
     <div class="in"><img src="../img/hero.jpg" alt="窓辺の木の机に置かれたノートパソコン" width="1470" height="796" fetchpriority="high" loading="eager" decoding="async"></div>
   </div>
@@ -538,7 +539,7 @@ table{border-collapse:collapse;width:100%}
 
 
 <!-- ========== MARQUEE ========== -->
-<div class="marquee" role="region" aria-label="サービスの特徴">
+<div class="marquee" role="region" aria-label="サービスの特徴" data-screen="hero">
   <div class="marquee-track">
     <ul>
       <li>定型アプリ19,800円</li><li>在庫管理</li><li>予約確認</li><li>シフト管理</li><li>オーダーアプリも相談可</li><li>保守は月2,000円から</li><li>山梨全域対応</li>
@@ -551,7 +552,7 @@ table{border-collapse:collapse;width:100%}
 
 
 <!-- ========== SERVICE ========== -->
-<section class="service sec" id="service">
+<section class="service sec" id="service" data-screen="service" data-label="作れるアプリの例">
   <div class="wrap">
     <div class="sec-head center rv up">
       <span class="script">Service</span>
@@ -626,7 +627,7 @@ table{border-collapse:collapse;width:100%}
 
 
 <!-- ========== PRICE ========== -->
-<section class="price sec" id="price">
+<section class="price sec" id="price" data-screen="price" data-label="料金">
   <div class="wrap">
     <div class="sec-head center rv up">
       <span class="script">Price</span>
@@ -674,7 +675,7 @@ table{border-collapse:collapse;width:100%}
 
 
 <!-- ========== FLOW ========== -->
-<section class="flow sec" id="flow">
+<section class="flow sec" id="flow" data-screen="flow" data-label="相談からの流れ">
   <div class="wrap">
     <div class="sec-head center rv up">
       <span class="script">Flow</span>
@@ -692,7 +693,7 @@ table{border-collapse:collapse;width:100%}
 
 
 <!-- ========== FAQ ========== -->
-<section class="faq sec" id="faq">
+<section class="faq sec" id="faq" data-screen="faq" data-label="質問・相談">
   <div class="wrap">
     <div class="faq-grid">
       <div>
@@ -719,7 +720,7 @@ table{border-collapse:collapse;width:100%}
 
 
 <!-- ========== CTA ========== -->
-<section class="cta" id="contact">
+<section class="cta" id="contact" data-screen="faq">
   <div class="cta-bg rz"><img src="../img/cta.jpg" alt="" width="1470" height="384" loading="lazy" decoding="async"></div>
   <div class="cta-in">
     <span class="script rv up">Contact</span>
@@ -917,5 +918,6 @@ const LINE_URL = "https://lin.ee/YgR0TiO";
   });
 })();
 </script>
+<script src="../screens.js"></script>
 </body>
 </html>
