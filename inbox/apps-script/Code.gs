@@ -37,6 +37,8 @@ function sheet_() {
 }
 
 function clip_(v, n) { return String(v == null ? '' : v).replace(/[\u0000]/g, '').trim().slice(0, n); }
+// スプレッドシートが「=」などで始まる文字を数式として動かさないよう、先頭に ' を付けて文字として保存する
+function cell_(v) { v = String(v == null ? '' : v); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }
 
 function doGet() {
   return out_({ ok: true, app: 'take-inbox' });
@@ -51,7 +53,7 @@ function doPost(e) {
   }
   try {
     if (body.action === 'inquiry') return out_(createInquiry_(body));
-    if (!authorized_(body.token)) return out_({ ok: false, error: '合言葉が違います' });
+    if (!authorized_(body.token)) return out_({ ok: false, error: Number(CacheService.getScriptCache().get('auth_fail') || 0) >= 10 ? '合言葉の間違いが続いたため、15分ほど使えません' : '合言葉が違います' });
     if (body.action === 'list') return out_(list_());
     if (body.action === 'busy') return out_(busy_(body.days || 21));
     if (body.action === 'update') return out_(update_(body));
@@ -64,8 +66,18 @@ function doPost(e) {
 }
 
 function authorized_(token) {
+  var cache = CacheService.getScriptCache();
+  var fails = Number(cache.get('auth_fail') || 0);
+  if (fails >= 10) return false; // 15分のあいだ受け付けない
   var t = props_().getProperty('ADMIN_TOKEN');
-  return !!t && typeof token === 'string' && token === t;
+  var ok = !!t && typeof token === 'string' && same_(token, t);
+  if (!ok) cache.put('auth_fail', String(fails + 1), 900);
+  return ok;
+}
+function same_(a, b) {
+  var ha = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, a), hb = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, b), d = 0;
+  for (var i = 0; i < ha.length; i++) d |= ha[i] ^ hb[i];
+  return d === 0;
 }
 
 function createInquiry_(b) {
@@ -93,6 +105,10 @@ function createInquiry_(b) {
   try {
     // 同じ内容の連続送信を防ぐ（1分以内に同じ連絡先から5件まで）
     var cache = CacheService.getScriptCache();
+    var dayKey = 'day_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd');
+    var today = Number(cache.get(dayKey) || 0);
+    if (today >= 50) return { ok: false, error: '本日の受付がいっぱいです。お手数ですがLINEからご連絡ください。' };
+    cache.put(dayKey, String(today + 1), 21600);
     var key = 'rl_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, inq.contact)).slice(0, 20);
     var n = Number(cache.get(key) || 0);
     if (n >= 5) return { ok: false, error: '短い時間に何度も送信されています。少し時間をおいてお試しください。' };
@@ -102,7 +118,7 @@ function createInquiry_(b) {
     // 行を消しても番号が重ならないよう、通し番号はプロパティで数える
     var id = Number(props_().getProperty('NEXT_ID') || sh.getLastRow());
     props_().setProperty('NEXT_ID', String(id + 1));
-    sh.appendRow([id, new Date(), inq.name, inq.shop, inq.industry, inq.area, inq.contact_type, inq.contact, inq.message, inq.interest, inq.method, inq.prefs.join(','), 'new', '', '']);
+    sh.appendRow([id, new Date(), cell_(inq.name), cell_(inq.shop), inq.industry, cell_(inq.area), inq.contact_type, cell_(inq.contact), cell_(inq.message), inq.interest, inq.method, inq.prefs.join(','), 'new', '', '']);
   } finally {
     lock.releaseLock();
   }
@@ -185,7 +201,7 @@ function update_(b) {
   if (row < 0) return { ok: false, error: '見つかりませんでした' };
   var sh = sheet_();
   if (STATUSES.indexOf(b.status) >= 0) sh.getRange(row, KEYS.indexOf('status') + 1).setValue(b.status);
-  if (typeof b.memo === 'string') sh.getRange(row, KEYS.indexOf('memo') + 1).setValue(clip_(b.memo, 2000));
+  if (typeof b.memo === 'string') sh.getRange(row, KEYS.indexOf('memo') + 1).setValue(cell_(clip_(b.memo, 2000)));
   return { ok: true };
 }
 
@@ -229,7 +245,7 @@ function ai_(id) {
   if (res.getResponseCode() !== 200) return { ok: false, error: 'AIの呼び出しに失敗しました（' + res.getResponseCode() + '）' };
   var data = JSON.parse(res.getContentText());
   var text = (data.content || []).map(function (c) { return c.text || ''; }).join('').trim();
-  sh.getRange(row, KEYS.indexOf('ai_summary') + 1).setValue(text);
+  sh.getRange(row, KEYS.indexOf('ai_summary') + 1).setValue(cell_(text));
   return { ok: true, ai: text };
 }
 
