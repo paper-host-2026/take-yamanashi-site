@@ -1,0 +1,109 @@
+{
+  "baseUrl": "https://paper-host-2026.github.io/take-yamanashi-site/",
+  "exclude": [
+    "inbox/",
+    "tools/",
+    "seo-report/",
+    "node_modules/",
+    "googlea4b78544aa07f848.html"
+  ],
+  "noindexOk": [
+    "unagi/",
+    "unagi/premium/operations.html",
+    "404.html"
+  ],
+  "searchConsoleFile": "googlea4b78544aa07f848.html",
+  "org": {
+    "type": "ProfessionalService",
+    "name": "Take Design Yamanashi",
+    "alternateName": "Take（たけ）",
+    "description": "山梨のお店の悩みを聞いて、予約・問い合わせ・シフト・在庫・売上集計などを自動にする仕組みをAIで作ります。ホームページ制作・業務アプリ開発も。山梨全域対応、相談無料。",
+    "image": "img/hero.jpg",
+    "areaServed": "山梨県",
+    "priceRange": "相談無料・ホームページ月額2,980円〜",
+    "sameAs": [
+      "https://www.instagram.com/take_yamanashi_site_/",
+      "https://lin.ee/YgR0TiO"
+    ],
+    "address": {
+      "addressRegion": "山梨県",
+      "addressCountry": "JP"
+    }
+  },
+  "pages": {
+    "index.html": {
+      "keywords": [
+        "山梨",
+        "お店",
+        "AI",
+        "仕組み",
+        "自動"
+      ],
+      "schema": "org"
+    },
+    "web/index.html": {
+      "keywords": [
+        "山梨",
+        "ホームページ制作"
+      ],
+      "service": {
+        "name": "山梨のお店のホームページ制作",
+        "description": "飲食店・美容室・整骨院など、山梨のお店のホームページを制作。初期制作費0円、月額2,980円から。",
+        "price": "2980"
+      },
+      "breadcrumb": "ホームページ制作"
+    },
+    "app/index.html": {
+      "keywords": [
+        "山梨",
+        "業務アプリ"
+      ],
+      "service": {
+        "name": "お店の業務アプリ開発",
+        "description": "在庫管理・予約確認・シフト管理など、紙やエクセルの作業をアプリに。定型アプリ19,800円。",
+        "price": "19800"
+      },
+      "breadcrumb": "アプリ開発"
+    },
+    "unagi/*": {
+      "sample": true,
+      "keywords": [
+        "うなぎ",
+        "甲府"
+      ]
+    }
+  },
+  "shops": [],
+  "gbpPosts": [
+    {
+      "title": "電話の問い合わせ、自動で返事できます",
+      "text": "営業中の「何時まで？」「並んでる？」の電話で手が止まっていませんか。よくある質問にはLINEで自動で返事し、予約など大事なものだけお店に届く仕組みを作ります。山梨のお店なら相談無料です。",
+      "link": "#cases"
+    },
+    {
+      "title": "無断キャンセル、前日のお知らせで減らせます",
+      "text": "予約の前日に、LINEで自動のお知らせを送る仕組みを作っています。確認の電話がいらなくなり、キャンセルの連絡も早めに届きます。美容室・飲食店などにおすすめです。",
+      "link": "#cases"
+    },
+    {
+      "title": "仕込みの量、毎朝目安が届きます",
+      "text": "過去の売れ方・曜日・予約・天気から、明日の仕込み量の目安を毎朝LINEにお届けする仕組みを作れます。売れ残りや品切れを減らしたいお店へ。",
+      "link": "#cases"
+    },
+    {
+      "title": "シフト作り、20分で終わります",
+      "text": "スタッフの休み希望をフォームで集めて、AIがシフト案を作ります。店長は気になるところを直すだけ。整骨院・サロン・飲食店で使えます。",
+      "link": "#cases"
+    },
+    {
+      "title": "うなぎ屋の見本で、実際に触れます",
+      "text": "予約・空席表示・自動案内・業務アプリまで、実際に動く見本サイトを用意しました。スマホで「うちの店ならこうなる」を試してみてください。",
+      "link": "unagi/premium/"
+    },
+    {
+      "title": "ホームページは初期制作費0円から",
+      "text": "山梨のお店のホームページを、初期制作費0円・月額2,980円から作ります。メニュー・営業時間・地図など、お客さんが知りたいことにすぐたどり着けるサイトです。",
+      "link": "web/"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEO・MEO 点検レポート｜Take</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#14213d;--sub:#536078;--blue:#3157ef;--lime:#c6ff58;--bg:#f3f5f1;--card:#fff;--line:#d8ded7;--ok:#058d42;--warn:#b7791f;--fail:#d6453d}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
+header{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:#fff}
+header b{font-size:22px;color:var(--blue);letter-spacing:-.04em}
+header span{font-size:14px;letter-spacing:.06em}
+header small{margin-left:auto;color:var(--sub);font-size:12.5px}
+main{max-width:1100px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+.top{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-bottom:16px}
+.total{background:var(--ink);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.total b{font-size:64px;line-height:1;letter-spacing:-.04em}
+.total small{opacity:.8;font-size:12.5px;letter-spacing:.1em}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cat small{color:var(--sub);font-size:12.5px;letter-spacing:.08em}
+.cat b{display:block;font-size:30px}
+.bar{height:6px;border-radius:9px;background:#e8ece6;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.counts{grid-column:2;display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--sub)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,24px);margin-bottom:16px}
+.box h2{font-size:16px;letter-spacing:.08em;margin-bottom:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.it{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border:0}
+.it .ic{font-size:16px;line-height:1.5}
+.it .pg{font-size:12px;color:var(--sub)}
+.it .how{font-size:13px;color:var(--sub);margin-top:2px}
+.it .tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
+.post{background:#f7f9ff;border-radius:12px;padding:14px 16px}
+.post b{display:block;margin-bottom:4px}
+.post p{white-space:pre-wrap;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:13.5px;cursor:pointer;margin-top:10px}
+.fixes li{font-size:14px;margin-left:1.2em}
+svg.hist{width:100%;height:150px}
+.empty{color:var(--sub)}
+@media (max-width:760px){.top{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.counts{grid-column:1}}
+</style>
+</head>
+<body>
+<header><b>Take</b><span>SEO・MEO 点検レポート</span><small id="at"></small></header>
+<main>
+  <div class="top">
+    <div class="total"><small>総合</small><b id="total">-</b><small>/ 100点</small></div>
+    <div class="cats" id="cats"></div>
+    <div class="counts" id="counts"></div>
+  </div>
+
+  <section class="box"><h2>点数の移り変わり</h2><div id="hist"></div></section>
+  <section class="box"><h2>今週の Google ビジネスプロフィール投稿文（自動で下書き）</h2><div id="post"></div></section>
+  <section class="box"><h2>自動で直したこと（前回の実行）</h2><ul class="fixes" id="fixes"></ul></section>
+  <section class="box"><h2>点検の結果</h2><div class="filters" id="filters"></div><div id="items"></div></section>
+  <p class="empty" style="font-size:12.5px">このレポートは GitHub Actions が毎週月曜の朝と、サイトを更新したときに自動で作り直します。点検の中身は tools/seo/audit.mjs、会社情報や狙う言葉は tools/seo/config.json で変えられます。</p>
+</main>
+<script>
+const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤' };
+const LV = { fail: '直してほしい', warn: '気になる', manual: '手動でやること', ok: 'できている' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let filter = 'todo';
+Promise.all([fetch('report.json', { cache: 'no-store' }).then(r => r.json()), fetch('history.json', { cache: 'no-store' }).then(r => r.json()).catch(() => [])]).then(([r, h]) => {
+  document.getElementById('at').textContent = '最終点検：' + new Date(r.at).toLocaleString('ja-JP');
+  document.getElementById('total').textContent = r.total;
+  document.getElementById('cats').innerHTML = Object.entries(r.score).map(([k, v]) => `<div class="cat"><small>${k}</small><b>${v ?? '-'}</b><div class="bar"><i style="width:${v || 0}%"></i></div></div>`).join('');
+  document.getElementById('counts').innerHTML = Object.entries(r.counts).map(([k, v]) => `<span>${ICON[k]} ${LV[k]} ${v}</span>`).join('');
+  document.getElementById('fixes').innerHTML = r.fixes.length ? r.fixes.map(f => `<li>${esc(f)}</li>`).join('') : '<li class="empty">直すところはありませんでした</li>';
+  const p = r.gbpPost;
+  document.getElementById('post').innerHTML = p ? `<div class="post"><b>${esc(p.title)}</b><p>${esc(p.text)}</p><p style="font-size:13px;color:var(--sub);margin-top:6px">リンク：${esc(p.link)}</p></div><button class="btn" id="copy">文面をコピー</button>` : '<p class="empty">投稿文の候補がありません</p>';
+  if (p) document.getElementById('copy').onclick = async () => { await navigator.clipboard.writeText(`${p.title}\n\n${p.text}\n${p.link}`); document.getElementById('copy').textContent = 'コピーしました'; };
+  // 履歴グラフ
+  if (h.length > 1) {
+    const W = 600, H = 140, pad = 24, xs = i => pad + i * (W - pad * 2) / (h.length - 1), ys = v => H - pad - v / 100 * (H - pad * 2);
+    const line = h.map((e, i) => `${i ? 'L' : 'M'}${xs(i)},${ys(e.total)}`).join('');
+    document.getElementById('hist').innerHTML = `<svg class="hist" viewBox="0 0 ${W} ${H}" role="img" aria-label="総合点の推移"><line x1="${pad}" x2="${W - pad}" y1="${ys(50)}" y2="${ys(50)}" stroke="#e1e6df"/><line x1="${pad}" x2="${W - pad}" y1="${ys(100)}" y2="${ys(100)}" stroke="#e1e6df"/><path d="${line}" fill="none" stroke="#3157ef" stroke-width="2.5"/>${h.map((e, i) => `<circle cx="${xs(i)}" cy="${ys(e.total)}" r="3.5" fill="#3157ef"><title>${e.day}：${e.total}点</title></circle>`).join('')}<text x="${pad}" y="${H - 4}" font-size="11" fill="#536078">${h[0].day}</text><text x="${W - pad}" y="${H - 4}" font-size="11" fill="#536078" text-anchor="end">${h[h.length - 1].day}</text></svg>`;
+  } else document.getElementById('hist').innerHTML = `<p class="empty">まだ1回分です（${h[0]?.day || ''}：${h[0]?.total ?? '-'}点）。毎週の点検でたまっていきます。</p>`;
+  // 結果
+  const F = { todo: '直す・やること', fail: '❌', warn: '⚠️', manual: '👤', ok: '✅', all: 'すべて' };
+  const draw = () => {
+    document.getElementById('filters').innerHTML = Object.entries(F).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
+    const order = { fail: 0, warn: 1, manual: 2, ok: 3 };
+    const xs = r.items.filter(i => filter === 'all' || (filter === 'todo' ? i.level !== 'ok' : i.level === filter)).sort((a, b) => order[a.level] - order[b.level]);
+    document.getElementById('items').innerHTML = xs.length ? xs.map(i => `<div class="it"><span class="ic">${ICON[i.level]}</span><div><div class="pg"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div><div>${esc(i.msg)}</div>${i.how ? `<div class="how">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') : '<p class="empty">該当する項目はありません。</p>';
+  };
+  document.getElementById('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; draw(); } });
+  draw();
+}).catch(() => { document.getElementById('items').innerHTML = '<p class="empty">レポートを読み込めませんでした。</p>'; });
+</script>
+</body>
+</html>

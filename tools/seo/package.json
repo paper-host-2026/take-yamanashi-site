@@ -1,0 +1,14 @@
+{
+  "name": "take-seo-audit",
+  "private": true,
+  "type": "module",
+  "description": "Take の紹介サイトの SEO・MEO 点検と自動修正",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "fix": "node audit.mjs --fix"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "image-size": "^1.1.1"
+  }
+}

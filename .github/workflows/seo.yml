@@ -1,0 +1,75 @@
+# SEO・MEO の自動点検と自動修正
+# 毎週月曜の朝（日本時間 5:47ごろ）と、サイトを更新したときに動きます。
+# 安全な項目（サイトマップ・構造化データ・canonical・画像サイズ・ファビコンなど）は自動で直して記録します。
+# 直せない問題（❌）が残ったときは、この実行が「失敗」になり、GitHub からメールで知らせが届きます。
+name: SEO・MEO 自動点検
+
+on:
+  schedule:
+    - cron: '47 20 * * 0'
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - 'tools/seo/**'
+      - '!seo-report/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: seo-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/seo/package-lock.json
+
+      - name: 準備
+        run: npm ci --prefix tools/seo
+
+      - name: 点検して、安全な項目を自動で直す
+        id: audit
+        env:
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+        run: node tools/seo/audit.mjs --fix --online --strict
+        continue-on-error: true
+
+      - name: 直した内容とレポートを保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!tools/seo/node_modules'
+          if git diff --cached --quiet; then
+            echo "変更はありませんでした"
+          else
+            git commit -m "SEO・MEO 自動点検：レポート更新と自動修正"
+            git push
+            echo "changed=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: サイトを作り直す（自動修正を公開に反映）
+        if: env.changed == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: 直せない問題が残っていればお知らせ
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "::error::直せない問題（❌）が残っています。レポートを確認してください：https://paper-host-2026.github.io/take-yamanashi-site/seo-report/"
+          exit 1
