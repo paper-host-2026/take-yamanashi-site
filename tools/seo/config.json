@@ -1,4 +1,5 @@
 {
+  "repo": "paper-host-2026/take-yamanashi-site",
   "baseUrl": "https://paper-host-2026.github.io/take-yamanashi-site/",
   "exclude": [
     "inbox/",
@@ -106,5 +107,7 @@
       "text": "山梨のお店のホームページを、初期制作費0円・月額2,980円から作ります。メニュー・営業時間・地図など、お客さんが知りたいことにすぐたどり着けるサイトです。",
       "link": "web/"
     }
-  ]
+  ],
+  "brandShort": "Take",
+  "themeColor": "#3157ef"
 }

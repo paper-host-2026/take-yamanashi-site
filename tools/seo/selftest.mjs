@@ -1,0 +1,69 @@
+// 自己テスト：わざと問題だらけのテスト用サイトで、点検 → 承認 → 修正 → 検証 → 巻き戻し まで通るかを確かめる
+// 本番のサイトには一切触りません（一時フォルダにコピーして試します）。
+// 失敗したら終了コード1。GitHub Actions はこれが通らないとき、前回正常だった版のツールに切り替えます。
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createContext, autoFix, audit, applyApproved, rejectIds, validateHtml, encryptJson, decryptJson, TOOL_DIR, VERSION } from './lib.mjs';
+
+const fails = [];
+const ok = (cond, msg) => { if (!cond) fails.push(msg); };
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'seo-selftest-'));
+try {
+  fs.cpSync(path.join(TOOL_DIR, 'test/fixture'), tmp, { recursive: true });
+  // 重い画像をその場で作る（リポジトリには大きなファイルを置かない）
+  const sharp = (await import('sharp')).default;
+  const W = 2400, H = 1800, raw = Buffer.alloc(W * H * 3);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 3, n = (x * 7919 + y * 104729) % 23; raw[i] = (x / W * 200 + n) | 0; raw[i + 1] = (y / H * 180 + n) | 0; raw[i + 2] = ((x + y) % 255); } // 写真に近い（なめらか＋少しのざらつき）
+  await sharp(raw, { raw: { width: W, height: H, channels: 3 } }).jpeg({ quality: 95 }).toFile(path.join(tmp, 'img/big.jpg'));
+
+  const ctx = createContext({ root: tmp });
+  autoFix(ctx);
+  const r1 = await audit(ctx);
+  const types = new Set(r1.items.filter(i => i.fix).map(i => i.fix.type));
+  for (const t of ['set-title', 'set-description', 'set-lang', 'add-viewport', 'add-alt', 'add-og', 'fix-links', 'remove-noindex', 'compress-images', 'make-404']) ok(types.has(t), `修正案「${t}」が出ていません`);
+  ok(r1.approvable > 0, '承認できる修正案が0件です');
+
+  // 巻き戻しの確認：わざと壊すと、元に戻ること
+  const lang = r1.items.find(i => i.fix?.type === 'set-lang');
+  const before = fs.readFileSync(path.join(tmp, 'index.html'), 'utf8');
+  const rb = await applyApproved(ctx, [lang.fix.id], { testBreak: lang.fix.id });
+  ok(rb[0].status === 'failed', '壊れた修正が「失敗」になっていません');
+  ok(fs.readFileSync(path.join(tmp, 'index.html'), 'utf8') === before, '壊れた修正のあと、元に戻っていません');
+
+  // 見送り
+  const noidx = r1.items.find(i => i.fix?.type === 'remove-noindex');
+  rejectIds(ctx, [noidx.fix.id]);
+  const r2 = await audit(ctx);
+  ok(r2.items.find(i => i.fix?.id === noidx.fix.id || i.fixRef === noidx.fix.id)?.level === 'skipped', '見送りが反映されていません');
+
+  // 全部承認
+  const ids = r2.items.filter(i => i.fix && i.level !== 'skipped').map(i => i.fix.id);
+  const res = await applyApproved(ctx, ids);
+  const bad = res.filter(x => x.status === 'failed');
+  ok(!bad.length, `修正に失敗：${bad.map(b => `${b.label}（${b.note}）`).join('、')}`);
+  autoFix(ctx);
+  const r3 = await audit(ctx);
+  const leftFix = r3.items.filter(i => i.fix && !['ok', 'skipped'].includes(i.level));
+  ok(leftFix.length === 0, `承認後も残った修正案：${leftFix.map(i => i.msg).join('、')}`);
+  ok(r3.total > r1.total, `点数が上がっていません（${r1.total}→${r3.total}）`);
+  for (const f of ctx.pages()) { const e = validateHtml(ctx.read(f)); ok(!e.length, `${f} が壊れています：${e.join('、')}`); }
+  ok(fs.statSync(path.join(tmp, 'img/big.jpg')).size < 900 * 1024, '画像が軽くなっていません');
+  ok(ctx.read('index.html').includes('lang="ja"') && ctx.read('index.html').includes('alt="'), 'lang / alt が入っていません');
+  ok(ctx.read('index.html').includes('href="about.html"'), 'リンク切れが直っていません');
+
+  // 2回目の自動修正で何も変わらない（同じことを何度しても壊れない）
+  ok(autoFix(ctx).length === 0, '自動修正を2回目に実行したとき、また変更が出ました');
+
+  // 暗号化の往復
+  const box = encryptJson({ a: 1, t: '日本語' }, 'テストの合言葉');
+  ok(decryptJson(box, 'テストの合言葉').t === '日本語', '暗号化したレポートを読めません');
+  let wrong = false; try { decryptJson(box, 'ちがう'); } catch { wrong = true; }
+  ok(wrong, '違う合言葉で読めてしまいました');
+} catch (e) {
+  fails.push('自己テスト中にエラー：' + (e.stack || e.message));
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+if (fails.length) { console.error(`❌ 自己テスト失敗（v${VERSION}）\n- ` + fails.join('\n- ')); process.exit(1); }
+console.log(`✅ 自己テストに合格しました（v${VERSION}）`);

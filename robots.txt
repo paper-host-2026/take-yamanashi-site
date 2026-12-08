@@ -1,4 +1,4 @@
-# このファイルは tools/seo/audit.mjs が自動で管理します
+# このファイルは tools/seo が自動で管理します
 User-agent: *
 Allow: /
 Disallow: /take-yamanashi-site/inbox/

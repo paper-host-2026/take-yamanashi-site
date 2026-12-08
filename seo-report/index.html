@@ -4,99 +4,283 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SEO・MEO 点検レポート｜Take</title>
+<meta name="referrer" content="no-referrer">
+<title>SEO・MEO 点検｜Take</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3157ef">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
-:root{--ink:#14213d;--sub:#536078;--blue:#3157ef;--lime:#c6ff58;--bg:#f3f5f1;--card:#fff;--line:#d8ded7;--ok:#058d42;--warn:#b7791f;--fail:#d6453d}
+:root{--ink:#14213d;--sub:#536078;--blue:#3157ef;--bg:#f3f5f1;--card:#fff;--line:#d8ded7;--ok:#058d42;--fail:#d6453d}
 *{box-sizing:border-box;margin:0}
 body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
-header{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:#fff}
+button,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
 header b{font-size:22px;color:var(--blue);letter-spacing:-.04em}
 header span{font-size:14px;letter-spacing:.06em}
-header small{margin-left:auto;color:var(--sub);font-size:12.5px}
-main{max-width:1100px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+header .sp{flex:1}
+header small{color:var(--sub);font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:22px max(4vw,16px) 80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 15px;border-radius:99px;border:1px solid var(--ink);background:#fff;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{border-color:#c9cfd8;color:var(--sub)}
+.btn.sm{min-height:30px;padding:0 11px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:default}
+.lock{max-width:460px;margin:10vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px}
+.lock h1{font-size:20px;margin-bottom:6px}
+.lock p{color:var(--sub);font-size:14px}
+label.f{display:block;margin-top:16px;font-size:13px;font-weight:700}
+label.f input{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px}
+.err{color:var(--fail);font-size:13px;margin-top:8px}
 .top{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-bottom:16px}
 .total{background:var(--ink);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .total b{font-size:64px;line-height:1;letter-spacing:-.04em}
 .total small{opacity:.8;font-size:12.5px;letter-spacing:.1em}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.cat small{color:var(--sub);font-size:12.5px;letter-spacing:.08em}
+.cat small{color:var(--sub);font-size:12.5px}
 .cat b{display:block;font-size:30px}
 .bar{height:6px;border-radius:9px;background:#e8ece6;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:var(--blue)}
 .counts{grid-column:2;display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--sub)}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,24px);margin-bottom:16px}
-.box h2{font-size:16px;letter-spacing:.08em;margin-bottom:10px}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.it{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.box h2{font-size:16px;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.box h2 small{font-weight:400;color:var(--sub);font-size:12.5px}
+.bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.card.pending{border-color:#9fb3ff;background:#f6f8ff}
+.card .hd{display:flex;gap:10px;align-items:flex-start}
+.card .hd input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue)}
+.card .pg{font-size:12px;color:var(--sub)}
+.card .how{font-size:13px;color:var(--sub);margin-top:2px}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.diff div{border-radius:10px;padding:10px 12px;font-size:13px;white-space:pre-wrap;word-break:break-all}
+.diff .b{background:#fdf0ee}
+.diff .a{background:#ecf7f0}
+.diff small{display:block;font-size:11px;color:var(--sub);margin-bottom:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:12.5px;color:var(--sub)}
+.it{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
 .it:last-child{border:0}
-.it .ic{font-size:16px;line-height:1.5}
-.it .pg{font-size:12px;color:var(--sub)}
-.it .how{font-size:13px;color:var(--sub);margin-top:2px}
-.it .tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:12.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .post{background:#f7f9ff;border-radius:12px;padding:14px 16px}
-.post b{display:block;margin-bottom:4px}
 .post p{white-space:pre-wrap;font-size:14.5px}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--ink);background:#fff;font:inherit;font-size:13.5px;cursor:pointer;margin-top:10px}
-.fixes li{font-size:14px;margin-left:1.2em}
-svg.hist{width:100%;height:150px}
-.empty{color:var(--sub)}
-@media (max-width:760px){.top{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.counts{grid-column:1}}
+.status{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;z-index:9;max-width:92vw}
+svg.hist{width:100%;height:140px}
+dialog{border:0;border-radius:18px;padding:24px;max-width:520px;width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
+@media (max-width:760px){.top{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.counts{grid-column:1}.diff{grid-template-columns:1fr}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><b>Take</b><span>SEO・MEO 点検レポート</span><small id="at"></small></header>
-<main>
-  <div class="top">
-    <div class="total"><small>総合</small><b id="total">-</b><small>/ 100点</small></div>
-    <div class="cats" id="cats"></div>
-    <div class="counts" id="counts"></div>
-  </div>
+<header><b>Take</b><span>SEO・MEO 点検</span><span class="sp"></span><small id="at"></small><button class="btn sm" id="setBtn" hidden>設定</button><button class="btn sm" id="lockBtn" hidden>ロック</button></header>
 
-  <section class="box"><h2>点数の移り変わり</h2><div id="hist"></div></section>
-  <section class="box"><h2>今週の Google ビジネスプロフィール投稿文（自動で下書き）</h2><div id="post"></div></section>
-  <section class="box"><h2>自動で直したこと（前回の実行）</h2><ul class="fixes" id="fixes"></ul></section>
-  <section class="box"><h2>点検の結果</h2><div class="filters" id="filters"></div><div id="items"></div></section>
-  <p class="empty" style="font-size:12.5px">このレポートは GitHub Actions が毎週月曜の朝と、サイトを更新したときに自動で作り直します。点検の中身は tools/seo/audit.mjs、会社情報や狙う言葉は tools/seo/config.json で変えられます。</p>
+<main>
+  <section class="lock" id="lock">
+    <h1>点検レポートを開く</h1>
+    <p>レポートは暗号化されています。GitHub に登録した合言葉（REPORT_KEY）を入れてください。</p>
+    <label class="f">合言葉<input type="password" id="pass" autocomplete="current-password"></label>
+    <label style="display:flex;gap:8px;margin-top:10px;font-size:13.5px"><input type="checkbox" id="remember" checked>この端末に覚えておく</label>
+    <p class="err" id="lockErr" hidden></p>
+    <div style="margin-top:18px"><button class="btn pri" id="openBtn">開く</button></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top">
+      <div class="total"><small>総合</small><b id="total">-</b><small>/ 100点</small></div>
+      <div class="cats" id="cats"></div>
+      <div class="counts" id="counts"></div>
+    </div>
+    <section class="box">
+      <h2>承認待ちの修正 <small>承認すると、GitHub が1件ずつ安全に直します（失敗したら自動で元に戻します）</small></h2>
+      <div class="bulk" id="bulk"></div>
+      <div id="approvals"></div>
+    </section>
+    <section class="box"><h2>手で確認・やること <small>口コミ返信やビジネスプロフィールなど、自動にしないもの</small></h2><div id="manual"></div></section>
+    <section class="box"><h2>今週の Google ビジネスプロフィール投稿文 <small>自動で下書き</small></h2><div id="post"></div></section>
+    <section class="box"><h2>点数の移り変わり</h2><div id="hist"></div></section>
+    <section class="box"><h2>見送ったもの</h2><div id="skipped"></div></section>
+    <section class="box"><h2>すべての点検結果</h2><div class="filters" id="filters"></div><div id="items"></div></section>
+    <section class="box"><h2>自動で直したこと <small>前回の実行</small></h2><ul id="fixes" style="padding-left:1.2em;font-size:14px"></ul></section>
+  </section>
 </main>
+<div class="status" id="status" hidden role="status"></div>
+
+<dialog id="settings">
+  <h2 style="font-size:18px">承認をワンクリックにする（任意）</h2>
+  <p class="note" style="margin-top:6px">GitHub の「鍵（トークン）」をこの端末にだけ保存します。保存しない場合は、承認のたびに GitHub の画面が開くので「Submit new issue（送信）」を押してください。</p>
+  <ol>
+    <li>GitHub → 右上のアイコン → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+    <li>Repository access：<b>Only select repositories</b> でこのサイトのリポジトリだけ</li>
+    <li>Permissions：<b>Issues を Read and write</b> だけ（ほかは触らない）</li>
+    <li>期限は1年など。できた鍵をここに貼る</li>
+  </ol>
+  <label class="f">GitHub の鍵<input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off"></label>
+  <p class="note" id="repoNote"></p>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" id="saveTok">保存</button><button class="btn" id="clearTok">鍵を消す</button><button class="btn no" id="closeSet">閉じる</button></div>
+</dialog>
+
 <script>
-const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤' };
-const LV = { fail: '直してほしい', warn: '気になる', manual: '手動でやること', ok: 'できている' };
+const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let filter = 'todo';
-Promise.all([fetch('report.json', { cache: 'no-store' }).then(r => r.json()), fetch('history.json', { cache: 'no-store' }).then(r => r.json()).catch(() => [])]).then(([r, h]) => {
-  document.getElementById('at').textContent = '最終点検：' + new Date(r.at).toLocaleString('ja-JP');
-  document.getElementById('total').textContent = r.total;
-  document.getElementById('cats').innerHTML = Object.entries(r.score).map(([k, v]) => `<div class="cat"><small>${k}</small><b>${v ?? '-'}</b><div class="bar"><i style="width:${v || 0}%"></i></div></div>`).join('');
-  document.getElementById('counts').innerHTML = Object.entries(r.counts).map(([k, v]) => `<span>${ICON[k]} ${LV[k]} ${v}</span>`).join('');
-  document.getElementById('fixes').innerHTML = r.fixes.length ? r.fixes.map(f => `<li>${esc(f)}</li>`).join('') : '<li class="empty">直すところはありませんでした</li>';
-  const p = r.gbpPost;
-  document.getElementById('post').innerHTML = p ? `<div class="post"><b>${esc(p.title)}</b><p>${esc(p.text)}</p><p style="font-size:13px;color:var(--sub);margin-top:6px">リンク：${esc(p.link)}</p></div><button class="btn" id="copy">文面をコピー</button>` : '<p class="empty">投稿文の候補がありません</p>';
-  if (p) document.getElementById('copy').onclick = async () => { await navigator.clipboard.writeText(`${p.title}\n\n${p.text}\n${p.link}`); document.getElementById('copy').textContent = 'コピーしました'; };
-  // 履歴グラフ
-  if (h.length > 1) {
-    const W = 600, H = 140, pad = 24, xs = i => pad + i * (W - pad * 2) / (h.length - 1), ys = v => H - pad - v / 100 * (H - pad * 2);
-    const line = h.map((e, i) => `${i ? 'L' : 'M'}${xs(i)},${ys(e.total)}`).join('');
-    document.getElementById('hist').innerHTML = `<svg class="hist" viewBox="0 0 ${W} ${H}" role="img" aria-label="総合点の推移"><line x1="${pad}" x2="${W - pad}" y1="${ys(50)}" y2="${ys(50)}" stroke="#e1e6df"/><line x1="${pad}" x2="${W - pad}" y1="${ys(100)}" y2="${ys(100)}" stroke="#e1e6df"/><path d="${line}" fill="none" stroke="#3157ef" stroke-width="2.5"/>${h.map((e, i) => `<circle cx="${xs(i)}" cy="${ys(e.total)}" r="3.5" fill="#3157ef"><title>${e.day}：${e.total}点</title></circle>`).join('')}<text x="${pad}" y="${H - 4}" font-size="11" fill="#536078">${h[0].day}</text><text x="${W - pad}" y="${H - 4}" font-size="11" fill="#536078" text-anchor="end">${h[h.length - 1].day}</text></svg>`;
-  } else document.getElementById('hist').innerHTML = `<p class="empty">まだ1回分です（${h[0]?.day || ''}：${h[0]?.total ?? '-'}点）。毎週の点検でたまっていきます。</p>`;
-  // 結果
+const store = { get: k => { try { return localStorage.getItem('seo:' + k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('seo:' + k) : localStorage.setItem('seo:' + k, v); } catch {} } };
+const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤', skipped: '⏸' };
+let R = null, H = [], filter = 'todo';
+const status = (m, ms = 3500) => { const s = $('#status'); s.textContent = m; s.hidden = false; clearTimeout(status.t); if (ms) status.t = setTimeout(() => s.hidden = true, ms); };
+
+// 復号（Node 側と同じ PBKDF2 → AES-GCM）
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(box, pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(box.salt), iterations: 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.data))));
+}
+async function load(pass) {
+  const get = async f => { const r = await fetch(f + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+  let enc = null;
+  try { enc = await get('report.enc.json'); } catch {}
+  if (enc) { R = await decrypt(enc, pass); try { H = await decrypt(await get('history.enc.json'), pass); } catch { H = []; } }
+  else {
+    try { R = await get('report.json'); H = await get('history.json').catch(() => []); }
+    catch { throw new Error('レポートがまだありません。GitHub に合言葉（REPORT_KEY）を登録して、自動点検を一度動かしてください。'); }
+  }
+}
+
+// 承認の送り先（GitHub Issue）
+const pend = () => { try { return JSON.parse(store.get('pending') || '[]'); } catch { return []; } };
+const setPend = p => store.set('pending', JSON.stringify(p));
+async function send(kind, ids) {
+  if (!ids.length) return;
+  if (!R.repo) return status('リポジトリ名が分かりません（config.json の repo を設定してください）', 6000);
+  const title = `[${kind}] ${ids.length}件`;
+  const body = `ids: ${ids.join(',')}\n\n（点検アプリから送信）`;
+  const tok = store.get('ghtoken');
+  if (tok) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${R.repo}/issues`, { method: 'POST', headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ title, body }) });
+      if (!r.ok) throw new Error(r.status === 401 ? '鍵が無効です（設定から入れ直してください）' : (r.status === 403 || r.status === 404) ? '鍵に Issues の書き込み権限がありません' : `GitHub に送れませんでした（${r.status}）`);
+      const j = await r.json();
+      setPend([...pend(), { kind, ids, issue: j.number, at: Date.now() }]);
+      status('送信しました。GitHub が処理しています（1〜3分）', 5000);
+      render(); poll();
+    } catch (e) { status(e.message, 7000); }
+  } else {
+    window.open(`https://github.com/${R.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    setPend([...pend(), { kind, ids, issue: null, at: Date.now() }]);
+    status('GitHub の画面で「Submit new issue」を押すと処理が始まります', 8000);
+    render();
+  }
+}
+async function poll() {
+  const tok = store.get('ghtoken');
+  const p = pend().filter(x => Date.now() - x.at < 30 * 60000);
+  if (!p.length) { setPend([]); return; }
+  if (tok) for (const x of p.filter(x => x.issue && !x.done)) {
+    try {
+      const j = await fetch(`https://api.github.com/repos/${R.repo}/issues/${x.issue}`, { headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json' } }).then(r => r.json());
+      if (j.state === 'closed') {
+        x.done = true;
+        const cs = await fetch(j.comments_url, { headers: { Authorization: `Bearer ${tok}` } }).then(r => r.json()).catch(() => []);
+        status((cs[cs.length - 1]?.body || '処理が終わりました').split('\n')[0] + ' 最新の結果を読み込みます…', 6000);
+        setTimeout(reload, 60000);
+      }
+    } catch {}
+  }
+  setPend(p.filter(x => !x.done));
+  if (pend().some(x => x.issue)) setTimeout(poll, 15000);
+}
+async function reload() {
+  try {
+    await load(store.get('pass') || sessionStorage.getItem('seo:pass') || '');
+    setPend(pend().filter(x => x.ids.some(id => R.items.some(i => i.fix?.id === id && !['ok', 'skipped'].includes(i.level)))));
+    render();
+  } catch {}
+}
+
+// 画面
+function render() {
+  $('#lock').hidden = true; $('#app').hidden = false; $('#setBtn').hidden = false; $('#lockBtn').hidden = false;
+  $('#at').textContent = '最終点検 ' + new Date(R.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  $('#total').textContent = R.total;
+  $('#cats').innerHTML = Object.entries(R.score).map(([k, v]) => `<div class="cat"><small>${esc(k)}</small><b>${v ?? '-'}</b><div class="bar"><i style="width:${Number(v) || 0}%"></i></div></div>`).join('');
+  $('#counts').innerHTML = `<span>✅ ${R.counts.ok}</span><span>⚠️ ${R.counts.warn}</span><span>❌ ${R.counts.fail}</span><span>👤 ${R.counts.manual}</span><span>⏸ 見送り ${R.counts.skipped || 0}</span>`;
+  const pIds = new Set(pend().flatMap(x => x.ids));
+  const ap = R.items.filter(i => i.fix && !['ok', 'skipped'].includes(i.level));
+  $('#bulk').innerHTML = ap.length ? `<button class="btn ok" id="apSel">選んだものを承認</button><button class="btn no" id="rjSel">選んだものを承認しない</button><label class="note"><input type="checkbox" id="selAll"> すべて選ぶ</label>` : '';
+  $('#approvals').innerHTML = ap.length ? ap.map(i => {
+    const f = i.fix, p = pIds.has(f.id), id = esc(f.id);
+    return `<div class="card ${p ? 'pending' : ''}"><div class="hd"><input type="checkbox" data-sel="${id}" ${p ? 'disabled' : ''} aria-label="選ぶ"><div style="flex:1">
+      <div class="pg"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div><b>${ICON[i.level] || ''} ${esc(i.msg)}</b><div class="how">${esc(i.how)}</div>
+      ${f.before || f.after ? `<div class="diff"><div class="b"><small>いま</small>${esc(f.before)}</div><div class="a"><small>承認したあと</small>${esc(f.after)}</div></div>` : ''}
+      ${i.lastAttempt ? `<p class="note">前回の承認：${esc(i.lastAttempt.note)}</p>` : ''}
+      <div class="acts">${p ? '<span class="note">⏳ 処理中…（終わると自動で更新されます）</span>' : `<button class="btn ok sm" data-ap="${id}">承認する</button><button class="btn no sm" data-rj="${id}">承認しない</button>`}</div>
+    </div></div></div>`;
+  }).join('') : '<p class="note">承認待ちの修正はありません。</p>';
+  const man = R.items.filter(i => i.level === 'manual' || (['fail', 'warn'].includes(i.level) && !i.fix && !i.fixRef));
+  $('#manual').innerHTML = man.length ? man.map(i => `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div>${esc(i.msg)}${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') : '<p class="note">ありません。</p>';
+  const sk = R.items.filter(i => i.level === 'skipped' && i.fix);
+  $('#skipped').innerHTML = sk.length ? sk.map(i => `<div class="it"><span>⏸</span><div>${esc(i.msg)} <span class="note">（${esc(i.page)}）</span><div><button class="btn sm" data-un="${esc(i.fix.id)}" ${pIds.has(i.fix.id) ? 'disabled' : ''}>見送りを取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
+  const post = R.gbpPost;
+  $('#post').innerHTML = post ? `<div class="post"><b>${esc(post.title)}</b><p>${esc(post.text)}</p><p class="note">${esc(post.link)}</p></div><button class="btn sm" id="copyPost" style="margin-top:8px">文面をコピー</button>` : '<p class="note">投稿文の候補がありません。</p>';
+  if (post) $('#copyPost').onclick = () => navigator.clipboard.writeText(`${post.title}\n\n${post.text}\n${post.link}`).then(() => status('コピーしました'));
+  if (H.length > 1) {
+    const W = 600, Hh = 130, pad = 22, xs = i => pad + i * (W - pad * 2) / (H.length - 1), ys = v => Hh - pad - v / 100 * (Hh - pad * 2);
+    $('#hist').innerHTML = `<svg class="hist" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="総合点の推移"><path d="${H.map((e, i) => `${i ? 'L' : 'M'}${xs(i)},${ys(Number(e.total))}`).join('')}" fill="none" stroke="#3157ef" stroke-width="2.5"/>${H.map((e, i) => `<circle cx="${xs(i)}" cy="${ys(Number(e.total))}" r="3.5" fill="#3157ef"><title>${esc(e.day)}：${Number(e.total)}点</title></circle>`).join('')}<text x="${pad}" y="${Hh - 4}" font-size="11" fill="#536078">${esc(H[0].day)}</text><text x="${W - pad}" y="${Hh - 4}" font-size="11" fill="#536078" text-anchor="end">${esc(H[H.length - 1].day)}</text></svg>`;
+  } else $('#hist').innerHTML = `<p class="note">まだ1回分です（${esc(H[0]?.day || '')} ${H[0]?.total ?? ''}点）。毎週たまっていきます。</p>`;
+  $('#fixes').innerHTML = (R.fixes || []).length ? R.fixes.map(f => `<li>${esc(f)}</li>`).join('') : '<li class="note">直すところはありませんでした</li>';
+  drawItems();
+}
+function drawItems() {
   const F = { todo: '直す・やること', fail: '❌', warn: '⚠️', manual: '👤', ok: '✅', all: 'すべて' };
-  const draw = () => {
-    document.getElementById('filters').innerHTML = Object.entries(F).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
-    const order = { fail: 0, warn: 1, manual: 2, ok: 3 };
-    const xs = r.items.filter(i => filter === 'all' || (filter === 'todo' ? i.level !== 'ok' : i.level === filter)).sort((a, b) => order[a.level] - order[b.level]);
-    document.getElementById('items').innerHTML = xs.length ? xs.map(i => `<div class="it"><span class="ic">${ICON[i.level]}</span><div><div class="pg"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div><div>${esc(i.msg)}</div>${i.how ? `<div class="how">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') : '<p class="empty">該当する項目はありません。</p>';
-  };
-  document.getElementById('filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; draw(); } });
-  draw();
-}).catch(() => { document.getElementById('items').innerHTML = '<p class="empty">レポートを読み込めませんでした。</p>'; });
+  $('#filters').innerHTML = Object.entries(F).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
+  const order = { fail: 0, warn: 1, manual: 2, skipped: 3, ok: 4 };
+  const xs = R.items.filter(i => filter === 'all' || (filter === 'todo' ? !['ok', 'skipped'].includes(i.level) : i.level === filter)).sort((a, b) => order[a.level] - order[b.level]);
+  $('#items').innerHTML = xs.map(i => `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div>${esc(i.msg)}${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') || '<p class="note">該当なし</p>';
+}
+
+// 操作
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.f) { filter = t.dataset.f; drawItems(); }
+  if (t.dataset.ap) send('SEO承認', [t.dataset.ap]);
+  if (t.dataset.rj) send('SEO見送り', [t.dataset.rj]);
+  if (t.dataset.un) send('SEO見送り取消', [t.dataset.un]);
+  const sel = () => [...document.querySelectorAll('[data-sel]:checked')].map(x => x.dataset.sel);
+  if (t.id === 'apSel') { const s = sel(); s.length ? send('SEO承認', s) : status('承認するものを選んでください'); }
+  if (t.id === 'rjSel') { const s = sel(); s.length ? send('SEO見送り', s) : status('選んでください'); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'selAll') document.querySelectorAll('[data-sel]:not(:disabled)').forEach(c => c.checked = e.target.checked); });
+$('#openBtn').onclick = async () => {
+  const pass = $('#pass').value; $('#lockErr').hidden = true;
+  if (!pass) return;
+  $('#openBtn').disabled = true; $('#openBtn').textContent = '開いています…';
+  try {
+    await load(pass);
+    if ($('#remember').checked) store.set('pass', pass); else sessionStorage.setItem('seo:pass', pass);
+    render(); poll();
+  } catch (e) { $('#lockErr').textContent = e.name === 'OperationError' ? '合言葉が違います' : e.message; $('#lockErr').hidden = false; }
+  $('#openBtn').disabled = false; $('#openBtn').textContent = '開く';
+};
+$('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#openBtn').click(); });
+$('#lockBtn').onclick = () => { store.set('pass', null); sessionStorage.removeItem('seo:pass'); location.reload(); };
+$('#setBtn').onclick = () => { $('#ghToken').value = ''; $('#repoNote').textContent = `対象：${R?.repo || '（不明）'}　いまの状態：${store.get('ghtoken') ? '鍵あり（ワンクリック）' : '鍵なし（GitHub の画面で送信）'}`; $('#settings').showModal(); };
+$('#saveTok').onclick = () => { const v = $('#ghToken').value.trim(); if (!/^(github_pat_|ghp_)/.test(v)) return status('github_pat_ から始まる鍵を貼ってください'); store.set('ghtoken', v); $('#settings').close(); status('保存しました。承認がワンクリックになります'); };
+$('#clearTok').onclick = () => { store.set('ghtoken', null); $('#settings').close(); status('鍵を消しました'); };
+$('#closeSet').onclick = () => $('#settings').close();
+
+// 起動
+(async () => {
+  const saved = store.get('pass') || sessionStorage.getItem('seo:pass');
+  if (saved) { try { await load(saved); render(); poll(); return; } catch {} }
+  try { const r = await fetch('report.enc.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) { await load(''); render(); } } catch {}
+})();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

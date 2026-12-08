@@ -1,0 +1,88 @@
+# 点検アプリの「承認」「承認しない」を受け取って実行する
+# 承認は Issue（タイトルが [SEO承認] / [SEO見送り] / [SEO見送り取消]）として届きます。
+# リポジトリの持ち主・メンバーからの Issue だけを処理します（だれかが勝手に出しても動きません）。
+name: SEO 承認の実行
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      text:
+        description: '[SEO承認] id1,id2 の形'
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency:
+  group: seo
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      ((startsWith(github.event.issue.title, '[SEO承認]') || startsWith(github.event.issue.title, '[SEO見送り]')) &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REPORT_KEY: ${{ secrets.REPORT_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      TEXT: ${{ github.event_name == 'workflow_dispatch' && inputs.text || format('{0}{1}{2}', github.event.issue.title, '\n', github.event.issue.body) }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: 受け付けたことを知らせる
+        if: env.ISSUE != ''
+        run: gh issue comment "$ISSUE" -R "${{ github.repository }}" --body "受け付けました。処理しています…（1〜3分ほど）"
+
+      - name: ツールの自己テスト（だめなら前回正常版に切り替え）
+        run: bash tools/seo/ci/ensure-tool.sh
+
+      - name: 承認・見送りを実行（1件ずつ確認し、だめなら元に戻す）
+        run: node tools/seo/apply.mjs --from-text "$TEXT"
+
+      - name: 保存
+        run: bash tools/seo/ci/commit-push.sh "SEO：承認された修正を実行"
+
+      - name: 公開に反映
+        if: env.changed == '1'
+        continue-on-error: true
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null
+
+      - name: 公開後の確認
+        id: health
+        if: env.changed == '1'
+        continue-on-error: true
+        run: node tools/seo/ci/health.mjs
+
+      - name: 開けないページがあれば、自動で元に戻す
+        if: steps.health.outcome == 'failure'
+        run: |
+          git fetch -q origin main && git checkout -q origin/main
+          git revert --no-edit "${{ env.bot_sha }}"
+          git push -q origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          echo "reverted=1" >> "$GITHUB_ENV"
+
+      - name: 結果を書いて閉じる
+        if: always() && env.ISSUE != ''
+        env: { LKG: '${{ env.lkg }}' }
+        run: |
+          if [ "${{ job.status }}" != "success" ]; then
+            BODY="処理を最後まで実行できませんでした。サイトには変更していません。もう一度承認するか、少し時間をおいてください。"$'\n\n'"記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          elif [ "${{ env.reverted }}" = "1" ]; then
+            BODY="修正のあと開けないページがあったため、自動で元に戻しました。サイトは前の状態です。"
+          else
+            BODY="$(node tools/seo/ci/comment.mjs)"
+          fi
+          gh issue comment "$ISSUE" -R "${{ github.repository }}" --body "$BODY"
+          gh issue close "$ISSUE" -R "${{ github.repository }}"
