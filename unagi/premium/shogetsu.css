@@ -1,0 +1,55 @@
+/* 松月（見本）— 動く仕組みのための追加スタイル（プレミアムの配色に合わせる） */
+.demo-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-sans);font-size:11.5px;letter-spacing:.12em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.demo-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#8fd19e}
+
+.reserve{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.reserve-form{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3.4vw,36px);font-family:var(--font-sans);letter-spacing:.04em}
+.rf-step{margin-bottom:22px}
+.rf-step > b{display:block;font-family:var(--font-serif);font-size:16px;letter-spacing:.14em;margin-bottom:10px;color:var(--gold)}
+.rf-days,.rf-times{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.rf-times{flex-wrap:wrap;overflow:visible}
+.rf-day,.rf-time{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.rf-day small,.rf-time small{font-size:11px;color:var(--muted)}
+.rf-day[aria-pressed="true"],.rf-time[aria-pressed="true"]{border-color:var(--gold);background:rgba(205,178,125,.14)}
+.rf-day:disabled,.rf-time:disabled{opacity:.35;cursor:not-allowed}
+.rf-time b{font-size:15px;font-weight:600}
+.rf-time .full{color:#d98b7a}
+.rf-time .few{color:var(--gold)}
+.rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reserve-form label{display:block;font-size:13px;color:var(--muted)}
+.reserve-form input,.reserve-form select,.reserve-form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:15px}
+.reserve-form select option{color:#111}
+.reserve-form textarea{min-height:70px;resize:vertical}
+.reserve-form .rf-submit{margin-top:20px;width:100%;justify-content:center}
+.rf-err{color:#e3a08f;font-size:13.5px;margin-top:10px}
+.reserve-side{font-family:var(--font-sans);letter-spacing:.04em}
+.reserve-side h3{font-family:var(--font-serif);font-size:clamp(20px,2.2vw,26px);letter-spacing:.14em;margin-bottom:14px;line-height:1.6}
+.reserve-side p{color:var(--muted);line-height:2;font-size:14.5px}
+.reserve-side ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:r;display:grid;gap:12px}
+.reserve-side li{counter-increment:r;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.8}
+.reserve-side li::before{content:counter(r);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-size:12px}
+.reserve-side li b{display:block;color:var(--ink)}
+.reserve-side li span{color:var(--muted)}
+.rf-done{background:var(--white);border:1px solid var(--gold);border-radius:6px;padding:clamp(20px,3.4vw,36px);font-family:var(--font-sans)}
+.rf-done h3{font-family:var(--font-serif);font-size:22px;letter-spacing:.14em;margin-bottom:12px}
+.rf-done dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0;font-size:14.5px}
+.rf-done dt{color:var(--muted)}
+.rf-preview{white-space:pre-wrap;font-size:13.5px;line-height:1.8;background:rgba(6,199,85,.12);border:1px solid rgba(6,199,85,.35);border-radius:14px 14px 14px 4px;padding:12px 14px;margin:12px 0}
+.rf-done .button-row{margin-top:16px}
+
+.tool-live td small{color:var(--muted)}
+.vacancy{display:inline-flex;gap:8px;align-items:center;font-family:var(--font-sans);font-size:13px;letter-spacing:.06em;margin-top:18px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:rgba(0,0,0,.25)}
+.vacancy b{color:var(--gold);font-weight:600}
+
+/* 求人の応募フォーム */
+.apply-form{margin-top:28px;display:grid;gap:12px;font-family:var(--font-sans);letter-spacing:.04em;max-width:640px}
+.apply-form label{display:block;font-size:13px;color:var(--muted)}
+.apply-form input,.apply-form select,.apply-form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:#1e201c;font:inherit}
+.apply-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.apply-done{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:6px;font-family:var(--font-sans)}
+
+@media (max-width:860px){
+  .reserve{grid-template-columns:1fr}
+  .reserve-side{order:-1}
+  .rf-grid,.apply-form .row2{grid-template-columns:1fr}
+}

@@ -10,6 +10,16 @@
   if (!endpoint) return; // 受付のURLが入るまでは「準備中」の表示のまま
   off.hidden = true;
   form.hidden = false;
+  // 自動回答チャットから「フォームで相談する」で来たとき、質問を入れておく
+  const prefill = () => {
+    let q = '';
+    try { q = sessionStorage.getItem('take-inq-prefill') || ''; sessionStorage.removeItem('take-inq-prefill'); } catch (e) {}
+    const ta = form.querySelector('textarea[name=message]');
+    if (q && ta && !ta.value) ta.value = q;
+  };
+  prefill();
+  addEventListener('hashchange', prefill);
+  addEventListener('popstate', prefill);
   const shownAt = Date.now();
 
   const showErr = msg => { err.textContent = msg; err.hidden = false; };

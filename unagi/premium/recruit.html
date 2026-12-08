@@ -8,6 +8,7 @@
   <title>松月 採用情報｜炭火の仕事を、次の世代へ。</title>
   <meta name="description" content="うなぎ処 松月の採用ページ見本です。仕事内容や募集条件は公開時に店舗の内容へ設定します。">
   <link rel="stylesheet" href="../restaurant.css">
+  <link rel="stylesheet" href="shogetsu.css">
 </head>
 <body class="recruit-page" data-plan="premium">
   <aside class="sample-ribbon"><b>PREMIUM PLAN · RECRUITMENT PAGE SAMPLE</b><span>求人・特設ページ 1ページ無料の見本</span><a href="index.html">松月のサイトへ</a></aside>
@@ -16,8 +17,29 @@
     <section class="recruit-hero"><img src="../img/grill.jpg" alt="炭火の前でうなぎを焼き上げる職人" width="1920" height="1280"><div class="recruit-hero__copy"><span class="eyebrow">JOIN OUR CRAFT · KOFU</span><h1>炭火の仕事を、<br>次の世代へ。</h1><p>松月が大切にしてきたのは、手間を惜しまず一尾と向き合うこと。ここで、食と人をつなぐ仕事を始めませんか。</p></div></section>
     <section class="recruit-body" id="work"><div class="recruit-body__inner"><span class="eyebrow">WHAT WE DO</span><h2><span class="wb">一つずつ、</span><span class="wb">手に覚えさせる。</span></h2><p>うなぎの下ごしらえから、炭火の扱い、焼き上げ、盛り付けまで。経験に合わせて少しずつ仕事をお任せします。接客では、お客様がゆっくり食事を楽しめるよう、気持ちのよい案内を大切にしています。</p><div class="recruit-perks"><article><b>炭火と焼き場</b><p>火の見方から、丁寧にお伝えします。</p></article><article><b>季節のしつらえ</b><p>器や食材から、季節を感じる店づくり。</p></article><article><b>気持ちのよい接客</b><p>お客様のひとときを、そっと支えます。</p></article></div></div></section>
     <section class="recruit-body" id="environment" style="background:#eee8dc"><div class="recruit-body__inner"><span class="eyebrow">A PLACE TO LEARN</span><h2><span class="wb">仕事も、</span><span class="wb">日々の暮らしも。</span></h2><p>勤務時間、休日、待遇、研修の内容は実際の募集条件に合わせて掲載します。見学や質問のご希望も、応募窓口からお気軽にお知らせください。</p><div class="button-row"><a class="button" href="index.html#line">松月へ問い合わせる</a></div></div></section>
-    <section class="recruit-body" id="requirements"><div class="recruit-body__inner"><span class="eyebrow">POSITION · REQUIREMENTS</span><h2>募集要項</h2><dl class="info-table"><div><dt>募集職種</dt><dd>調理補助・接客（サンプル）</dd></div><div><dt>雇用形態</dt><dd>正社員・パート<span class="wb">（公開時に設定）</span></dd></div><div><dt>勤務地</dt><dd>山梨県甲府市<span class="wb">（店舗住所は公開時に設定）</span></dd></div><div><dt>給与・休日</dt><dd>実際の募集条件を公開時に掲載</dd></div><div><dt>応募方法</dt><dd><span class="wb">公式LINEまたはお電話で</span><span class="wb">お問い合わせください</span></dd></div></dl><p class="small-note">このページはプレミアムプランに含まれる求人ページの制作サンプルです。募集条件は架空のため、公開時に店舗からご提供いただく内容に差し替えます。</p></div></section>
+    <section class="recruit-body" id="requirements"><div class="recruit-body__inner"><span class="eyebrow">POSITION · REQUIREMENTS</span><h2>募集要項</h2><dl class="info-table"><div><dt>募集職種</dt><dd>調理補助・接客（サンプル）</dd></div><div><dt>雇用形態</dt><dd>正社員・パート<span class="wb">（公開時に設定）</span></dd></div><div><dt>勤務地</dt><dd>山梨県甲府市<span class="wb">（店舗住所は公開時に設定）</span></dd></div><div><dt>給与・休日</dt><dd>実際の募集条件を公開時に掲載</dd></div><div><dt>応募方法</dt><dd>下の応募フォーム、<span class="wb">または公式LINE・お電話で</span></dd></div></dl><p class="small-note">このページはプレミアムプランに含まれる求人ページの制作サンプルです。募集条件は架空のため、公開時に店舗からご提供いただく内容に差し替えます。</p><form class="apply-form" id="applyForm" novalidate><span class="demo-badge">動く見本・送信されません</span>
+<div class="row2"><label>お名前<input name="name" maxlength="30" autocomplete="name"></label><label>希望の職種<select name="job"><option>調理補助</option><option>接客</option><option>どちらでも</option></select></label></div>
+<div class="row2"><label>働き方<select name="type"><option>パート・アルバイト</option><option>正社員</option></select></label><label>連絡先（LINE・電話）<input name="contact" maxlength="60"></label></div>
+<label>入れる曜日・時間帯、ひとこと（任意）<textarea name="msg" rows="3" maxlength="300"></textarea></label>
+<p class="rf-err" id="applyErr" role="alert" hidden></p>
+<div class="button-row"><button class="button" type="submit">この内容で応募する</button></div></form>
+<div class="apply-done" id="applyDone" hidden role="status"></div></div></section>
   </main>
   <footer class="site-footer"><p class="site-footer__brand">うなぎ処 松月</p><div class="site-footer__line"></div><p class="site-footer__meta">採用ページ サンプル</p><nav class="site-footer__links"><a href="index.html">店舗サイトへ戻る</a><a href="index.html#line">応募・お問い合わせ</a><a href="../../web/#unagi-compare">プレミアムプラン</a></nav></footer>
+  <script type="module">
+    import * as S from './shogetsu-data.js';
+    const f = document.getElementById('applyForm');
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const err = document.getElementById('applyErr'); err.hidden = true;
+      if (!f.name.value.trim() || !f.contact.value.trim()) { err.textContent = 'お名前と連絡先を入れてください。'; err.hidden = false; return; }
+      const db = S.load();
+      db.applications.unshift({ id: Date.now(), at: Date.now(), name: f.name.value.trim().slice(0, 30), job: f.job.value, type: f.type.value, contact: f.contact.value.trim().slice(0, 60), msg: f.msg.value.trim().slice(0, 300), status: 'new' });
+      S.save();
+      f.hidden = true;
+      const d = document.getElementById('applyDone'); d.hidden = false;
+      d.innerHTML = '<b>ご応募ありがとうございます。</b><p>これは見本です。応募はこのブラウザの中にだけ保存されます。お店側の業務アプリの「応募」に届いています。</p><div class="button-row"><a class="button" href="operations.html#applications">お店側の画面で見る</a></div>';
+    });
+  </script>
 </body>
 </html>

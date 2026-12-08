@@ -4,37 +4,323 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#eeece4">
-  <title>松月 ご予約一覧｜業務アプリ見本</title>
-  <meta name="description" content="プレミアムプランに含まれる軽い業務アプリの見本。操作用の架空データを表示します。">
-  <link rel="stylesheet" href="../restaurant.css">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>松月 業務アプリ｜動く見本</title>
+  <meta name="description" content="プレミアムプランの業務アプリの動く見本。予約・前日リマインド・問い合わせ・仕込みの目安・シフト・週のまとめ。">
+  <style>
+    :root{--ink:#1e201c;--paper:#f4f0e7;--white:#fbf9f3;--muted:#706c63;--line:rgba(40,38,32,.16);--red:#843d2b;--gold:#9c7f4d;--green:#2f5b45;--serif:"Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;--sans:"Noto Sans JP","Yu Gothic","YuGothic",Meiryo,sans-serif}
+    *{box-sizing:border-box;margin:0}
+    body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.75;font-size:15px;letter-spacing:.03em}
+    button,input,select,textarea{font:inherit;color:inherit}
+    a{color:var(--green)}
+    .top{position:sticky;top:0;z-index:5;background:#1e201c;color:#f4eddf}
+    .top-in{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px)}
+    .brand{font-family:var(--serif);font-size:22px;letter-spacing:.3em}
+    .brand small{font-family:var(--sans);font-size:11px;letter-spacing:.14em;opacity:.7;margin-left:8px}
+    .top .sp{flex:1}
+    .top a{color:#e8d9b5;font-size:13px}
+    .tabs{display:flex;gap:2px;overflow-x:auto;padding:0 max(4vw,16px);scrollbar-width:none;background:#1e201c}
+    .tabs a{flex:none;color:#cfc7b6;text-decoration:none;padding:10px 14px;font-size:14px;border-bottom:2px solid transparent;position:relative}
+    .tabs a[aria-current="page"]{color:#fff;border-color:#d1b47c}
+    .tabs .n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#b3492f;color:#fff;font-size:11px}
+    .demo{background:#e9e1cf;color:#5b5240;font-size:12.5px;padding:8px max(4vw,16px);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .demo button{border:1px solid #b8ab8d;background:transparent;border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer}
+    main{padding:22px max(4vw,16px) 60px;max-width:1200px;margin:0 auto}
+    h1{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);letter-spacing:.16em;font-weight:600}
+    .lead{color:var(--muted);font-size:14px;margin:4px 0 18px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 18px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+    .card small{display:block;color:var(--muted);font-size:12px;letter-spacing:.08em}
+    .card b{font-size:24px;font-family:var(--serif)}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2.4vw,24px);margin-bottom:16px}
+    .panel h2{font-family:var(--serif);font-size:18px;letter-spacing:.14em;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .panel h2 small{font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.04em}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.08em}
+    .tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+    .tag.pending{background:#fff3df;border-color:#f0d4a3;color:#8a5a12}
+    .tag.confirmed{background:#e6f2ea;border-color:#b8d8c3;color:var(--green)}
+    .tag.cancelled{color:#999;text-decoration:line-through}
+    .tag.new{background:#b3492f;color:#fff;border-color:#b3492f}
+    .btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:99px;border:1px solid var(--ink);background:#fff;cursor:pointer;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+    .btn.pri{background:var(--ink);color:#fff}
+    .btn.line{background:#06c755;border-color:#06c755;color:#fff}
+    .btn:disabled{opacity:.45;cursor:default}
+    input[type=date],input[type=number],select,textarea,input[type=text]{border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:#fff}
+    textarea{width:100%;min-height:80px;resize:vertical}
+    .note{color:var(--muted);font-size:12.5px;margin-top:8px}
+    .seatbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin-top:8px}
+    .seat{border-radius:6px;padding:6px;text-align:center;font-size:12px;background:#eef3ee;border:1px solid #cfe0d3}
+    .seat b{display:block;font-size:16px}
+    .seat.few{background:#fff4e0;border-color:#efd5a6}
+    .seat.full{background:#f6e1dc;border-color:#e6b9ad;color:#8e3a26}
+    .bubble{white-space:pre-wrap;background:#e7f8ee;border:1px solid #b5e5c8;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;line-height:1.75}
+    .remind{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+    .q{padding:14px 0;border-bottom:1px solid var(--line)}
+    .q p{margin:4px 0 8px}
+    .q time{font-size:12px;color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .fc td:last-child,.fc th:last-child{text-align:right}
+    .big{font-family:var(--serif);font-size:30px}
+    .reason li{font-size:14px;color:var(--muted);margin-left:1.2em}
+    .shift td,.shift th{text-align:center;font-size:13px;padding:7px 4px}
+    .shift td.name,.shift th.name{text-align:left;white-space:nowrap}
+    .shift .cell{display:block;min-height:22px;border-radius:5px;cursor:pointer;user-select:none}
+    .shift .cell.off{background:#f3dcd5;color:#8e3a26}
+    .shift .cell.l::after{content:"昼";}
+    .shift .cell.d::after{content:"夜";}
+    .shift .cell.ld::after{content:"通し";}
+    .shift .cell.w{background:#e6f2ea;color:var(--green);font-weight:700}
+    .shift .closed{color:#aaa}
+    .warn{background:#fff4e0;border:1px solid #efd5a6;border-radius:8px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+    .ok{background:#e6f2ea;border:1px solid #b8d8c3;border-radius:8px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+    .summary p{font-size:15.5px;line-height:2;margin-bottom:4px}
+    .chart{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:10px}
+    .chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+    .chart span{display:block;width:100%;border-radius:4px 4px 0 0;background:#c9b68f}
+    .chart div.cl span{background:#e3ddd0}
+    [hidden]{display:none!important}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:13.5px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+    .toast.show{opacity:1}
+    @media (max-width:760px){.grid2{grid-template-columns:1fr}.hide-sp{display:none}th,td{padding:8px 5px}}
+  </style>
 </head>
-<body class="staff-page" data-plan="premium">
-  <header class="staff-top"><span>松月 · 店舗スタッフ用</span><a href="index.html" style="color:inherit;text-underline-offset:3px">店舗サイトに戻る ↗</a></header>
-  <main class="staff-main">
-    <div class="staff-heading"><div><span class="eyebrow">DAILY OPERATIONS · SAMPLE</span><h1>ご予約一覧</h1></div><label class="staff-date">営業日　<input type="date" id="serviceDate" aria-label="営業日"></label></div>
-    <div class="staff-status" aria-label="本日の予約状況"><span>本日のご予約　<b id="bookingCount">3組</b></span><span>確認待ち　<b id="pendingCount">2組</b></span><span>席数　<b>18席</b></span></div>
-    <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>時間</th><th>お名前</th><th>人数</th><th>お席</th><th>状況</th><th>操作</th></tr></thead><tbody id="bookingRows">
-      <tr><td>11:30</td><td>山本 さま</td><td>2名</td><td>テーブル</td><td><span class="tool-tag">確認済み</span></td><td>—</td></tr>
-      <tr data-pending="true"><td>12:15</td><td>佐藤 さま</td><td>4名</td><td>座敷</td><td><span class="tool-tag">確認待ち</span></td><td><button type="button">確認を記録</button></td></tr>
-      <tr data-pending="true"><td>18:00</td><td>田中 さま</td><td>2名</td><td>テーブル</td><td><span class="tool-tag">確認待ち</span></td><td><button type="button">確認を記録</button></td></tr>
-    </tbody></table></div>
-    <p class="staff-help">これは操作イメージのサンプルです。表示中の予約情報は架空で、保存・送信されません。実際の業務アプリはお店の運用に合わせて設定します。<br>定型の軽い業務アプリ1つはプレミアムプランに含まれます。運用開始後の保守は月額2,000円で追加できます。</p>
+<body>
+  <header class="top">
+    <div class="top-in"><span class="brand">松月<small>店舗スタッフ用</small></span><span class="sp"></span><a href="index.html">お客さん側のサイト ↗</a></div>
+    <nav class="tabs" id="tabs" aria-label="業務メニュー">
+      <a href="#reservations">予約</a><a href="#questions">お問い合わせ</a><a href="#prep">仕込み</a><a href="#shift">シフト</a><a href="#weekly">週のまとめ</a><a href="#applications">応募</a>
+    </nav>
+  </header>
+  <div class="demo">動く見本です。データはこのブラウザの中にだけ保存され、送信はされません。<button type="button" id="resetBtn">見本データに戻す</button></div>
+
+  <main>
+    <!-- 予約 -->
+    <section data-view="reservations">
+      <div class="row" style="justify-content:space-between"><div><h1>ご予約</h1><p class="lead">サイトの予約フォームから入った予約が、自動でここに並びます。</p></div>
+        <label>営業日 <input type="date" id="resDate"></label></div>
+      <div class="cards" id="resCards"></div>
+      <div class="panel"><h2>時間ごとの空席 <small>18席・1組90分で計算</small></h2><div class="seatbar" id="seatbar"></div></div>
+      <div class="panel"><h2>予約一覧</h2>
+        <div style="overflow-x:auto"><table><thead><tr><th>時間</th><th>お名前</th><th>人数</th><th class="hide-sp">お席</th><th>状況</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div></div>
+      <div class="panel"><h2>前日リマインド <small id="remindDate"></small></h2>
+        <p class="note" style="margin:0 0 6px">明日のご予約の方へ送るお知らせです。実際のお店では、毎日決まった時間に自動で送られます。</p>
+        <div id="remindList"></div>
+        <div class="row" style="margin-top:10px"><button class="btn line" id="remindAll">まとめて送信（見本）</button></div></div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section data-view="questions" hidden>
+      <h1>お問い合わせ</h1><p class="lead">サイトの自動案内で答えられなかったご質問だけが、ここに届きます。</p>
+      <div class="cards" id="qCards"></div>
+      <div class="panel"><h2>お返事が必要なもの</h2><div id="qOpen"></div></div>
+      <div class="panel"><h2>自動案内で多かった質問 <small>直近の記録から</small></h2><div id="qTop"></div></div>
+      <div class="panel"><h2>返事をしたもの</h2><div id="qDone"></div></div>
+    </section>
+
+    <!-- 仕込み -->
+    <section data-view="prep" hidden>
+      <h1>仕込みの目安</h1><p class="lead">過去の売れ方・曜日・予約・天気から、次の営業日の仕込み量の目安を出します。決めるのはお店です。</p>
+      <div class="grid2">
+        <div class="panel"><h2>入力</h2>
+          <div class="row"><label>対象の日 <select id="prepDay"></select></label></div>
+          <div class="row" style="margin-top:10px"><label>天気予報 <select id="weather"><option value="sun">晴れ</option><option value="cloud">くもり</option><option value="rain">雨</option></select></label>
+            <label>活鰻の在庫 <input type="number" id="eelStock" min="0" max="500" style="width:90px"> 尾</label></div>
+          <p class="note">在庫は閉店後に数えて入れるだけ。実際のお店では、天気予報は自動で取り込みます。</p>
+        </div>
+        <div class="panel"><h2>見込み</h2><div id="prepHead"></div><ul class="reason" id="prepReason"></ul></div>
+      </div>
+      <div class="panel fc"><h2>品目ごとの目安</h2><table><thead><tr><th>品目</th><th class="hide-sp">いつもの数</th><th>目安</th></tr></thead><tbody id="prepRows"></tbody></table>
+        <div id="prepBuy"></div>
+        <div class="row" style="margin-top:12px"><button class="btn line" id="prepSend">翌朝のLINEの文面を見る</button></div>
+        <div id="prepMsg" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- シフト -->
+    <section data-view="shift" hidden>
+      <h1>シフト</h1><p class="lead">休み希望をタップで入れると、ルールに合わせてシフト案を自動で作ります。</p>
+      <div class="panel"><h2>休み希望 <small id="shiftWeek"></small></h2>
+        <div style="overflow-x:auto"><table class="shift" id="offTable"></table></div>
+        <p class="note">マスをタップすると「休み希望」の切り替え。ルール：昼は焼き場1・ホール1、夜は焼き場1・ホール2（金土日はホール3）、1人の出勤日数の上限つき。</p></div>
+      <div class="panel"><h2>シフト案 <small>自動で作成</small></h2>
+        <div style="overflow-x:auto"><table class="shift" id="shiftTable"></table></div><div id="shiftMsg"></div>
+        <div class="row" style="margin-top:12px"><button class="btn line" id="shiftShare">LINEで共有する文面を見る</button></div><div id="shiftText" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- 週のまとめ -->
+    <section data-view="weekly" hidden>
+      <h1>週のまとめ</h1><p class="lead">毎週月曜の朝、先週の数字をまとめてLINEに届ける仕組みの見本です。</p>
+      <div class="cards" id="wCards"></div>
+      <div class="panel summary"><h2>今週のまとめ（自動）</h2><div id="wLines"></div></div>
+      <div class="panel"><h2>日ごとの来店数 <small>直近14日</small></h2><div class="chart" id="wChart"></div></div>
+    </section>
+
+    <!-- 応募 -->
+    <section data-view="applications" hidden>
+      <h1>応募</h1><p class="lead">採用ページの応募フォームから届いた応募です。</p>
+      <div class="panel"><div id="appList"></div></div>
+    </section>
   </main>
-  <script>
-    (()=>{
-      const input=document.getElementById('serviceDate');
-      if(input)input.value=new Date().toLocaleDateString('sv-SE');
-      document.querySelectorAll('#bookingRows button').forEach(button=>button.addEventListener('click',()=>{
-        const row=button.closest('tr');
-        if(!row||row.dataset.pending!=='true')return;
-        row.dataset.pending='false';
-        row.querySelector('.tool-tag').textContent='確認済み';
-        button.replaceWith(document.createTextNode('記録済み'));
-        const pending=document.querySelectorAll('#bookingRows tr[data-pending="true"]').length;
-        document.getElementById('pendingCount').textContent=pending+'組';
-      }));
-    })();
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module">
+    import * as S from './shogetsu-data.js';
+    let db = S.load();
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2000); };
+    const fmtTime = t => new Date(t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const STATUS = { pending: '確認待ち', confirmed: '確認済み', done: '来店済み', cancelled: 'キャンセル' };
+
+    // ---------- 画面の切り替え ----------
+    const views = [...document.querySelectorAll('[data-view]')];
+    const show = () => {
+      const id = location.hash.slice(1) || 'reservations';
+      views.forEach(v => v.hidden = v.dataset.view !== id);
+      document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'page' : 'false'));
+      render[id]?.();
+      badges();
+    };
+    const badges = () => {
+      const qn = db.questions.filter(q => !q.answered).length, an = db.applications.filter(a => a.status === 'new').length;
+      const set = (h, n) => { const a = document.querySelector(`#tabs a[href="${h}"]`); a.querySelector('.n')?.remove(); if (n) a.insertAdjacentHTML('beforeend', `<span class="n">${n}</span>`); };
+      set('#questions', qn); set('#applications', an);
+    };
+    addEventListener('hashchange', show);
+    $('#resetBtn').onclick = () => { db = S.reset(); toast('見本データに戻しました'); show(); };
+
+    // ---------- 予約 ----------
+    $('#resDate').value = S.today();
+    $('#resDate').onchange = () => render.reservations();
+    const render = {};
+    render.reservations = () => {
+      const d = $('#resDate').value || S.today();
+      const list = db.reservations.filter(r => r.date === d).sort((a, b) => a.time.localeCompare(b.time));
+      const live = list.filter(r => r.status !== 'cancelled');
+      $('#resCards').innerHTML = [['ご予約', `${live.length}組`], ['人数', `${live.reduce((a, r) => a + r.party, 0)}名`], ['確認待ち', `${live.filter(r => r.status === 'pending').length}組`], ['営業', S.isClosed(d) ? '定休日' : '営業日']]
+        .map(([l, v]) => `<div class="card"><small>${l}</small><b>${v}</b></div>`).join('');
+      $('#seatbar').innerHTML = S.isClosed(d) ? '<p class="note">定休日です。</p>' : S.SLOTS.map(t => { const left = S.seatsLeft(db, d, t); return `<div class="seat ${left === 0 ? 'full' : left <= 6 ? 'few' : ''}">${t}<b>${left}</b>席</div>`; }).join('');
+      $('#resRows').innerHTML = list.length ? list.map(r => `<tr><td>${r.time}</td><td>${esc(r.name)} さま${r.note ? `<br><small class="note">${esc(r.note)}</small>` : ''}</td><td>${r.party}名</td><td class="hide-sp">${esc(r.area)}</td><td><span class="tag ${r.status}">${STATUS[r.status]}</span></td>
+        <td>${r.status === 'pending' ? `<button class="btn" data-act="confirm" data-id="${r.id}">確認を記録</button>` : ''}${['pending', 'confirmed'].includes(r.status) ? ` <button class="btn" data-act="cancel" data-id="${r.id}">取消</button>` : ''}</td></tr>`).join('')
+        : `<tr><td colspan="6" class="note">${S.isClosed(d) ? '定休日です。' : 'この日のご予約はありません。'}</td></tr>`;
+      // 前日リマインド（今日から見て明日の予約）
+      const tm = S.addDays(S.today(), 1);
+      $('#remindDate').textContent = `${S.label(tm)} のご予約`;
+      const rem = db.reservations.filter(r => r.date === tm && ['pending', 'confirmed'].includes(r.status)).sort((a, b) => a.time.localeCompare(b.time));
+      $('#remindList').innerHTML = rem.length ? rem.map(r => `<div class="remind"><div class="bubble">${esc(S.reminderText(r))}</div><div>${r.reminded ? '<span class="tag confirmed">送信済み</span>' : `<button class="btn line" data-act="remind" data-id="${r.id}">送信（見本）</button>`}</div></div>`).join('')
+        : `<p class="note">${S.isClosed(tm) ? '明日は定休日なので、送るお知らせはありません。' : '明日のご予約はまだありません。'}</p>`;
+      $('#remindAll').disabled = !rem.some(r => !r.reminded);
+    };
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const r = db.reservations.find(x => x.id === +b.dataset.id);
+      if (b.dataset.act === 'confirm') { r.status = 'confirmed'; toast('確認を記録しました'); }
+      if (b.dataset.act === 'cancel') { r.status = 'cancelled'; toast('取消にしました（空席に戻りました）'); }
+      if (b.dataset.act === 'remind') { r.reminded = true; toast('送信しました（見本なので実際には送っていません）'); }
+      S.save(); render.reservations();
+    });
+    $('#remindAll').onclick = () => { const tm = S.addDays(S.today(), 1); db.reservations.filter(r => r.date === tm && !r.reminded && r.status !== 'cancelled').forEach(r => r.reminded = true); S.save(); render.reservations(); toast('まとめて送信しました（見本）'); };
+
+    // ---------- お問い合わせ ----------
+    render.questions = () => {
+      const open = db.questions.filter(q => !q.answered), done = db.questions.filter(q => q.answered);
+      const logs = db.log || [];
+      const auto = logs.filter(l => l.matched).length;
+      $('#qCards').innerHTML = [['お返事が必要', `${open.length}件`], ['自動で答えた質問', `${auto}件`], ['自動案内の利用', `${logs.length}回`]].map(([l, v]) => `<div class="card"><small>${l}</small><b>${v}</b></div>`).join('');
+      $('#qOpen').innerHTML = open.length ? open.map(q => `<div class="q"><time>${fmtTime(q.at)}</time><p>${esc(q.q)}</p>
+        <textarea data-q="${q.id}" placeholder="お返事を書く">${esc(draft(q.q))}</textarea>
+        <div class="row" style="margin-top:6px"><button class="btn line" data-reply="${q.id}">LINEで返事をする（見本）</button><span class="note">下書きは、よくある答えから自動で用意しています。</span></div></div>`).join('') : '<p class="note">お返事が必要な質問はありません。</p>';
+      const counts = {};
+      for (const l of logs) { const k = l.q.slice(0, 30); counts[k] = (counts[k] || 0) + 1; }
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      $('#qTop').innerHTML = top.length ? `<table><tbody>${top.map(([q, n]) => `<tr><td>${esc(q)}</td><td style="text-align:right">${n}回</td></tr>`).join('')}</tbody></table>` : '<p class="note">まだ記録がありません。お客さん側のサイトの「ご質問はこちら」から試せます。</p>';
+      $('#qDone').innerHTML = done.length ? done.map(q => `<div class="q"><time>${fmtTime(q.at)}</time><p>${esc(q.q)}</p>${q.reply ? `<div class="bubble">${esc(q.reply)}</div>` : '<p class="note">自動案内で回答済み</p>'}</div>`).join('') : '<p class="note">まだありません。</p>';
+    };
+    const draft = q => {
+      if (/貸切|法事|会食|団体|10名|大人数/.test(q)) return 'お問い合わせありがとうございます。松月でございます。\n貸切・ご会食のご相談、承ります。ご希望の日にち・人数・ご予算を教えていただけますか。お料理の内容もご相談に応じます。';
+      if (/アレルギー|食べられない|苦手/.test(q)) return 'お問い合わせありがとうございます。松月でございます。\nアレルギーの内容を教えていただければ、対応できるお料理をご案内いたします。ご予約の際にもお知らせください。';
+      return 'お問い合わせありがとうございます。松月でございます。\n';
+    };
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-reply]'); if (!b) return;
+      const q = db.questions.find(x => x.id === +b.dataset.reply);
+      q.reply = document.querySelector(`textarea[data-q="${q.id}"]`).value.trim(); q.answered = true;
+      S.save(); render.questions(); badges(); toast('お返事しました（見本）');
+    });
+
+    // ---------- 仕込み ----------
+    const openDays = [...Array(8)].map((_, i) => S.addDays(S.today(), i + 1)).filter(d => !S.isClosed(d)).slice(0, 5);
+    $('#prepDay').innerHTML = openDays.map(d => `<option value="${d}">${S.label(d)}</option>`).join('');
+    $('#weather').onchange = e => { db.stock.weather = e.target.value; S.save(); render.prep(); };
+    $('#eelStock').oninput = e => { db.stock.eel = Math.max(0, Math.min(500, +e.target.value || 0)); S.save(); render.prep(); };
+    $('#prepDay').onchange = () => render.prep();
+    render.prep = () => {
+      $('#weather').value = db.stock.weather; $('#eelStock').value = db.stock.eel;
+      const d = $('#prepDay').value; const f = S.forecast(db, d);
+      $('#prepHead').innerHTML = `<p class="note" style="margin:0">${S.label(d)} の来店見込み</p><p class="big">${f.covers}名</p><p class="note" style="margin:0">うち予約 ${f.reserved}名</p>`;
+      $('#prepReason').innerHTML = f.reasons.map(r => `<li>${esc(r)}</li>`).join('');
+      $('#prepRows').innerHTML = f.items.map(it => `<tr><td>${it.name}</td><td class="hide-sp">${it.avg}</td><td><b>${it.need}</b>${it.eel ? '食' : '杯'}</td></tr>`).join('');
+      $('#prepBuy').innerHTML = f.buy > 0 ? `<div class="warn">鰻が <b>${f.eelNeed}尾</b> 必要な見込みで、在庫は ${db.stock.eel}尾。予備3尾を入れて <b>${f.buy}尾</b> の仕入れがおすすめです。</div>` : `<div class="ok">鰻は ${f.eelNeed}尾の見込みで、在庫 ${db.stock.eel}尾で足りています。</div>`;
+      $('#prepMsg').innerHTML = '';
+    };
+    $('#prepSend').onclick = () => {
+      const d = $('#prepDay').value; const f = S.forecast(db, d);
+      const text = `【松月 仕込みの目安】${S.label(d)}\n来店見込み ${f.covers}名（予約 ${f.reserved}名）\n` + f.items.filter(i => i.eel).map(i => `${i.name} ${i.need}`).join('／') + `\n鰻 ${f.eelNeed}尾（在庫 ${db.stock.eel}尾${f.buy ? `・仕入れ ${f.buy}尾` : ''}）\n理由：${f.reasons.join('、')}`;
+      $('#prepMsg').innerHTML = `<div class="bubble">${esc(text)}</div><p class="note">実際のお店では、毎朝この文面が店主のLINEに自動で届きます。</p>`;
+    };
+
+    // ---------- シフト ----------
+    render.shift = () => {
+      const days = [...Array(7)].map((_, i) => S.addDays(db.shiftWeek, i));
+      $('#shiftWeek').textContent = `${S.label(days[0])}〜${S.label(days[6])}`;
+      const head = `<tr><th class="name">スタッフ</th>${days.map(d => `<th class="${S.isClosed(d) ? 'closed' : ''}">${S.label(d).replace(/（/, '<br>（')}</th>`).join('')}</tr>`;
+      $('#offTable').innerHTML = head + db.staff.map(s => `<tr><td class="name">${esc(s.name)}<br><small class="note">${s.role}・週${s.max}日まで</small></td>${days.map(d => S.isClosed(d) ? '<td class="closed">定休</td>' : `<td><span class="cell ${(db.off[s.id] || []).includes(d) ? 'off' : ''}" data-off="${s.id}|${d}" role="button" tabindex="0" aria-label="${esc(s.name)} ${S.label(d)} 休み希望の切り替え">${(db.off[s.id] || []).includes(d) ? '休' : ''}</span></td>`).join('')}</tr>`).join('');
+      const r = S.makeShift(db);
+      $('#shiftTable').innerHTML = head + db.staff.map(s => `<tr><td class="name">${esc(s.name)}<br><small class="note">${r.count[s.id]}日</small></td>${days.map(d => {
+        if (S.isClosed(d)) return '<td class="closed">定休</td>';
+        const l = r.table[d].lunch.includes(s.id), dn = r.table[d].dinner.includes(s.id);
+        return `<td><span class="cell ${l || dn ? 'w' : ''} ${l && dn ? 'ld' : l ? 'l' : dn ? 'd' : ''}"></span></td>`;
+      }).join('')}</tr>`).join('');
+      $('#shiftMsg').innerHTML = r.short.length ? `<div class="warn">${r.short.map(esc).join('<br>')}<br>→ 休み希望の調整か、ヘルプの手配が必要です。</div>` : '<div class="ok">全部の時間帯に、必要な人数が入りました。</div>';
+      $('#shiftText').innerHTML = '';
+    };
+    document.addEventListener('click', e => {
+      const c = e.target.closest('[data-off]'); if (!c) return;
+      const [sid, d] = c.dataset.off.split('|');
+      const arr = db.off[sid] = db.off[sid] || [];
+      const i = arr.indexOf(d); i >= 0 ? arr.splice(i, 1) : arr.push(d);
+      S.save(); render.shift();
+    });
+    document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-off]')) { e.preventDefault(); e.target.click(); } });
+    $('#shiftShare').onclick = () => {
+      const r = S.makeShift(db), name = id => db.staff.find(s => s.id === id).name;
+      const text = '【松月 来週のシフト】\n' + r.days.map(d => S.isClosed(d) ? `${S.label(d)} 定休日` : `${S.label(d)} 昼：${r.table[d].lunch.map(name).join('、') || 'ー'}／夜：${r.table[d].dinner.map(name).join('、') || 'ー'}`).join('\n') + '\n変更があれば店長まで。';
+      $('#shiftText').innerHTML = `<div class="bubble">${esc(text)}</div>`;
+    };
+
+    // ---------- 週のまとめ ----------
+    render.weekly = () => {
+      const w = S.weekly(db);
+      const c = (l, a, b, unit, f = x => x.toLocaleString()) => { const p = w.pct(a, b); return `<div class="card"><small>${l}</small><b>${f(a)}${unit}</b><small>前週比 ${p >= 0 ? '+' : ''}${p}%</small></div>`; };
+      $('#wCards').innerHTML = c('来店数', w.thisW.covers, w.lastW.covers, '名') + c('売上（見込み）', w.thisW.sales, w.lastW.sales, '円') + c('予約', w.thisW.res, w.lastW.res, '組');
+      $('#wLines').innerHTML = w.lines.map(l => `<p>${esc(l)}</p>`).join('') + '<p class="note">実際のお店では、毎週月曜の朝にこの3行がLINEで届きます。</p>';
+      const days = [...Array(14)].map((_, i) => S.addDays(S.today(), i - 14));
+      const max = Math.max(1, ...days.map(d => db.sales[d]?.covers || 0));
+      $('#wChart').innerHTML = days.map(d => { const v = db.sales[d]?.covers || 0; return `<div class="${S.isClosed(d) ? 'cl' : ''}" title="${S.label(d)} ${v}名"><b style="color:var(--ink)">${v || ''}</b><span style="height:${Math.max(3, v / max * 100)}px"></span>${S.parseYmd(d).getDate()}</div>`; }).join('');
+    };
+
+    // ---------- 応募 ----------
+    render.applications = () => {
+      $('#appList').innerHTML = db.applications.length ? `<table><thead><tr><th>受付</th><th>お名前</th><th>希望</th><th class="hide-sp">ひとこと</th><th></th></tr></thead><tbody>${db.applications.map(a => `<tr><td>${fmtTime(a.at)}</td><td>${esc(a.name)}<br><small class="note">${esc(a.contact)}</small></td><td>${esc(a.job)}<br><small class="note">${esc(a.type)}</small></td><td class="hide-sp">${esc(a.msg)}</td><td>${a.status === 'new' ? `<button class="btn" data-app="${a.id}">面接の連絡済みにする</button>` : '<span class="tag confirmed">連絡済み</span>'}</td></tr>`).join('')}</tbody></table>`
+        : '<p class="note">まだ応募はありません。<a href="recruit.html#requirements">採用ページ</a>の応募フォームから試せます。</p>';
+    };
+    document.addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (!b) return; db.applications.find(a => a.id === +b.dataset.app).status = 'contacted'; S.save(); render.applications(); badges(); });
+
+    // 別のタブで予約などが入ったら、戻ってきたときに反映
+    addEventListener('storage', e => { if (e.key === 'shogetsu-demo-v1') { db = S.reload(); show(); } });
+    show();
   </script>
 </body>
 </html>

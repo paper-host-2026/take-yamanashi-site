@@ -10,6 +10,8 @@
   <script>try{if(!sessionStorage.getItem('shogetsu-premium-opening')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.opening='on';sessionStorage.setItem('shogetsu-premium-opening','1')}}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.opening='on'}</script>
   <link rel="preload" as="image" href="../img/exterior.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../restaurant.css">
+  <link rel="stylesheet" href="shogetsu.css">
+  <link rel="stylesheet" href="../../assets/chat.css">
 </head>
 <body data-plan="premium">
   <div class="opening" aria-hidden="true">
@@ -21,8 +23,8 @@
   <aside class="sample-ribbon"><b>PREMIUM PLAN / WEBSITE SAMPLE</b><span>初期制作費0円 · 月額12,800円 · 月5回まで更新無料・優先対応 · LINE・求人・業務アプリ</span><a href="../../web/#unagi-compare">プランを見る</a></aside>
   <header class="masthead">
     <a class="brand" href="#top" aria-label="うなぎ処 松月 トップ"><span>松月</span><small>SUMIBI UNAGI · KOFU</small></a>
-    <nav class="main-nav" aria-label="メインナビゲーション"><a href="#story">松月のこと</a><a href="#menu">お品書き</a><a href="#line">公式LINE</a><a href="#access">店舗情報</a></nav>
-    <a class="head-call" href="#line">ご予約</a>
+    <nav class="main-nav" aria-label="メインナビゲーション"><a href="#story">松月のこと</a><a href="#menu">お品書き</a><a href="#reserve">ご予約</a><a href="#line">公式LINE</a><a href="#access">店舗情報</a></nav>
+    <a class="head-call" href="#reserve">ご予約</a>
   </header>
 
   <main id="top">
@@ -32,7 +34,8 @@
         <p class="hero__kicker">A TABLE FOR THE UNHURRIED</p>
         <h1 class="hero__title" id="premium-title"><small>甲府の夜に、炭火の香り。</small><span>松月の</span><span>うなぎ。</span></h1>
         <p class="hero__copy"><span class="wb">焼き上がりを待つ時間まで、</span><span class="wb">心ほどけるひとときに。</span><br><span class="wb">一尾ずつ、</span><span class="wb">炭火と職人の手で仕上げます。</span></p>
-        <div class="button-row"><a class="button" href="#menu">お品書きを見る</a><a class="button button--light" href="#line">LINEでご予約</a></div>
+        <div class="button-row"><a class="button" href="#reserve">空席を見て予約</a><a class="button button--light" href="#menu">お品書きを見る</a></div>
+        <p class="vacancy" id="vacancy" aria-live="polite"></p>
       </div>
       <p class="hero__side">山梨の旬と、炭火の仕事。</p><span class="hero__serial">SHOGETSU · KOFU / 01—25</span>
     </section>
@@ -60,6 +63,39 @@
       </div>
     </section>
 
+    <section class="section section--reserve premium-reveal" id="reserve">
+      <div class="wrap">
+        <header class="section-heading"><span class="eyebrow">RESERVATION · ONLINE</span><h2 class="section-title"><span class="wb">空席を見て、</span><span class="wb">そのままご予約。</span></h2><p class="section-lead"><span class="wb">日にちと時間を選ぶと、</span><span class="wb">残りのお席がすぐ分かります。</span></p><span class="demo-badge">動く見本・送信されません</span></header>
+        <div class="reserve">
+          <form class="reserve-form" id="reserveForm" novalidate>
+            <div class="rf-step"><b>一　日にち</b><div class="rf-days" id="rfDays"></div></div>
+            <div class="rf-step"><b>二　人数・お席</b><div class="rf-grid">
+              <label>人数<select name="party"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option><option value="7">7名</option><option value="8">8名</option></select></label>
+              <label>お席<select name="area"><option>テーブル</option><option>座敷</option><option>カウンター</option></select></label>
+            </div></div>
+            <div class="rf-step"><b>三　時間</b><div class="rf-times" id="rfTimes"></div></div>
+            <div class="rf-step"><b>四　お名前・ご連絡</b><div class="rf-grid">
+              <label>お名前<input name="name" maxlength="30" autocomplete="name" placeholder="例：山田"></label>
+              <label>前日のお知らせ<select name="contact"><option value="LINE">LINEで受け取る</option><option value="SMS">SMSで受け取る</option></select></label>
+            </div>
+            <label style="margin-top:12px">ご要望（任意）<textarea name="note" maxlength="200" placeholder="例：子ども用の椅子をお願いします"></textarea></label></div>
+            <p class="rf-err" id="rfErr" role="alert" hidden></p>
+            <button class="button rf-submit" type="submit">この内容で予約する</button>
+          </form>
+          <div class="rf-done" id="rfDone" hidden role="status"></div>
+          <div class="reserve-side">
+            <h3>予約から来店まで、<br>お店の手間なく。</h3>
+            <p>この予約フォームは、Take の「予約リマインド」の仕組みの見本です。</p>
+            <ol>
+              <li><div><b>空席が自動で分かる</b><span>18席・1組90分で、時間ごとの残り席を計算します。満席の時間は選べません。</span></div></li>
+              <li><div><b>お店の予約表に自動で入る</b><span>電話を受けなくても、業務アプリの一覧にそのまま並びます。</span></div></li>
+              <li><div><b>前日にお知らせが自動で届く</b><span>無断キャンセルを減らし、前日の確認電話がいらなくなります。</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--line premium-reveal" id="line">
       <div class="wrap line-feature">
         <div class="story-copy"><span class="eyebrow">YOUR TABLE, A MESSAGE AWAY</span><h2><span class="wb">ご予約も、</span><span class="wb">お知らせも。</span><br><span class="wb">公式LINEから。</span></h2><p>空席のお問い合わせや季節のお便りを、いつものLINEで。お店の公式アカウントにつなぎ、ご予約前後のやりとりをスムーズにします。</p><div class="button-row"><a class="button" href="#line-setup">LINE連携のご案内</a><a class="button button--light" href="recruit.html">採用情報</a></div></div>
@@ -72,8 +108,8 @@
     </section>
 
     <section class="section section--tool premium-reveal" id="tool">
-      <div class="wrap"><header class="section-heading"><span class="eyebrow">A SMALL TOOL FOR THE DAILY WORK</span><h2 class="section-title"><span class="wb">お店の毎日を、</span><br><span class="wb">少しだけ</span><span class="wb">軽やかに。</span></h2><p class="section-lead"><span class="wb">ご予約の確認や共有を助ける</span><span class="wb">小さな業務アプリのイメージです。</span></p></header>
-        <div class="tool-preview"><div class="tool-preview__screen"><div class="tool-top"><span>松月 · ご予約一覧</span><span>本日の受付</span></div><table class="tool-table"><thead><tr><th>時間</th><th>お名前</th><th>人数</th><th>状況</th></tr></thead><tbody><tr><td>11:30</td><td>山本さま</td><td>2名</td><td><span class="tool-tag">確認済み</span></td></tr><tr><td>12:15</td><td>佐藤さま</td><td>4名</td><td><span class="tool-tag">確認待ち</span></td></tr><tr><td>18:00</td><td>田中さま</td><td>2名</td><td><span class="tool-tag">確認済み</span></td></tr></tbody></table></div><div class="tool-copy"><h3>予約をひと目で。<br>共有を簡単に。</h3><p>お店の業務に合わせた定型の軽いアプリを1つご用意します。画面は操作イメージで、実データは含みません。</p><div class="button-row"><a class="button button--light" href="operations.html">業務アプリ見本を見る</a></div></div></div>
+      <div class="wrap"><header class="section-heading"><span class="eyebrow">A SMALL TOOL FOR THE DAILY WORK</span><h2 class="section-title"><span class="wb">お店の毎日を、</span><br><span class="wb">少しだけ</span><span class="wb">軽やかに。</span></h2><p class="section-lead"><span class="wb">お店の裏側で動く、</span><span class="wb">小さな業務アプリです。</span></p></header>
+        <div class="tool-preview"><div class="tool-preview__screen"><div class="tool-top"><span>松月 · ご予約一覧</span><span>本日のご予約（自動で反映）</span></div><table class="tool-table"><thead><tr><th>時間</th><th>お名前</th><th>人数</th><th>状況</th></tr></thead><tbody id="toolLive"></tbody></table></div><div class="tool-copy"><h3>予約も、仕込みも、<br>シフトも。</h3><p>上の予約フォームから入った予約は、ここにそのまま並びます。業務アプリでは、前日リマインドの送信、自動案内で答えられなかったご質問への返事、明日の仕込み量の目安、シフトの自動作成、週のまとめまで、実際に触って試せます。</p><div class="button-row"><a class="button" href="operations.html">業務アプリを触ってみる</a></div></div></div>
       </div>
     </section>
 
@@ -89,7 +125,7 @@
     <section class="cta-panel"><h2><span class="wb">今夜の一席を、</span><span class="wb">松月で。</span></h2><p><span class="wb">お席のご相談は、</span><span class="wb">公式LINEまたはお電話から。</span></p><a class="button" href="#line">LINEでご予約・お問い合わせ</a></section>
   </main>
 
-  <footer class="site-footer"><p class="site-footer__brand">うなぎ処 松月</p><div class="site-footer__line"></div><p class="site-footer__meta">山梨県甲府市 · 炭火うなぎ<br>制作サンプル — 店舗名・住所・営業時間・連絡先・SNSは架空の設定です。</p><nav class="site-footer__links"><a href="#story">松月のこと</a><a href="#menu">お品書き</a><a href="#line">公式LINE</a><a href="recruit.html">採用ページ</a><a href="operations.html">業務アプリ見本</a><a href="../../web/#unagi-compare">制作プラン</a></nav><p class="site-footer__legal">プレミアムプラン見本：初期制作費0円・月額12,800円。月5回まで更新無料・優先対応、公式LINE連携、求人または特設ページ1ページ、定型の軽い業務アプリ1つ込み。最低利用期間は6ヶ月です。6ヶ月未満の解約は、解約事務手数料15,000円または残り月数×基本月額のいずれか安い方。解約時はサイトファイルをお渡しし、ドメインは店舗名義・店舗所有のままです。公式LINE運用サポートは月4,980円、業務アプリ保守は月2,000円で追加できます。</p></footer>
+  <footer class="site-footer"><p class="site-footer__brand">うなぎ処 松月</p><div class="site-footer__line"></div><p class="site-footer__meta">山梨県甲府市 · 炭火うなぎ<br>制作サンプル — 店舗名・住所・営業時間・連絡先・SNSは架空の設定です。</p><nav class="site-footer__links"><a href="#story">松月のこと</a><a href="#menu">お品書き</a><a href="#reserve">ご予約</a><a href="#line">公式LINE</a><a href="recruit.html">採用ページ</a><a href="operations.html">業務アプリ見本</a><a href="../../web/#unagi-compare">制作プラン</a></nav><p class="site-footer__legal">プレミアムプラン見本：初期制作費0円・月額12,800円。月5回まで更新無料・優先対応、公式LINE連携、求人または特設ページ1ページ、定型の軽い業務アプリ1つ込み。最低利用期間は6ヶ月です。6ヶ月未満の解約は、解約事務手数料15,000円または残り月数×基本月額のいずれか安い方。解約時はサイトファイルをお渡しし、ドメインは店舗名義・店舗所有のままです。公式LINE運用サポートは月4,980円、業務アプリ保守は月2,000円で追加できます。</p></footer>
   <a class="mobile-call" href="#line">LINEでご予約</a>
   <script>
     (()=>{
@@ -105,5 +141,6 @@
       items.forEach(el=>observer.observe(el));
     })();
   </script>
+  <script type="module" src="shogetsu-site.js"></script>
 </body>
 </html>

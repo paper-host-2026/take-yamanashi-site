@@ -1,0 +1,38 @@
+/* よくある質問の自動回答チャット（AIなし・決まった答えを返す） */
+.tc{--tc-accent:#3157ef;--tc-accent-ink:#fff;--tc-bg:#fff;--tc-ink:#14213d;--tc-sub:#5d6880;--tc-soft:#eef1f7;--tc-line:#dfe3ea;--tc-font:inherit;--tc-bottom:24px;--tc-bottom-sp:86px;font-family:var(--tc-font);letter-spacing:.02em}
+.tc-launch{position:fixed;z-index:60;right:20px;bottom:var(--tc-bottom);display:flex;align-items:center;gap:9px;padding:0 18px 0 14px;height:52px;border:0;border-radius:999px;background:var(--tc-accent);color:var(--tc-accent-ink);font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .3s}
+.tc-launch:hover{transform:translateY(-2px)}
+.tc-launch svg{width:22px;height:22px}
+.tc-launch .tc-dot{width:8px;height:8px;border-radius:50%;background:#7CFC9A;box-shadow:0 0 0 3px rgba(124,252,154,.25)}
+.tc-panel{position:fixed;z-index:61;right:20px;bottom:calc(var(--tc-bottom) + 64px);width:min(380px,calc(100vw - 24px));height:min(580px,calc(100vh - var(--tc-bottom) - 100px));display:flex;flex-direction:column;background:var(--tc-bg);color:var(--tc-ink);border:1px solid var(--tc-line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28);overflow:hidden;transform-origin:bottom right;animation:tcIn .28s cubic-bezier(.2,.75,.25,1)}
+.tc-panel[hidden]{display:none}
+@keyframes tcIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.tc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--tc-line)}
+.tc-head b{font-size:15px;letter-spacing:.06em}
+.tc-head small{display:block;font-size:11.5px;color:var(--tc-sub);font-weight:400}
+.tc-head .tc-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tc-accent);color:var(--tc-accent-ink);font-weight:800;font-size:14px;flex:none}
+.tc-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--tc-line);background:transparent;color:var(--tc-ink);cursor:pointer;font-size:18px;line-height:1}
+.tc-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.tc-msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.tc-msg.bot{background:var(--tc-soft);border-bottom-left-radius:4px;align-self:flex-start}
+.tc-msg.me{background:var(--tc-accent);color:var(--tc-accent-ink);border-bottom-right-radius:4px;align-self:flex-end}
+.tc-msg a{color:inherit;font-weight:700}
+.tc-acts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+.tc-acts a,.tc-acts button,.tc-chips button{font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--tc-accent);background:transparent;color:var(--tc-ink);cursor:pointer;text-decoration:none;letter-spacing:.02em}
+.tc-acts a.pri,.tc-acts button.pri{background:var(--tc-accent);color:var(--tc-accent-ink)}
+.tc-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none}
+.tc-chips button{flex:none;border-color:var(--tc-line)}
+.tc-form{display:flex;gap:8px;padding:10px 12px 12px}
+.tc-form input{flex:1;min-width:0;font:inherit;font-size:14.5px;padding:10px 13px;border-radius:999px;border:1px solid var(--tc-line);background:var(--tc-bg);color:var(--tc-ink)}
+.tc-form input:focus{outline:2px solid var(--tc-accent);outline-offset:1px}
+.tc-form button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--tc-accent);color:var(--tc-accent-ink);cursor:pointer;font-size:16px}
+.tc-note{font-size:10.5px;color:var(--tc-sub);text-align:center;padding:0 12px 8px}
+.tc-typing{display:inline-flex;gap:4px;padding:12px 14px}
+.tc-typing i{width:6px;height:6px;border-radius:50%;background:var(--tc-sub);animation:tcDot 1s infinite}
+.tc-typing i:nth-child(2){animation-delay:.15s}.tc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes tcDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media (max-width:720px){
+  .tc-launch{right:14px;bottom:calc(var(--tc-bottom-sp) + env(safe-area-inset-bottom));height:48px;padding:0 14px 0 12px;font-size:13.5px}
+  .tc-panel{right:8px;left:8px;width:auto;bottom:calc(var(--tc-bottom-sp) + 58px + env(safe-area-inset-bottom));height:min(70vh,560px)}
+}
+@media (prefers-reduced-motion:reduce){.tc-panel{animation:none}.tc-typing i{animation:none}}
