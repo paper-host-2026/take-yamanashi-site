@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createContext, autoFix, audit, applyApproved, rejectIds, validateHtml, encryptJson, decryptJson, TOOL_DIR, VERSION } from './lib.mjs';
+import { createContext, autoFix, audit, applyApproved, rejectIds, markDone, validateHtml, encryptJson, decryptJson, TOOL_DIR, VERSION } from './lib.mjs';
 
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
@@ -54,6 +54,14 @@ try {
 
   // 2回目の自動修正で何も変わらない（同じことを何度しても壊れない）
   ok(autoFix(ctx).length === 0, '自動修正を2回目に実行したとき、また変更が出ました');
+
+  // 1回きりの手動作業を「完了」にすると、次から出ない（毎週の作業は出続ける）
+  const ctx2 = createContext({ root: tmp });
+  const ra = await audit(ctx2);
+  const weekly = ra.items.filter(i => i.kind === 'weekly');
+  ok(weekly.length > 0 && weekly.every(i => i.mid), '毎週の作業にIDがありません');
+  const fakeOnce = ra.items.find(i => i.kind === 'once');
+  if (fakeOnce) { markDone(ctx2, [fakeOnce.mid]); const rb2 = await audit(ctx2); ok(rb2.items.find(i => i.mid === fakeOnce.mid)?.level === 'done', '完了にした作業が隠れていません'); }
 
   // 暗号化の往復
   const box = encryptJson({ a: 1, t: '日本語' }, 'テストの合言葉');

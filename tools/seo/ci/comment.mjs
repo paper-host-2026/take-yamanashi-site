@@ -9,6 +9,8 @@ const lines = [];
 if (r.mode === 'approve') lines.push(`承認された修正を実行しました。`, '', `- 修正できた：${c('done')}件`, `- 安全のため元に戻した：${c('failed')}件`, `- すでに直っていた：${c('resolved')}件`);
 else if (r.mode === 'reject') lines.push(`${c('rejected')}件を見送りにしました。次回から「直す・やること」に出ません。`);
 else if (r.mode === 'unreject') lines.push(`${c('unrejected')}件の見送りを取り消しました。`);
+else if (r.mode === 'done') lines.push(`${c('done-marked')}件を完了にしました。次回から表示されません。`);
+else if (r.mode === 'undone') lines.push(`${c('undone')}件の完了を取り消しました。`);
 else lines.push('処理する項目がありませんでした。');
 if (r.total != null) lines.push('', `いまの点数：${r.total}点（くわしくは点検アプリで確認できます）`);
 if (process.env.LKG === '1') lines.push('', '⚠️ ツールに問題があったため、前回正常に動いた版で処理しました。');

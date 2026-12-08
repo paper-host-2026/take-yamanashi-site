@@ -210,8 +210,13 @@ function proposeDesc(ctx, rel, $) {
 export async function audit(ctx, { online = false } = {}) {
   const items = [];
   const decisions = loadDecisions(ctx);
-  const add = (cat, level, page, msg, how = '', fix = null) => {
+  const add = (cat, level, page, msg, how = '', fix = null, kind = null) => {
     const it = { cat, level, page, msg, how };
+    if (level === 'manual') {
+      it.kind = kind || 'info';
+      it.mid = sha(`manual|${cat}|${page}|${String(msg).replace(/[（(][^）)]*[）)]/g, '')}`);
+      if (it.kind === 'once' && decisions.done?.[it.mid]) { it.level = 'done'; it.doneAt = decisions.done[it.mid].at; }
+    }
     if (fix) {
       fix.id = sha(`${fix.type}|${fix.page || page}|${fix.key || ''}`);
       it.fix = fix;
@@ -334,7 +339,7 @@ export async function audit(ctx, { online = false } = {}) {
   (ctx.exists('robots.txt') && ctx.read('robots.txt').includes(`Sitemap: ${BASE}sitemap.xml`)) ? site('ok', 'robots.txt にサイトマップの場所が書かれています') : site('warn', 'robots.txt にサイトマップの場所がありません', '次の自動修正で直ります');
   if (cfg.searchConsoleFile) ctx.exists(cfg.searchConsoleFile) ? site('ok', 'Search Console の確認ファイルがあります') : site('warn', 'Search Console の確認ファイルが見つかりません', 'Search Console に登録すると、検索での表示回数や問題が分かります');
   ctx.exists('404.html') ? site('ok', '404ページがあります') : site('warn', '404ページがありません', '承認で、トップとお問い合わせへ戻れる404ページを作ります', { type: 'make-404', page: 'サイト全体', key: '404', label: '404ページを作る', before: '（なし）', after: '404.html' });
-  if (/github\.io\/[^/]+\//.test(BASE)) site('manual', 'github.io の中の1フォルダのサイトなので、robots.txt は検索エンジンに読まれません', 'Search Console の「サイトマップ」で sitemap.xml を一度送信してください');
+  if (/github\.io\/[^/]+\//.test(BASE)) add('技術', 'manual', 'サイト全体', 'Search Console にサイトマップを送信する（github.io の中の1フォルダのサイトなので、robots.txt は検索エンジンに読まれません）', 'Search Console の「サイトマップ」に sitemap.xml と入れて送信。1回やれば完了です', null, 'once');
   for (const [t, ps] of Object.entries(titles)) if (ps.length > 1) for (const rel of ps.slice(1)) { const $ = cheerio.load(ctx.read(rel)); add('SEO', 'fail', rel, `ほかのページと同じタイトル：「${t}」`, '承認で、このページ用のタイトル案に変えます', { type: 'set-title', page: rel, label: 'タイトルを書き換える', before: t, after: proposeTitle(ctx, rel, $), key: 'dup' }); }
   for (const [d, ps] of Object.entries(descs)) if (ps.length > 1) for (const rel of ps.slice(1)) { const $ = cheerio.load(ctx.read(rel)); add('SEO', 'warn', rel, 'ほかのページと同じ説明文です', '承認で、このページ用の説明文案に変えます', { type: 'set-description', page: rel, label: '説明文を書き換える', before: d, after: proposeDesc(ctx, rel, $), key: 'dup' }); }
   // compress-images の修正案に対象をまとめる
@@ -350,7 +355,7 @@ export async function audit(ctx, { online = false } = {}) {
     const miss = ['name', 'streetAddress', 'addressLocality', 'telephone', 'openingHours'].filter(k => !s[k]);
     add('MEO', miss.length ? 'fail' : 'ok', s.name || '（お店）', miss.length ? `店舗情報が足りません：${miss.join('、')}` : '名前・住所・電話・営業時間がそろっています（NAP）', 'Googleビジネスプロフィールと一字一句同じ表記にします');
   }
-  for (const m of cfg.manualTasks || ['Googleビジネスプロフィールで、写真を月4枚以上追加', '口コミに3日以内に返信（お礼＋ひとこと）', 'プロフィールのカテゴリ・営業時間・サービス内容が最新か確認', 'このレポートの「今週の投稿文」を1件投稿']) add('MEO', 'manual', '今週やること', m, 'Googleの規約上、口コミへの返信や投稿は本人が行うのが安全です');
+  for (const m of cfg.manualTasks || ['Googleビジネスプロフィールで、写真を追加（月4枚が目安）', '口コミに3日以内に返信（お礼＋ひとこと）', 'プロフィールのカテゴリ・営業時間・サービス内容が最新か確認', 'このレポートの「今週の投稿文」を1件投稿']) add('MEO', 'manual', '今週やること', m, 'Googleの規約上、口コミへの返信や投稿は本人が行うのが安全です', null, 'weekly');
   if (online) await auditOnline(ctx, [...indexable], add, metrics);
 
   // 同じ修正案は1つにまとめて表示（同じIDの2件目以降は fix を外す）
@@ -360,7 +365,7 @@ export async function audit(ctx, { online = false } = {}) {
   const cats = ['SEO', 'MEO', '技術', '速さ'];
   const score = {};
   for (const c of cats) {
-    const xs = items.filter(i => i.cat === c && i.level !== 'manual');
+    const xs = items.filter(i => i.cat === c && !['manual', 'done'].includes(i.level));
     const lv = i => i.level === 'skipped' ? i.origLevel : i.level; // 見送っても点数はごまかさない
     const pts = xs.reduce((a, i) => a + (lv(i) === 'ok' ? 1 : lv(i) === 'warn' ? 0.5 : 0), 0);
     score[c] = xs.length ? Math.round(pts / xs.length * 100) : null;
@@ -372,7 +377,8 @@ export async function audit(ctx, { online = false } = {}) {
   const count = l => items.filter(i => i.level === l).length;
   return {
     version: VERSION, at: new Date().toISOString(), baseUrl: BASE, repo: process.env.GITHUB_REPOSITORY || cfg.repo || '', total, score, metrics,
-    counts: { ok: count('ok'), warn: count('warn'), fail: count('fail'), manual: count('manual'), skipped: count('skipped') },
+    counts: { ok: count('ok'), warn: count('warn'), fail: count('fail'), manual: count('manual'), skipped: count('skipped'), done: count('done') },
+    week: isoWeek(new Date()),
     approvable: items.filter(i => i.fix && !['ok', 'skipped'].includes(i.level)).length,
     gbpPost: post ? { ...post, link: /^https?:/.test(post.link || '') ? post.link : BASE + (post.link || '') } : null,
     items,
@@ -411,10 +417,12 @@ async function auditOnline(ctx, indexable, add, metrics) {
     catch { add('技術', 'manual', rel, '公開中のページに接続できませんでした（次回また確認します）'); }
   }
   const key = process.env.PSI_API_KEY ? `&key=${process.env.PSI_API_KEY}` : '';
+  let limited = 0;
   for (const rel of indexable.filter(r => !ctx.pageCfg(r).sample)) {
     try {
       const r = await fetchRetry(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(ctx.urlOf(rel))}&strategy=mobile&category=performance&category=seo&category=accessibility${key}`);
-      if (!r.ok) { add('速さ', 'manual', rel, `PageSpeed を測れませんでした（${r.status}）`, r.status === 429 ? '無料のAPIキー（PSI_API_KEY）を設定すると毎回測れます' : '来週また測ります'); continue; }
+      if (r.status === 429) { limited++; continue; }
+      if (!r.ok) { add('速さ', 'manual', rel, `PageSpeed を測れませんでした（${r.status}）`, '来週また測ります'); continue; }
       const j = await r.json(), c = j.lighthouseResult.categories, a = j.lighthouseResult.audits;
       const p = Math.round(c.performance.score * 100), seo = Math.round(c.seo.score * 100), acc = Math.round(c.accessibility.score * 100);
       add('速さ', p >= 90 ? 'ok' : p >= 50 ? 'warn' : 'fail', rel, `スマホの速さ ${p}点（表示まで ${a['largest-contentful-paint']?.displayValue}、ガタつき ${a['cumulative-layout-shift']?.displayValue}）`, p >= 90 ? '' : '重い画像の圧縮が効きます');
@@ -423,6 +431,7 @@ async function auditOnline(ctx, indexable, add, metrics) {
       metrics[rel] = { performance: p, seo, accessibility: acc };
     } catch { add('速さ', 'manual', rel, 'PageSpeed を測れませんでした（次回また測ります）'); }
   }
+  if (limited) add('速さ', 'manual', 'サイト全体', 'PageSpeed（表示の速さ）を測るための無料キーを登録する', `いまは回数の上限で${limited}ページ測れませんでした。無料のAPIキーを GitHub の Secrets に PSI_API_KEY として登録すると毎週測れます。登録したら「完了にする」`, null, 'once');
 }
 export async function fetchRetry(url, opts = {}, tries = 3) {
   let last;
@@ -543,6 +552,24 @@ export function rejectIds(ctx, ids) {
   d.rejected = d.rejected || {};
   for (const id of ids) d.rejected[id] = { at: new Date().toISOString() };
   saveDecisions(ctx, d);
+}
+export function markDone(ctx, ids) {
+  const d = loadDecisions(ctx);
+  d.done = d.done || {};
+  for (const id of ids) d.done[id] = { at: new Date().toISOString() };
+  saveDecisions(ctx, d);
+}
+export function unmarkDone(ctx, ids) {
+  const d = loadDecisions(ctx);
+  for (const id of ids) delete d.done?.[id];
+  saveDecisions(ctx, d);
+}
+export function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return `${t.getUTCFullYear()}-W${String(Math.ceil(((t - y) / 86400000 + 1) / 7)).padStart(2, '0')}`;
 }
 export function unrejectIds(ctx, ids) {
   const d = loadDecisions(ctx);
