@@ -262,7 +262,7 @@ function audit(rel, indexableSet) {
 function auditMEO() {
   const o = CFG.org;
   add('MEO', o.sameAs?.length ? 'ok' : 'warn', '会社情報', `SNS・LINEのつながり（sameAs）：${o.sameAs?.length || 0}件`, 'Instagram・LINE・Googleビジネスプロフィールのリンクを sameAs に入れると、同じ事業だと伝わりやすくなります');
-  const gbp = (o.sameAs || []).some(u => /google\.(com|co\.jp)\/maps|g\.page|maps\.app\.goo\.gl/.test(u));
+  const gbp = (o.sameAs || []).some(u => /google\.(com|co\.jp)\/maps|g\.page|maps\.app\.goo\.gl|share\.google|kgmid=/.test(u));
   add('MEO', gbp ? 'ok' : 'warn', '会社情報', gbp ? 'Googleビジネスプロフィールとつながっています' : 'Googleビジネスプロフィールのリンクがありません', 'MEOの土台です。プロフィールを作り（住所を出さない「出張型」で登録できます）、そのURLを config.json の org.sameAs に足してください');
   for (const s of CFG.shops) {
     const miss = ['name', 'streetAddress', 'addressLocality', 'telephone', 'openingHours'].filter(k => !s[k]);

@@ -1,17 +1,19 @@
 {
-  "at": "2026-12-08T06:23:42.859Z",
-  "total": 94,
+  "at": "2026-12-08T06:26:32.664Z",
+  "total": 100,
   "score": {
     "SEO": 100,
-    "MEO": 75,
+    "MEO": 100,
     "技術": 100,
     "速さ": 100
   },
-  "fixes": [],
+  "fixes": [
+    "index.html：構造化データを最新の内容に更新"
+  ],
   "metrics": {},
   "counts": {
-    "ok": 68,
-    "warn": 1,
+    "ok": 69,
+    "warn": 0,
     "fail": 0,
     "manual": 5
   },
@@ -501,14 +503,14 @@
       "cat": "MEO",
       "level": "ok",
       "page": "会社情報",
-      "msg": "SNS・LINEのつながり（sameAs）：2件",
+      "msg": "SNS・LINEのつながり（sameAs）：3件",
       "how": "Instagram・LINE・Googleビジネスプロフィールのリンクを sameAs に入れると、同じ事業だと伝わりやすくなります"
     },
     {
       "cat": "MEO",
-      "level": "warn",
+      "level": "ok",
       "page": "会社情報",
-      "msg": "Googleビジネスプロフィールのリンクがありません",
+      "msg": "Googleビジネスプロフィールとつながっています",
       "how": "MEOの土台です。プロフィールを作り（住所を出さない「出張型」で登録できます）、そのURLを config.json の org.sameAs に足してください"
     },
     {
