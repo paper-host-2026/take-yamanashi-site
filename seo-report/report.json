@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T06:26:32.664Z",
+  "at": "2026-12-08T06:31:26.989Z",
   "total": 100,
   "score": {
     "SEO": 100,
@@ -7,15 +7,13 @@
     "技術": 100,
     "速さ": 100
   },
-  "fixes": [
-    "index.html：構造化データを最新の内容に更新"
-  ],
+  "fixes": [],
   "metrics": {},
   "counts": {
-    "ok": 69,
+    "ok": 72,
     "warn": 0,
     "fail": 0,
-    "manual": 5
+    "manual": 8
   },
   "gbpPost": {
     "title": "電話の問い合わせ、自動で返事できます",
@@ -540,6 +538,48 @@
       "page": "今週やること",
       "msg": "このレポートの「今週の投稿文」を1件投稿",
       "how": "Googleの規約上、口コミへの返信や投稿は本人が行うのが安全です"
+    },
+    {
+      "cat": "技術",
+      "level": "ok",
+      "page": "app/index.html",
+      "msg": "公開中のページの応答：200",
+      "how": ""
+    },
+    {
+      "cat": "技術",
+      "level": "ok",
+      "page": "index.html",
+      "msg": "公開中のページの応答：200",
+      "how": ""
+    },
+    {
+      "cat": "技術",
+      "level": "ok",
+      "page": "web/index.html",
+      "msg": "公開中のページの応答：200",
+      "how": ""
+    },
+    {
+      "cat": "速さ",
+      "level": "manual",
+      "page": "app/index.html",
+      "msg": "PageSpeed を測れませんでした（429）",
+      "how": "回数の上限のことがあります。来週の自動実行で再度測ります"
+    },
+    {
+      "cat": "速さ",
+      "level": "manual",
+      "page": "index.html",
+      "msg": "PageSpeed を測れませんでした（429）",
+      "how": "回数の上限のことがあります。来週の自動実行で再度測ります"
+    },
+    {
+      "cat": "速さ",
+      "level": "manual",
+      "page": "web/index.html",
+      "msg": "PageSpeed を測れませんでした（429）",
+      "how": "回数の上限のことがあります。来週の自動実行で再度測ります"
     }
   ]
 }
