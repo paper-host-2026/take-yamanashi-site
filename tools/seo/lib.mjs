@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import * as cheerio from 'cheerio';
 import { imageSize } from 'image-size';
 import { codeFor, forApp } from './codes.mjs';
+import { planHeadings, fixHeadings, closeBrowser } from './headings.mjs';
 
 export const VERSION = '1.3.0';
 export const TOOL_DIR = path.dirname(new URL(import.meta.url).pathname);
@@ -493,7 +494,11 @@ function extraPage({ ctx, rel, $, html, pc, title, desc, h1, add, st }) {
   if (h1.length) { const t = h1.first().text().replace(/\s+/g, ' ').trim(); (st.h1s[t] = st.h1s[t] || []).push(rel); }
   let prev = 0, jump = null;
   $('h1,h2,h3,h4,h5,h6').each((_, e) => { const n = Number(e.tagName[1]); if (prev && n > prev + 1 && !jump) jump = `h${prev} の次が h${n}（「${$(e).text().trim().slice(0, 20)}」）`; prev = n; });
-  jump ? S('warn', `見出しの順番が飛んでいます：${jump}`, '見た目に関わるため手で直します（h2 の下は h3、と順に）') : S('ok', '見出しの順番が整っています');
+  if (jump) {
+    const hp = planHeadings(html);
+    S('warn', `見出しの順番が飛んでいます：${jump}`, hp.length ? '承認で、見た目を変えずに見出しの番号だけ直します（ブラウザで直す前と後を比べ、変わる場合は自動で元に戻します）' : '手で直します（h2 の下は h3、と順に）',
+      hp.length ? { type: 'fix-headings', page: rel, label: '見出しの順番を整える（見た目はそのまま）', before: hp.map(p => `h${p.from}「${p.text}」`).join('\n'), after: hp.map(p => `h${p.to}「${p.text}」`).join('\n') + '\n（文字の大きさ・余白などの見た目は変えません）' } : null);
+  } else S('ok', '見出しの順番が整っています');
   const n = jlen(text);
   if (!pc.sample) n < 400 ? S('warn', `本文が少なめ（約${n}文字）`, 'お客さんが知りたいこと（料金・流れ・事例・よくある質問）を足すと、検索で評価されやすくなります') : S('ok', `本文の量は十分（約${n}文字）`);
   if (pc.keywords?.length && !pc.sample) {
@@ -602,6 +607,7 @@ async function extraOnline({ ctx, add, st }) {
 
 // ================= 承認された修正を適用 =================
 const FIXERS = {
+  'fix-headings': (ctx, f) => fixHeadings(ctx, f.page),
   'add-charset': (ctx, f) => editHtml(ctx, f.page, h => h.replace(/<head(\s[^>]*)?>/i, m => `${m}\n<meta charset="utf-8">`)),
   'add-twitter-card': (ctx, f) => editHtml(ctx, f.page, h => h.replace('</head>', () => `<meta name="twitter:card" content="${f.params?.card === 'summary' ? 'summary' : 'summary_large_image'}">\n</head>`)),
   'https-resources': (ctx, f) => editHtml(ctx, f.page, h => { for (const u of f.params.list) h = h.split(`"${u}"`).join(`"${u.replace(/^http:/, 'https:')}"`); return h; }),
@@ -723,6 +729,7 @@ export async function applyApproved(ctx, ids, { log = () => {}, testBreak = null
       log(`↩️ ${f.label}（${f.page}）を元に戻しました：${e.message}`);
     }
   }
+  await closeBrowser();
   const d = loadDecisions(ctx);
   d.approved = d.approved || {};
   for (const r of results) d.approved[r.id] = { at: new Date().toISOString(), status: r.status, note: r.note };

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { lookup, CODES } from './codes.mjs';
+import { getBrowser, closeBrowser } from './headings.mjs';
 import { createContext, autoFix, audit, applyApproved, rejectIds, markDone, validateHtml, encryptJson, decryptJson, TOOL_DIR, VERSION } from './lib.mjs';
 
 const fails = [];
@@ -22,7 +23,7 @@ try {
   autoFix(ctx);
   const r1 = await audit(ctx);
   const types = new Set(r1.items.filter(i => i.fix).map(i => i.fix.type));
-  for (const t of ['set-title', 'set-description', 'set-lang', 'add-viewport', 'add-alt', 'add-og', 'fix-links', 'remove-noindex', 'compress-images', 'make-404', 'add-charset', 'add-twitter-card', 'https-resources', 'add-lazy', 'font-swap', 'make-privacy', 'add-gbp-link']) ok(types.has(t), `修正案「${t}」が出ていません`);
+  for (const t of ['set-title', 'set-description', 'set-lang', 'add-viewport', 'add-alt', 'add-og', 'fix-links', 'remove-noindex', 'compress-images', 'make-404', 'add-charset', 'add-twitter-card', 'https-resources', 'add-lazy', 'font-swap', 'make-privacy', 'add-gbp-link', 'fix-headings']) ok(types.has(t), `修正案「${t}」が出ていません`);
   ok(r1.approvable > 0, '承認できる修正案が0件です');
   const noCode = r1.items.filter(i => !lookup(i.code));
   ok(!noCode.length, `コードが付いていない点検結果：${noCode.map(i => i.msg).slice(0, 5).join('、')}`);
@@ -40,8 +41,13 @@ try {
   const r2 = await audit(ctx);
   ok(r2.items.find(i => i.fix?.id === noidx.fix.id || i.fixRef === noidx.fix.id)?.level === 'skipped', '見送りが反映されていません');
 
+  // 見出しの修正はブラウザで見た目を比べる。ブラウザが用意できない環境では、その1件だけ見送って残りを確かめる
+  let hasBrowser = true;
+  try { await getBrowser(); } catch { hasBrowser = false; console.log('（ブラウザがないため、見出しの見た目の比較は省略します）'); }
+  if (!hasBrowser) rejectIds(ctx, r2.items.filter(i => i.fix?.type === 'fix-headings').map(i => i.fix.id));
+  const r2b = await audit(ctx);
   // 全部承認
-  const ids = r2.items.filter(i => i.fix && i.level !== 'skipped').map(i => i.fix.id);
+  const ids = r2b.items.filter(i => i.fix && i.level !== 'skipped').map(i => i.fix.id);
   const res = await applyApproved(ctx, ids);
   const bad = res.filter(x => x.status === 'failed');
   ok(!bad.length, `修正に失敗：${bad.map(b => `${b.label}（${b.note}）`).join('、')}`);
@@ -56,6 +62,7 @@ try {
   ok(ctx.read('index.html').includes('href="about.html"'), 'リンク切れが直っていません');
   const ab = ctx.read('about.html');
   ok(ab.includes('<meta charset="utf-8">') && ab.includes('https://example.com/bread.png') && ab.includes('loading="lazy"') && ab.includes('display=swap') && ab.includes('privacy.html'), 'v1.2 の修正（文字コード・https・あとから読み込み・フォント・個人情報）が入っていません');
+  if (hasBrowser) { const h = ctx.read('about.html'); ok(/<h3 class="seo-h4[^"]*">季節のパン<\/h3>/.test(h) && /\.season h3\.seo-h4\{/.test(h), '見出しの番号が直っていないか、見た目を保つ指定がありません'); }
   ok(ctx.exists('privacy.html') && ctx.exists('llms.txt'), 'privacy.html / llms.txt が作られていません');
   ok(ctx.read('index.html').includes('maps.app.goo.gl/example'), '口コミへのリンクが入っていません');
 
@@ -89,6 +96,7 @@ try {
 } catch (e) {
   fails.push('自己テスト中にエラー：' + (e.stack || e.message));
 } finally {
+  await closeBrowser();
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 if (fails.length) { console.error(`❌ 自己テスト失敗（v${VERSION}）\n- ` + fails.join('\n- ')); process.exit(1); }

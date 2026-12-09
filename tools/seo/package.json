@@ -10,6 +10,8 @@
   "dependencies": {
     "cheerio": "^1.0.0",
     "image-size": "^1.1.1",
+    "playwright": "^1.65.2",
+    "postcss": "^8.5.34",
     "sharp": "^0.33.5"
   }
 }
