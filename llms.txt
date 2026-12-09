@@ -6,6 +6,7 @@
 
 - [山梨のお店の業務アプリ開発｜Take Design Yamanashi](https://paper-host-2026.github.io/take-yamanashi-site/app/)：山梨のお店向けの業務アプリ開発。在庫管理・予約確認・シフト管理など、紙やエクセルの作業をアプリにします。定型アプリは19,800円。相談無料。
 - [山梨のお店の業務をAIで自動化｜Take Design Yamanashi](https://paper-host-2026.github.io/take-yamanashi-site/)：山梨のお店の悩みを聞いて、予約・問い合わせ・シフト・在庫・売上の集計などを自動にする仕組みをAIで作ります。ホームページ制作・業務アプリ開発も。相談無料。
+- [個人情報の取り扱い｜Take Design Yamanashi](https://paper-host-2026.github.io/take-yamanashi-site/privacy.html)：Take Design Yamanashiがお問い合わせフォームなどでお預かりする個人情報の取り扱いについてのご案内です。利用目的、第三者への提供、外部サービスの利用、開示や削除のご依頼について説明します。
 - [山梨のホームページ制作｜初期費用0円｜Take Design Yamanashi](https://paper-host-2026.github.io/take-yamanashi-site/web/)：山梨の飲食店・美容室・整骨院など、お店のホームページ制作。初期制作費0円、月額2,980円から。スマホ対応で、公開後の更新もお任せいただけます。相談無料。
 
 ## つながり

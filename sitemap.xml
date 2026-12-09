@@ -12,6 +12,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://paper-host-2026.github.io/take-yamanashi-site/privacy.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://paper-host-2026.github.io/take-yamanashi-site/web/</loc>
     <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
