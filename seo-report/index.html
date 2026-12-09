@@ -54,6 +54,8 @@ label.f input{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1
 .card .hd input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue)}
 .card .pg{font-size:12px;color:var(--sub)}
 .card .how{font-size:13px;color:var(--sub);margin-top:2px}
+.code{font:600 11px/1.6 ui-monospace,Menlo,monospace;padding:1px 7px;border-radius:6px;border:1px solid #3157ef55;background:#3157ef10;color:#3157ef;margin-right:6px;cursor:pointer}.code:hover{background:#3157ef22}
+#codeDlg{max-width:560px;width:calc(100% - 32px)}#codeDlg ol{padding-left:1.3em}#codeDlg .kind{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:6px}.cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
 .diff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .diff div{border-radius:10px;padding:10px 12px;font-size:13px;white-space:pre-wrap;word-break:break-all}
@@ -75,7 +77,7 @@ label.f input{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1
 .post p{white-space:pre-wrap;font-size:14.5px}
 .status{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;z-index:9;max-width:92vw}
 svg.hist{width:100%;height:140px}
-dialog{border:0;border-radius:18px;padding:24px;max-width:520px;width:92vw}
+dialog{border:0;border-radius:18px;padding:24px;max-width:520px;width:92vw;margin:auto;max-height:88vh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
 @media (max-width:760px){.top{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.counts{grid-column:1}.diff{grid-template-columns:1fr}}
@@ -83,7 +85,7 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
 </style>
 </head>
 <body>
-<header><b>Take</b><span>SEO・MEO 点検</span><span class="sp"></span><small id="at"></small><button class="btn sm pri" id="runBtn" hidden>今すぐ点検</button><button class="btn sm" id="setBtn" hidden>設定</button><button class="btn sm" id="lockBtn" hidden>ロック</button></header>
+<header><b>Take</b><span>SEO・MEO 点検</span><span class="sp"></span><small id="at"></small><button class="btn sm" id="codeBtn">コードで調べる</button><button class="btn sm pri" id="runBtn" hidden>今すぐ点検</button><button class="btn sm" id="setBtn" hidden>設定</button><button class="btn sm" id="lockBtn" hidden>ロック</button></header>
 
 <main>
   <section class="lock" id="lock">
@@ -117,6 +119,14 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
 </main>
 <div class="status" id="status" hidden role="status"></div>
 
+<dialog id="codeDlg">
+  <h2 style="font-size:18px">コードで調べる</h2>
+  <p class="note" style="margin-top:6px">エラーや点検結果についている <b>E-101</b>・<b>S-402</b>・<b>T-01</b> のようなコードを入れると、意味と対応方法が出ます。</p>
+  <div style="display:flex;gap:8px;margin-top:12px"><input id="codeIn" placeholder="例：E-104" autocomplete="off" style="flex:1;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px"><button class="btn pri" id="codeGo">調べる</button></div>
+  <div id="codeOut" style="margin-top:14px"></div>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="codeAll">一覧を見る</button><button class="btn no" id="codeClose">閉じる</button></div>
+</dialog>
+
 <dialog id="settings">
   <h2 style="font-size:18px">承認をワンクリックにする（任意）</h2>
   <p class="note" style="margin-top:6px">GitHub の「鍵（トークン）」をこの端末にだけ保存します。保存しない場合は、承認のたびに GitHub の画面が開くので「Submit new issue（送信）」を押してください。</p>
@@ -137,6 +147,25 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const store = { get: k => { try { return localStorage.getItem('seo:' + k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('seo:' + k) : localStorage.setItem('seo:' + k, v); } catch {} } };
 const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤', skipped: '⏸', done: '✔️' };
 let R = null, H = [], filter = 'todo';
+// コード一覧（codes.json）。ロック中でも調べられる
+let CODES = null;
+async function codes() { if (CODES) return CODES; try { CODES = await fetch('codes.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()); } catch { CODES = []; } return CODES; }
+const KIND = { error: 'エラー', suggest: '提案', task: 'やること', info: 'お知らせ' };
+const norm = c => { const m = String(c || '').normalize('NFKC').toUpperCase().replace(/[\s\u30fc\u2010-\u2015\u2212_]/g, '-').match(/([ESTI])-*(\d{1,3})/); return m ? [m[1], m[2]] : null; };
+const findCode = (list, c) => { const n = norm(c); if (!n) return null; return list.find(x => x.code === `${n[0]}-${n[1]}`) || list.find(x => x.code === `${n[0]}-${n[1].padStart(2, '0')}`) || list.find(x => x.code === `${n[0]}-${n[1].padStart(3, '0')}`) || null; };
+const codeTag = c => c && c !== '?' ? `<button class="code" data-code="${esc(c)}" title="意味と対応方法を見る">${esc(c)}</button>` : '';
+async function showCode(c) {
+  const list = await codes();
+  $('#codeIn').value = c || '';
+  const x = c ? findCode(list, c) : null;
+  $('#codeOut').innerHTML = !c ? '' : !list.length ? '<p class="err">コード一覧を読み込めませんでした（E-308）。ネットの接続を確かめてください。</p>' : !x ? '<p class="err">そのコードは見つかりませんでした。E-101 / S-402 / T-01 のように入れてください。</p>'
+    : `<div><span class="kind">${esc(KIND[x.kind] || '')}・${esc(x.cat)}</span><b style="font-size:16px">${esc(x.code)}　${esc(x.title)}</b></div><p style="margin:10px 0 4px"><b>原因・意味</b><br>${esc(x.why)}</p><p style="margin:10px 0 4px"><b>対応</b></p><ol>${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>${x.auto ? `<p class="note">ツールの動き：${esc(x.auto)}</p>` : ''}`;
+  if (!$('#codeDlg').open) $('#codeDlg').showModal();
+}
+async function showAllCodes() {
+  const list = await codes();
+  $('#codeOut').innerHTML = Object.keys(KIND).map(k => `<p style="margin:12px 0 4px"><b>${KIND[k]}</b></p><div class="cl">${list.filter(x => x.kind === k).map(x => `<button class="code" data-code="${esc(x.code)}" title="${esc(x.title)}">${esc(x.code)}</button>`).join('')}</div>`).join('');
+}
 const status = (m, ms = 3500) => { const s = $('#status'); s.textContent = m; s.hidden = false; clearTimeout(status.t); if (ms) status.t = setTimeout(() => s.hidden = true, ms); };
 
 // 復号（Node 側と同じ PBKDF2 → AES-GCM）
@@ -153,7 +182,7 @@ async function load(pass) {
   if (enc) { R = await decrypt(enc, pass); try { H = await decrypt(await get('history.enc.json'), pass); } catch { H = []; } }
   else {
     try { R = await get('report.json'); H = await get('history.json').catch(() => []); }
-    catch { throw new Error('レポートがまだありません。GitHub に合言葉（REPORT_KEY）を登録して、自動点検を一度動かしてください。'); }
+    catch (e) { throw new Error(e instanceof TypeError ? '【E-308】レポートを読み込めませんでした。ネットの接続を確かめてください。' : '【E-302】レポートがまだありません。GitHub に合言葉（REPORT_KEY）を登録して、自動点検を一度動かしてください。'); }
   }
 }
 
@@ -170,12 +199,12 @@ async function send(kind, ids) {
   if (tok) {
     try {
       const r = await fetch(`https://api.github.com/repos/${R.repo}/issues`, { method: 'POST', headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ title, body }) });
-      if (!r.ok) throw new Error(r.status === 401 ? '鍵が無効です（設定から入れ直してください）' : (r.status === 403 || r.status === 404) ? '鍵に Issues の書き込み権限がありません' : `GitHub に送れませんでした（${r.status}）`);
+      if (!r.ok) throw new Error(r.status === 401 ? '【E-303】鍵が無効です（設定から入れ直してください）' : (r.status === 403 || r.status === 404) ? '【E-304】鍵に Issues の書き込み権限がありません' : `【E-305】GitHub に送れませんでした（${r.status}）`);
       const j = await r.json();
       setPend([...pend(), { kind, ids, issue: j.number, at: Date.now() }]);
       status(run ? '点検を始めました。3〜6分で結果が新しくなります（この画面は開いたままで大丈夫です）' : '送信しました。GitHub が処理しています（1〜3分）', 7000);
       render(); poll(); if (run) watchRun();
-    } catch (e) { status(e.message, 7000); }
+    } catch (e) { status(/【E-/.test(e.message) ? e.message : '【E-305】GitHub に送れませんでした。ネットの接続を確かめてください', 8000); }
   } else {
     window.open(`https://github.com/${R.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
     setPend([...pend(), { kind, ids, issue: null, at: Date.now() }]);
@@ -185,6 +214,8 @@ async function send(kind, ids) {
 }
 async function poll() {
   const tok = store.get('ghtoken');
+  const old = pend().filter(x => x.kind !== 'SEO点検' && Date.now() - x.at >= 30 * 60000);
+  if (old.length) status('【E-307】30分たっても終わらない処理がありました。コードを押すと対応方法が出ます', 10000);
   const p = pend().filter(x => Date.now() - x.at < 30 * 60000);
   if (!p.length) { setPend([]); return; }
   if (tok) for (const x of p.filter(x => x.issue && !x.done)) {
@@ -205,7 +236,7 @@ async function poll() {
 function runPending() { return pend().find(x => x.kind === 'SEO点検' && Date.now() - x.at < 15 * 60000); }
 async function watchRun() {
   clearTimeout(watchRun.t);
-  const x = runPending(); if (!x) { setPend(pend().filter(p => p.kind !== 'SEO点検')); render(); return; }
+  const x = runPending(); if (!x) { if (pend().some(p => p.kind === 'SEO点検')) status('【E-306】今すぐ点検が15分たっても終わりませんでした。「コードで調べる」で E-306 を見てください', 10000); setPend(pend().filter(p => p.kind !== 'SEO点検')); render(); return; }
   try {
     await load(store.get('pass') || sessionStorage.getItem('seo:pass') || '');
     if (new Date(R.at).getTime() > x.at) { setPend(pend().filter(p => p !== x && !(p.kind === 'SEO点検'))); status(`点検が終わりました：${R.total}点`, 6000); render(); return; }
@@ -235,7 +266,7 @@ function render() {
   $('#approvals').innerHTML = ap.length ? ap.map(i => {
     const f = i.fix, p = pIds.has(f.id), id = esc(f.id);
     return `<div class="card ${p ? 'pending' : ''}"><div class="hd"><input type="checkbox" data-sel="${id}" ${p ? 'disabled' : ''} aria-label="選ぶ"><div style="flex:1">
-      <div class="pg"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div><b>${ICON[i.level] || ''} ${esc(i.msg)}</b><div class="how">${esc(i.how)}</div>
+      <div class="pg">${codeTag(i.code)}<span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div><b>${ICON[i.level] || ''} ${esc(i.msg)}</b><div class="how">${esc(i.how)}</div>
       ${f.before || f.after ? `<div class="diff"><div class="b"><small>いま</small>${esc(f.before)}</div><div class="a"><small>承認したあと</small>${esc(f.after)}</div></div>` : ''}
       ${i.lastAttempt ? `<p class="note">前回の承認：${esc(i.lastAttempt.note)}</p>` : ''}
       <div class="acts">${p ? '<span class="note">⏳ 処理中…（終わると自動で更新されます）</span>' : `<button class="btn ok sm" data-ap="${id}">承認する</button><button class="btn no sm" data-rj="${id}">承認しない</button>`}</div>
@@ -249,13 +280,13 @@ function render() {
     let act = '';
     if (i.kind === 'weekly') { const on = !!store.get(wkKey(i.mid)); act = `<label class="wk ${on ? 'on' : ''}"><input type="checkbox" data-wk="${esc(i.mid)}" ${on ? 'checked' : ''}> 今週やった</label>`; }
     else if (i.kind === 'once') act = pIds.has(i.mid) ? '<span class="note">⏳ 処理中…</span>' : `<button class="btn sm" data-done="${esc(i.mid)}">完了にする</button>`;
-    return `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}${i.kind === 'once' ? ' <span class="tag">1回だけ</span>' : i.kind === 'weekly' ? ' <span class="tag">毎週</span>' : ''}</div><div class="${i.kind === 'weekly' && store.get(wkKey(i.mid)) ? 'struck' : ''}">${esc(i.msg)}</div>${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}${act ? `<div style="margin-top:6px">${act}</div>` : ''}</div></div>`;
+    return `<div class="it"><span>${ICON[i.level]}</span><div><div class="note">${codeTag(i.code)}<span class="tag">${esc(i.cat)}</span>${esc(i.page)}${i.kind === 'once' ? ' <span class="tag">1回だけ</span>' : i.kind === 'weekly' ? ' <span class="tag">毎週</span>' : ''}</div><div class="${i.kind === 'weekly' && store.get(wkKey(i.mid)) ? 'struck' : ''}">${esc(i.msg)}</div>${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}${act ? `<div style="margin-top:6px">${act}</div>` : ''}</div></div>`;
   };
   $('#manual').innerHTML = (weekly.length ? `<p class="note" style="margin-bottom:4px">今週の作業：${doneW} / ${weekly.length} 完了（月曜の点検でリセットされます）</p>` + weekly.map(row).join('') : '') + others.map(row).join('') || '<p class="note">ありません。</p>';
   const dn = R.items.filter(i => i.level === 'done');
-  $('#doneList').innerHTML = dn.length ? dn.map(i => `<div class="it"><span>✔️</span><div>${esc(i.msg)}<div><button class="btn sm" data-undone="${esc(i.mid)}" ${pIds.has(i.mid) ? 'disabled' : ''}>完了を取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
+  $('#doneList').innerHTML = dn.length ? dn.map(i => `<div class="it"><span>✔️</span><div>${codeTag(i.code)}${esc(i.msg)}<div><button class="btn sm" data-undone="${esc(i.mid)}" ${pIds.has(i.mid) ? 'disabled' : ''}>完了を取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
   const sk = R.items.filter(i => i.level === 'skipped' && i.fix);
-  $('#skipped').innerHTML = sk.length ? sk.map(i => `<div class="it"><span>⏸</span><div>${esc(i.msg)} <span class="note">（${esc(i.page)}）</span><div><button class="btn sm" data-un="${esc(i.fix.id)}" ${pIds.has(i.fix.id) ? 'disabled' : ''}>見送りを取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
+  $('#skipped').innerHTML = sk.length ? sk.map(i => `<div class="it"><span>⏸</span><div>${codeTag(i.code)}${esc(i.msg)} <span class="note">（${esc(i.page)}）</span><div><button class="btn sm" data-un="${esc(i.fix.id)}" ${pIds.has(i.fix.id) ? 'disabled' : ''}>見送りを取り消す</button></div></div></div>`).join('') : '<p class="note">ありません。</p>';
   const post = R.gbpPost;
   $('#post').innerHTML = post ? `<div class="post"><b>${esc(post.title)}</b><p>${esc(post.text)}</p><p class="note">${esc(post.link)}</p></div><button class="btn sm" id="copyPost" style="margin-top:8px">文面をコピー</button>` : '<p class="note">投稿文の候補がありません。</p>';
   if (post) $('#copyPost').onclick = () => navigator.clipboard.writeText(`${post.title}\n\n${post.text}\n${post.link}`).then(() => status('コピーしました'));
@@ -271,12 +302,13 @@ function drawItems() {
   $('#filters').innerHTML = Object.entries(F).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join('');
   const order = { fail: 0, warn: 1, manual: 2, skipped: 3, done: 4, ok: 5 };
   const xs = R.items.filter(i => filter === 'all' || (filter === 'todo' ? !['ok', 'skipped', 'done'].includes(i.level) : i.level === filter)).sort((a, b) => order[a.level] - order[b.level]);
-  $('#items').innerHTML = xs.map(i => `<div class="it"><span>${ICON[i.level]}</span><div><div class="note"><span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div>${esc(i.msg)}${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') || '<p class="note">該当なし</p>';
+  $('#items').innerHTML = xs.map(i => `<div class="it"><span>${ICON[i.level]}</span><div><div class="note">${codeTag(i.code)}<span class="tag">${esc(i.cat)}</span>${esc(i.page)}</div>${esc(i.msg)}${i.how ? `<div class="note">→ ${esc(i.how)}</div>` : ''}</div></div>`).join('') || '<p class="note">該当なし</p>';
 }
 
 // 操作
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.code) { showCode(t.dataset.code); return; }
   if (t.dataset.f) { filter = t.dataset.f; drawItems(); }
   if (t.dataset.ap) send('SEO承認', [t.dataset.ap]);
   if (t.dataset.rj) send('SEO見送り', [t.dataset.rj]);
@@ -298,7 +330,7 @@ $('#openBtn').onclick = async () => {
     await load(pass);
     if ($('#remember').checked) store.set('pass', pass); else sessionStorage.setItem('seo:pass', pass);
     render(); poll();
-  } catch (e) { $('#lockErr').textContent = e.name === 'OperationError' ? '合言葉が違います' : e.message; $('#lockErr').hidden = false; }
+  } catch (e) { $('#lockErr').innerHTML = esc(e.name === 'OperationError' ? '【E-301】合言葉が違います' : e.message) + ' ' + codeTag((e.message.match(/E-\d{3}/) || [e.name === 'OperationError' ? 'E-301' : ''])[0]); $('#lockErr').hidden = false; }
   $('#openBtn').disabled = false; $('#openBtn').textContent = '開く';
 };
 $('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#openBtn').click(); });
@@ -306,6 +338,14 @@ $('#lockBtn').onclick = () => { store.set('pass', null); sessionStorage.removeIt
 $('#setBtn').onclick = () => { $('#ghToken').value = ''; $('#repoNote').textContent = `対象：${R?.repo || '（不明）'}　いまの状態：${store.get('ghtoken') ? '鍵あり（ワンクリック）' : '鍵なし（GitHub の画面で送信）'}`; $('#settings').showModal(); };
 $('#saveTok').onclick = () => { const v = $('#ghToken').value.trim(); if (!/^(github_pat_|ghp_)/.test(v)) return status('github_pat_ から始まる鍵を貼ってください'); store.set('ghtoken', v); $('#settings').close(); status('保存しました。承認がワンクリックになります'); };
 $('#clearTok').onclick = () => { store.set('ghtoken', null); $('#settings').close(); status('鍵を消しました'); };
+$('#status').onclick = () => { const m = $('#status').textContent.match(/[ESTI]-\d{2,3}/); if (m) showCode(m[0]); };
+$('#codeBtn').onclick = () => { showCode(''); setTimeout(() => $('#codeIn').focus(), 50); };
+$('#codeGo').onclick = () => showCode($('#codeIn').value);
+$('#codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') showCode($('#codeIn').value); });
+$('#codeAll').onclick = showAllCodes;
+$('#codeClose').onclick = () => $('#codeDlg').close();
+// URL の #E-104 のようにコードを付けて開くと、その説明を出す（Issue のリンク用）
+if (/^#[ESTI]-?\d/i.test(location.hash)) showCode(decodeURIComponent(location.hash.slice(1)));
 $('#runBtn').onclick = () => { if (!runPending()) send('SEO点検', []); };
 $('#closeSet').onclick = () => $('#settings').close();
 

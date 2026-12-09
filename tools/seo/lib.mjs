@@ -6,16 +6,18 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import * as cheerio from 'cheerio';
 import { imageSize } from 'image-size';
+import { codeFor, forApp } from './codes.mjs';
 
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 export const TOOL_DIR = path.dirname(new URL(import.meta.url).pathname);
 
 // ================= 準備 =================
 export function createContext({ root, configPath } = {}) {
   root = path.resolve(root || path.join(TOOL_DIR, '../..'));
   const cfgFile = configPath || path.join(root, 'tools/seo/config.json');
-  const cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
-  for (const k of ['baseUrl', 'org']) if (!cfg[k]) throw new Error(`config.json に ${k} がありません`);
+  let cfg;
+  try { cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8')); } catch (e) { throw Object.assign(new Error(`config.json を読めません：${e.message}`), { code: 'E-402' }); }
+  for (const k of ['baseUrl', 'org']) if (!cfg[k]) throw Object.assign(new Error(`config.json に ${k} がありません`), { code: 'E-401' });
   if (!cfg.baseUrl.endsWith('/')) cfg.baseUrl += '/';
   cfg.exclude = cfg.exclude || [];
   cfg.noindexOk = cfg.noindexOk || [];
@@ -368,6 +370,8 @@ export async function audit(ctx, { online = false } = {}) {
   extraSite({ ctx, add, st, indexable });
   if (online) { await auditOnline(ctx, [...indexable], add, metrics); await extraOnline({ ctx, add, st }); }
 
+  // コード（調べると対応方法が出る）
+  for (const i of items) i.code = codeFor(i) || '?';
   // 同じ修正案は1つにまとめて表示（同じIDの2件目以降は fix を外す）
   const seen = new Set();
   for (const i of items) if (i.fix) { if (seen.has(i.fix.id)) { i.fixRef = i.fix.id; delete i.fix; } else seen.add(i.fix.id); }
@@ -694,28 +698,28 @@ export async function applyApproved(ctx, ids, { log = () => {}, testBreak = null
   let last = plan;
   for (const id of ids) {
     const it = last.items.find(i => i.fix?.id === id); // 前の修正で中身が変わっていても、最新の点検結果から直す
-    if (!it) { results.push({ id, status: 'resolved', note: 'すでに直っているか、見つかりませんでした' }); continue; }
+    if (!it) { results.push({ id, status: 'resolved', code: 'I-201', note: 'すでに直っているか、見つかりませんでした' }); continue; }
     const f = it.fix;
     const fixer = FIXERS[f.type];
-    if (!fixer) { results.push({ id, status: 'failed', label: f.label, note: 'この種類の修正にはまだ対応していません' }); continue; }
+    if (!fixer) { results.push({ id, status: 'failed', code: 'E-203', label: f.label, note: 'この種類の修正にはまだ対応していません' }); continue; }
     const files = touched(f).filter(Boolean);
     const snap = new Map(files.map(r => [r, ctx.exists(r) ? fs.readFileSync(ctx.abs(r)) : null]));
     const restore = () => { for (const [r, buf] of snap) buf === null ? fs.rmSync(ctx.abs(r), { force: true }) : fs.writeFileSync(ctx.abs(r), buf); };
     try {
       await fixer(ctx, f);
       if (testBreak === id) for (const r of files) if (r.endsWith('.html')) ctx.write(r, ctx.read(r).replace('</html>', '').replace('</body>', '')); // 自己テスト用：わざと壊す
-      for (const r of files) if (r.endsWith('.html') && ctx.exists(r)) { const errs = validateHtml(ctx.read(r)); if (errs.length) throw new Error(`${r}：${errs.join('・')}`); }
+      for (const r of files) if (r.endsWith('.html') && ctx.exists(r)) { const errs = validateHtml(ctx.read(r)); if (errs.length) throw Object.assign(new Error(`${r}：${errs.join('・')}`), { code: 'E-202' }); }
       const after = await audit(ctx);
       const still = after.items.some(i => i.fix?.id === id && i.level !== 'ok');
       const skip = f.type === 'remove-noindex' ? f.page : null;
       const now = failsOf(after, skip), prev = failsOf(last, skip);
-      if (now > prev) throw new Error(`直したあとに別の問題が${now - prev}件増えたため`);
+      if (now > prev) throw Object.assign(new Error(`直したあとに別の問題が${now - prev}件増えたため`), { code: 'E-201' });
       last = after;
       results.push({ id, status: 'done', label: f.label, page: f.page, note: still ? '修正しました（同じ種類の項目が少し残っています）' : '修正しました' });
       log(`✅ ${f.label}（${f.page}）`);
     } catch (e) {
       restore();
-      results.push({ id, status: 'failed', label: f.label, page: f.page, note: `元に戻しました：${e.message}` });
+      results.push({ id, status: 'failed', code: e.code || 'E-202', label: f.label, page: f.page, note: `元に戻しました：${e.message}` });
       log(`↩️ ${f.label}（${f.page}）を元に戻しました：${e.message}`);
     }
   }
@@ -778,7 +782,11 @@ export function writeReport(ctx, report, fixes = []) {
   report.fixes = fixes;
   const out = ctx.abs('seo-report');
   fs.mkdirSync(out, { recursive: true });
+  // コード一覧（中身は一般的な説明だけなので暗号化しない。ロック画面でも調べられるように）
+  const codesJson = JSON.stringify(forApp());
+  if ((fs.existsSync(path.join(out, 'codes.json')) ? fs.readFileSync(path.join(out, 'codes.json'), 'utf8') : '') !== codesJson) fs.writeFileSync(path.join(out, 'codes.json'), codesJson);
   const key = process.env.REPORT_KEY;
+  if (!key && process.env.GITHUB_ACTIONS) throw Object.assign(new Error('レポートの合言葉（REPORT_KEY）が登録されていないため、レポートを保存しませんでした'), { code: 'E-108' });
   const readHist = () => {
     try {
       if (key && fs.existsSync(path.join(out, 'history.enc.json'))) return decryptJson(JSON.parse(fs.readFileSync(path.join(out, 'history.enc.json'), 'utf8')), key);

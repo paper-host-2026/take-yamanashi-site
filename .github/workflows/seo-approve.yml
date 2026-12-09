@@ -78,9 +78,9 @@ jobs:
         env: { LKG: '${{ env.lkg }}' }
         run: |
           if [ "${{ job.status }}" != "success" ]; then
-            BODY="処理を最後まで実行できませんでした。サイトには変更していません。もう一度承認するか、少し時間をおいてください。"$'\n\n'"記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            BODY="【${{ env.code || 'E-106' }}】処理を最後まで実行できませんでした。サイトには変更していません。コードを点検アプリの「コードで調べる」に入れると対応方法が出ます。"$'\n\n'"記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           elif [ "${{ env.reverted }}" = "1" ]; then
-            BODY="修正のあと開けないページがあったため、自動で元に戻しました。サイトは前の状態です。"
+            BODY="【E-104】修正のあと開けないページがあったため、自動で元に戻しました。サイトは前の状態です。"
           else
             BODY="$(node tools/seo/ci/comment.mjs)"
           fi

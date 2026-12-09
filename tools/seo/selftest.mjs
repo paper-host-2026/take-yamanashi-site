@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { lookup, CODES } from './codes.mjs';
 import { createContext, autoFix, audit, applyApproved, rejectIds, markDone, validateHtml, encryptJson, decryptJson, TOOL_DIR, VERSION } from './lib.mjs';
 
 const fails = [];
@@ -23,6 +24,8 @@ try {
   const types = new Set(r1.items.filter(i => i.fix).map(i => i.fix.type));
   for (const t of ['set-title', 'set-description', 'set-lang', 'add-viewport', 'add-alt', 'add-og', 'fix-links', 'remove-noindex', 'compress-images', 'make-404', 'add-charset', 'add-twitter-card', 'https-resources', 'add-lazy', 'font-swap', 'make-privacy', 'add-gbp-link']) ok(types.has(t), `修正案「${t}」が出ていません`);
   ok(r1.approvable > 0, '承認できる修正案が0件です');
+  const noCode = r1.items.filter(i => !lookup(i.code));
+  ok(!noCode.length, `コードが付いていない点検結果：${noCode.map(i => i.msg).slice(0, 5).join('、')}`);
 
   // 巻き戻しの確認：わざと壊すと、元に戻ること
   const lang = r1.items.find(i => i.fix?.type === 'set-lang');
@@ -56,6 +59,9 @@ try {
   ok(ctx.exists('privacy.html') && ctx.exists('llms.txt'), 'privacy.html / llms.txt が作られていません');
   ok(ctx.read('index.html').includes('maps.app.goo.gl/example'), '口コミへのリンクが入っていません');
 
+  const noCode3 = r3.items.filter(i => !lookup(i.code));
+  ok(!noCode3.length, `コードが付いていない点検結果：${noCode3.map(i => i.msg).slice(0, 5).join('、')}`);
+  ok(res.every(x => !x.code || lookup(x.code)), '承認の結果に、一覧にないコードがあります');
   // 2回目の自動修正で何も変わらない（同じことを何度しても壊れない）
   ok(autoFix(ctx).length === 0, '自動修正を2回目に実行したとき、また変更が出ました');
 
@@ -66,6 +72,14 @@ try {
   ok(weekly.length > 0 && weekly.every(i => i.mid), '毎週の作業にIDがありません');
   const fakeOnce = ra.items.find(i => i.kind === 'once');
   if (fakeOnce) { markDone(ctx2, [fakeOnce.mid]); const rb2 = await audit(ctx2); ok(rb2.items.find(i => i.mid === fakeOnce.mid)?.level === 'done', '完了にした作業が隠れていません'); }
+
+  // コード一覧：重複がなく、ツール・GitHub の設定・点検アプリで使っているコードがすべて一覧にある
+  ok(new Set(CODES.map(c => c.code)).size === CODES.length, 'コードが重複しています');
+  const used = new Set();
+  for (const f of ['lib.mjs', 'apply.mjs', 'audit.mjs', 'ci/commit-push.sh', 'ci/ensure-tool.sh', 'ci/comment.mjs', '../../.github/workflows/seo.yml', '../../.github/workflows/seo-approve.yml', '../../seo-report/index.html'])
+    { const p = path.join(TOOL_DIR, f); if (fs.existsSync(p)) for (const m of fs.readFileSync(p, 'utf8').matchAll(/\b([ESTI]-\d{2,3})\b/g)) used.add(m[1]); }
+  const unknown = [...used].filter(c => !lookup(c) || lookup(c).code !== c);
+  ok(!unknown.length, `一覧にないコードが使われています：${unknown.join('、')}`);
 
   // 暗号化の往復
   const box = encryptJson({ a: 1, t: '日本語' }, 'テストの合言葉');

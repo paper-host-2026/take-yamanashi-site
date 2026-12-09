@@ -12,6 +12,8 @@ else if (r.mode === 'unreject') lines.push(`${c('unrejected')}件の見送りを
 else if (r.mode === 'done') lines.push(`${c('done-marked')}件を完了にしました。次回から表示されません。`);
 else if (r.mode === 'undone') lines.push(`${c('undone')}件の完了を取り消しました。`);
 else lines.push('処理する項目がありませんでした。');
+const codes = [...new Set(r.results.filter(x => x.code && x.code.startsWith('E-')).map(x => x.code))];
+if (codes.length) lines.push('', `コード：${codes.join('、')}（点検アプリの「コードで調べる」に入れると対応方法が出ます）`);
 if (r.total != null) lines.push('', `いまの点数：${r.total}点（くわしくは点検アプリで確認できます）`);
 if (process.env.LKG === '1') lines.push('', '⚠️ ツールに問題があったため、前回正常に動いた版で処理しました。');
 console.log(lines.join('\n'));

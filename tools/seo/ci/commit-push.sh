@@ -16,5 +16,6 @@ for i in 1 2 3; do
   git rebase -q -X theirs origin/main || { git rebase --abort; git reset -q --soft origin/main; git commit -q -m "$MSG"; }
   sleep $((i * 5))
 done
-echo "::error::3回試しても保存できませんでした"
+echo "::error::E-103 3回試しても保存できませんでした"
+echo "code=E-103" >> "$GITHUB_ENV"
 exit 1

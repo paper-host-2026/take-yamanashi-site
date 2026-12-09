@@ -6,11 +6,13 @@
 //   結果は tools/seo/.last-apply.json に書きます（GitHub に返事を書くため）
 import fs from 'node:fs';
 import path from 'node:path';
+import { failWith } from './ci/fail.mjs';
 import { createContext, applyApproved, rejectIds, unrejectIds, markDone, unmarkDone, autoFix, audit, writeReport, TOOL_DIR } from './lib.mjs';
 const argv = process.argv.slice(2);
 const arg = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const ids = s => [...new Set(String(s || '').match(/\b[0-9a-f]{10}\b/g) || [])].slice(0, 50);
-const ctx = createContext({ root: arg('--root') });
+let ctx;
+try { ctx = createContext({ root: arg('--root') }); } catch (e) { failWith(e); }
 let mode = argv.includes('--approve') ? 'approve' : argv.includes('--reject') ? 'reject' : argv.includes('--unreject') ? 'unreject' : null;
 let list = ids(arg('--approve') || arg('--reject') || arg('--unreject'));
 const text = arg('--from-text');
@@ -29,8 +31,7 @@ if (mode === 'reject') { rejectIds(ctx, list); results = list.map(id => ({ id, s
 if (mode === 'unreject') { unrejectIds(ctx, list); results = list.map(id => ({ id, status: 'unrejected', note: '見送りを取り消しました' })); }
 if (mode === 'done') { markDone(ctx, list); results = list.map(id => ({ id, status: 'done-marked', note: '完了にしました' })); }
 if (mode === 'undone') { unmarkDone(ctx, list); results = list.map(id => ({ id, status: 'undone', note: '完了を取り消しました' })); }
-const fixes = autoFix(ctx);
-const report = await audit(ctx);
-writeReport(ctx, report, fixes);
+let report;
+try { const fixes = autoFix(ctx); report = await audit(ctx); writeReport(ctx, report, fixes); } catch (e) { failWith(e); }
 fs.writeFileSync(path.join(TOOL_DIR, '.last-apply.json'), JSON.stringify({ mode, results, total: report.total }, null, 2));
 console.log(JSON.stringify({ mode, results, total: report.total }, null, 2));
