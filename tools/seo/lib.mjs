@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import * as cheerio from 'cheerio';
 import { imageSize } from 'image-size';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 export const TOOL_DIR = path.dirname(new URL(import.meta.url).pathname);
 
 // ================= 準備 =================
@@ -162,6 +162,12 @@ export function autoFix(ctx) {
     const next = robots.replace('Allow: /\n', `Allow: /\n${keep.map(k => k + '\n').join('')}`);
     if (next !== (ctx.exists('robots.txt') ? ctx.read('robots.txt') : '')) { ctx.write('robots.txt', next); fixes.push('robots.txt を整理'); }
   }
+  // AI検索向けの案内（llms.txt）
+  const L = [`# ${ctx.brand}`, '', `> ${ctx.cfg.org.description || ''}`, '', '## ページ', ''];
+  for (const rel of indexable) { const $ = cheerio.load(ctx.read(rel)); L.push(`- [${$('title').first().text().trim()}](${ctx.urlOf(rel)})：${($('meta[name=description]').attr('content') || '').trim()}`); }
+  if ((ctx.cfg.org.sameAs || []).length) L.push('', '## つながり', '', ...ctx.cfg.org.sameAs.map(u => `- ${u}`));
+  const llms = L.join('\n') + '\n';
+  if ((ctx.exists('llms.txt') ? ctx.read('llms.txt') : '') !== llms) { ctx.write('llms.txt', llms); fixes.push('llms.txt（AI検索向けの案内）を更新'); }
   return fixes;
 }
 
@@ -232,6 +238,7 @@ export async function audit(ctx, { online = false } = {}) {
   const sitemapUrls = new Set(ctx.exists('sitemap.xml') ? [...ctx.read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]) : []);
   const titles = {}, descs = {}, metrics = {};
   const heavyFiles = new Map();
+  const st = { h1s: {}, phones: new Map(), ext: new Map(), ogImages: new Map(), forms: [], linkedTo: new Set(), gbpLinked: false, about: false, area: localArea(ctx) };
 
   for (const rel of pages) {
     if (rel === cfg.searchConsoleFile) continue;
@@ -287,7 +294,8 @@ export async function audit(ctx, { online = false } = {}) {
     if (ogMissing.length) {
       const firstImg = $('img[src]').filter((_, e) => !/^data:/.test($(e).attr('src'))).first().attr('src');
       const imgUrl = cfg.org.image ? BASE + cfg.org.image : firstImg ? new URL(firstImg, url).href : '';
-      S('warn', `SNSで共有されたときの情報（${ogMissing.join('・')}）がありません`, '承認で、タイトル・説明文・画像から作ります', { type: 'add-og', page: rel, label: 'SNS共有の情報を追加', before: '（なし）', after: ogMissing.map(p => `${p}：${p === 'og:title' ? title : p === 'og:description' ? desc : imgUrl}`).join('\n'), params: { image: imgUrl } });
+      const canFix = ogMissing.filter(p => p !== 'og:image' || imgUrl);
+      S('warn', `SNSで共有されたときの情報（${ogMissing.join('・')}）がありません`, canFix.length ? '承認で、タイトル・説明文・画像から作ります' : '使える画像がないため、config.json の org.image に共有用の画像を指定します', canFix.length ? { type: 'add-og', page: rel, label: 'SNS共有の情報を追加', before: '（なし）', after: canFix.map(p => `${p}：${p === 'og:title' ? title : p === 'og:description' ? desc : imgUrl}`).join('\n'), params: { image: imgUrl } } : null);
     } else S('ok', 'SNSで共有されたときの情報（OGP）がそろっています');
     // 画像
     const imgs = $('img');
@@ -330,6 +338,7 @@ export async function audit(ctx, { online = false } = {}) {
       if ($('.qa details').length && !types.includes('FAQPage')) S('warn', 'よくある質問の構造化データがありません', '次の自動修正で追加されます');
     }
     indexable.has(rel) && sitemapUrls.has(url) ? T('ok', 'サイトマップに載っています') : T('warn', 'サイトマップに載っていません', '次の自動修正で直ります');
+    extraPage({ ctx, rel, $, html, pc, title, desc, h1, add, st });
     if (pc.sample) add('MEO', 'manual', rel, '見本ページのため、店舗情報の構造化データは入れていません', '実際のお店は config.json の shops に住所・電話・営業時間を入れると自動で入ります');
   }
   // サイト全体
@@ -356,7 +365,8 @@ export async function audit(ctx, { online = false } = {}) {
     add('MEO', miss.length ? 'fail' : 'ok', s.name || '（お店）', miss.length ? `店舗情報が足りません：${miss.join('、')}` : '名前・住所・電話・営業時間がそろっています（NAP）', 'Googleビジネスプロフィールと一字一句同じ表記にします');
   }
   for (const m of cfg.manualTasks || ['Googleビジネスプロフィールで、写真を追加（月4枚が目安）', '口コミに3日以内に返信（お礼＋ひとこと）', 'プロフィールのカテゴリ・営業時間・サービス内容が最新か確認', 'このレポートの「今週の投稿文」を1件投稿']) add('MEO', 'manual', '今週やること', m, 'Googleの規約上、口コミへの返信や投稿は本人が行うのが安全です', null, 'weekly');
-  if (online) await auditOnline(ctx, [...indexable], add, metrics);
+  extraSite({ ctx, add, st, indexable });
+  if (online) { await auditOnline(ctx, [...indexable], add, metrics); await extraOnline({ ctx, add, st }); }
 
   // 同じ修正案は1つにまとめて表示（同じIDの2件目以降は fix を外す）
   const seen = new Set();
@@ -386,6 +396,12 @@ export async function audit(ctx, { online = false } = {}) {
 }
 
 function checkLink(ctx, rel, h, ids) {
+  if (h.startsWith('/') && !h.startsWith('//')) { // /take-yamanashi-site/web/ のようなサイト内の絶対パス
+    const bp = new URL(ctx.BASE).pathname;
+    if (!h.startsWith(bp)) return true;
+    const [p, frag] = h.slice(bp.length).split('#');
+    h = (path.relative(path.dirname(rel), p || '.').split(path.sep).join('/') || '.') + (p.endsWith('/') || !p ? '/' : '') + (frag ? '#' + frag : '');
+  }
   if (h.startsWith('#')) return h.length === 1 || ids.has(h.slice(1)) ? true : '#';
   const [p0, frag] = h.split('#');
   const dir = path.dirname(rel);
@@ -442,8 +458,170 @@ export async function fetchRetry(url, opts = {}, tries = 3) {
   throw last;
 }
 
+// ================= 追加の点検（v1.2） =================
+function localArea(ctx) {
+  const c = ctx.cfg;
+  return c.localArea || String(c.org.address?.addressRegion || c.org.areaServed || '').replace(/[県府都]$/, '');
+}
+const bodyText = $ => { const $$ = cheerio.load($.html()); $$('script,style,noscript,template,svg').remove(); return $$('body').text().replace(/\s+/g, ' ').trim(); };
+const gbpRe = /google\.(com|co\.jp)\/maps|g\.page|maps\.app\.goo\.gl|share\.google|kgmid=/;
+const hidden = ($, e) => $(e).closest('[aria-hidden="true"],[hidden],.hp,.honeypot').length > 0 || $(e).attr('tabindex') === '-1';
+const localFile = (ctx, rel, src) => { if (!src || /^(https?:|data:|\/\/|mailto:|tel:|#)/.test(src) || src.includes('${')) return null; const f = path.normalize(path.join(path.dirname(rel), src.split(/[?#]/)[0])).split(path.sep).join('/'); return ctx.exists(f) && fs.statSync(ctx.abs(f)).isFile() ? f : null; };
+
+function extraPage({ ctx, rel, $, html, pc, title, desc, h1, add, st }) {
+  const S = (l, m, h, f, k) => add('SEO', l, rel, m, h, f, k), T = (l, m, h, f, k) => add('技術', l, rel, m, h, f, k), P = (l, m, h, f, k) => add('速さ', l, rel, m, h, f, k), M = (l, m, h, f, k) => add('MEO', l, rel, m, h, f, k);
+  const text = bodyText($);
+  // --- 基本 ---
+  $('meta[charset]').length || /<meta[^>]+http-equiv="content-type"/i.test(html) ? T('ok', '文字コード（UTF-8）の指定があります')
+    : T('fail', '文字コードの指定がありません（文字化けの原因）', '承認で <meta charset="utf-8"> を入れます', { type: 'add-charset', page: rel, label: '文字コードの指定を入れる', before: '（なし）', after: '<meta charset="utf-8">' });
+  const rob = $('meta[name=robots]').attr('content') || '';
+  /nofollow/i.test(rob) ? S('warn', 'リンクをたどらない設定（nofollow）になっています', 'ページ内のリンクが評価されません。意図していなければ meta robots から nofollow を外します') : null;
+  // --- SNS 共有 ---
+  const og = $('meta[property="og:image"]').attr('content');
+  if (og) {
+    st.ogImages.set(og, rel);
+    if (!/^https?:\/\//.test(og)) S('warn', 'SNS共有の画像（og:image）が https から始まる完全なURLになっていません', 'Facebook・LINE などで画像が出ないことがあります');
+    else if (og.startsWith(ctx.BASE)) { const f = og.slice(ctx.BASE.length).split('?')[0]; ctx.exists(f) ? S('ok', 'SNS共有の画像のファイルがあります') : S('fail', `SNS共有の画像が見つかりません：${f}`, '画像を置くか、config.json の org.image を直します'); }
+  }
+  $('meta[name="twitter:card"]').length ? S('ok', 'X（旧Twitter）で共有されたときの表示設定があります')
+    : S('warn', 'X（旧Twitter）で共有されたときの表示設定がありません', '承認で、画像つきの大きな表示にします', { type: 'add-twitter-card', page: rel, label: 'X（旧Twitter）の表示設定を入れる', before: '（なし）', after: `twitter:card = ${og ? 'summary_large_image' : 'summary'}`, params: { card: og ? 'summary_large_image' : 'summary' } });
+  // --- 見出し・中身 ---
+  if (h1.length) { const t = h1.first().text().replace(/\s+/g, ' ').trim(); (st.h1s[t] = st.h1s[t] || []).push(rel); }
+  let prev = 0, jump = null;
+  $('h1,h2,h3,h4,h5,h6').each((_, e) => { const n = Number(e.tagName[1]); if (prev && n > prev + 1 && !jump) jump = `h${prev} の次が h${n}（「${$(e).text().trim().slice(0, 20)}」）`; prev = n; });
+  jump ? S('warn', `見出しの順番が飛んでいます：${jump}`, '見た目に関わるため手で直します（h2 の下は h3、と順に）') : S('ok', '見出しの順番が整っています');
+  const n = jlen(text);
+  if (!pc.sample) n < 400 ? S('warn', `本文が少なめ（約${n}文字）`, 'お客さんが知りたいこと（料金・流れ・事例・よくある質問）を足すと、検索で評価されやすくなります') : S('ok', `本文の量は十分（約${n}文字）`);
+  if (pc.keywords?.length && !pc.sample) {
+    const miss = pc.keywords.filter(k => !text.includes(k));
+    miss.length ? S('warn', `狙う言葉が本文に出てきません：${miss.join('、')}`, '本文の中で自然に使います（手で直します）') : S('ok', '狙う言葉がすべて本文に出てきます');
+  }
+  const vague = $('a[href]').filter((_, e) => /^(こちら|ここ|これ|詳しくはこちら|くわしくはこちら|もっと見る|click here|here|more|read more)$/i.test($(e).text().trim())).length;
+  vague ? S('warn', `「こちら」など中身の分からないリンクの文字が${vague}か所`, '「料金を見る」のように行き先が分かる言葉にすると、検索にも読み上げにも伝わります') : S('ok', 'リンクの文字から行き先が分かります');
+  if (st.area && !pc.sample && !/privacy|policy/i.test(rel)) (title + desc).includes(st.area) ? M('ok', `地域名「${st.area}」がタイトルか説明文に入っています`) : M('warn', `地域名「${st.area}」がタイトルにも説明文にも入っていません`, '「山梨の〜」のように地域名を入れると、地元の検索で見つかりやすくなります');
+  if (/運営者|代表|プロフィール|会社概要|私について|わたしについて|about/i.test(text) || $('#about,[id*=about],[id*=profile]').length) st.about = true;
+  // --- 電話・地図 ---
+  if (!pc.sample) {
+    const tels = [...new Set((text.match(/0\d{1,4}[-‐ー−(（]\d{1,4}[-‐ー−)）]\d{3,4}/g) || []).map(t => t.replace(/\D/g, '')))];
+    for (const t of tels) st.phones.set(t, [...(st.phones.get(t) || []), rel]);
+    if (tels.length) $('a[href^="tel:"]').length ? M('ok', '電話番号がタップで発信できます') : M('warn', '電話番号がタップで発信できません', '番号を <a href="tel:…"> で囲むと、スマホでそのまま電話できます（手で直します）');
+    if ($('a[href]').filter((_, e) => gbpRe.test($(e).attr('href'))).length) st.gbpLinked = true;
+  }
+  // --- 見やすさ・使いやすさ ---
+  const ids = {}; $('[id]').each((_, e) => { const i = $(e).attr('id'); ids[i] = (ids[i] || 0) + 1; });
+  const dupIds = Object.keys(ids).filter(i => ids[i] > 1);
+  dupIds.length ? T('warn', `同じ id が2回以上使われています：${dupIds.slice(0, 5).join('、')}`, 'ページ内リンクや入力欄が正しく動かない原因になります（手で直します）') : T('ok', 'id の重複はありません');
+  const empty = $('a[href],button').filter((_, e) => !hidden($, e) && !$(e).text().trim() && !$(e).attr('aria-label') && !$(e).attr('title') && !$(e).find('img[alt]:not([alt=""]),[aria-label]').length).length;
+  empty ? T('warn', `名前のないリンク・ボタンが${empty}個`, 'アイコンだけのボタンには aria-label で名前を付けます（手で直します）') : T('ok', 'リンク・ボタンにすべて名前があります');
+  const noLabel = $('input,select,textarea').filter((_, e) => {
+    const t = ($(e).attr('type') || '').toLowerCase();
+    if (['hidden', 'submit', 'button', 'reset', 'image'].includes(t) || hidden($, e)) return false;
+    const id = $(e).attr('id');
+    return !$(e).attr('aria-label') && !$(e).attr('aria-labelledby') && !$(e).closest('label').length && !(id && $(`label[for="${id}"]`).length);
+  }).length;
+  if ($('input,select,textarea').length) noLabel ? T('warn', `名前（ラベル）のない入力欄が${noLabel}個`, '何を書く欄かが読み上げで伝わりません（手で直します）') : T('ok', '入力欄にすべてラベルがあります');
+  const ifr = $('iframe').filter((_, e) => !$(e).attr('title')).length;
+  if (ifr) T('warn', `タイトルのない埋め込み（iframe）が${ifr}個`, '地図などの埋め込みに title="地図" のように付けます');
+  // --- 安全 ---
+  const insecure = [...new Set($('[src^="http:"],link[rel=stylesheet][href^="http:"],source[srcset^="http:"]').map((_, e) => $(e).attr('src') || $(e).attr('href') || $(e).attr('srcset')).get())];
+  insecure.length ? T('fail', `安全でない（http）読み込みが${insecure.length}件`, '承認で https に切り替えます（ブラウザが読み込みを止めることがあります）', { type: 'https-resources', page: rel, label: '読み込みを https にする', before: insecure.join('\n'), after: insecure.map(u => u.replace(/^http:/, 'https:')).join('\n'), params: { list: insecure } })
+    : T('ok', 'すべて安全な https で読み込んでいます');
+  if ($('form').length) st.forms.push(rel);
+  // --- 速さ ---
+  const imgs = $('img').toArray();
+  const lazy = [...new Set(imgs.slice(2).filter(e => !$(e).attr('loading') && $(e).attr('src') && !/^data:/.test($(e).attr('src'))).map(e => $(e).attr('src')))].filter(s => !imgs.slice(0, 2).some(e => $(e).attr('src') === s));
+  lazy.length ? P('warn', `後から読み込めばよい画像が${lazy.length}枚、最初にまとめて読み込まれています`, '承認で、画面に近づいたときに読み込むようにします（最初の2枚はそのまま）', { type: 'add-lazy', page: rel, label: '画像をあとから読み込む', before: lazy.slice(0, 8).join('\n') + (lazy.length > 8 ? '\n…' : ''), after: 'loading="lazy" を付ける', params: { list: lazy } })
+    : imgs.length > 2 && P('ok', '下のほうの画像はあとから読み込まれます');
+  const block = $('head script[src]').filter((_, e) => !$(e).attr('defer') && !$(e).attr('async') && $(e).attr('type') !== 'module').length;
+  block ? P('warn', `表示を止める読み込み（head の script）が${block}個`, 'defer を付けると表示が速くなります。順番に依存することがあるので手で確認します') : P('ok', '表示を止める script はありません');
+  const fonts = $('link[href*="fonts.googleapis.com/css"]').filter((_, e) => !/display=/.test($(e).attr('href'))).map((_, e) => $(e).attr('href')).get();
+  if (fonts.length) P('warn', 'Webフォントの読み込み中に文字が消えます', '承認で display=swap を付け、先に文字を出します', { type: 'font-swap', page: rel, label: 'フォント読み込み中も文字を出す', before: fonts.join('\n'), after: fonts.map(u => u + '&display=swap').join('\n'), params: { list: fonts } });
+  let bytes = Buffer.byteLength(html);
+  const files = new Set();
+  $('link[rel=stylesheet][href],script[src],img[src]').each((_, e) => { if ($(e).attr('loading') === 'lazy') return; const f = localFile(ctx, rel, $(e).attr('href') || $(e).attr('src')); if (f) files.add(f); });
+  for (const f of files) bytes += fs.statSync(ctx.abs(f)).size;
+  const kb = Math.round(bytes / 1024);
+  kb > 1536 ? P('warn', `開いた直後に読み込む量 約${kb}KB（目安は1.5MB以内）`, '最初の画面の画像を軽くする・枚数を減らすのが一番効きます') : P('ok', `開いた直後に読み込む量 約${kb}KB`);
+  // 外部リンク（ネット確認用に集める）
+  $('a[href^="http"]').each((_, e) => { const u = $(e).attr('href'); if (!u.startsWith(ctx.BASE) && !u.includes('${')) st.ext.set(u, rel); });
+}
+
+function extraSite({ ctx, add, st, indexable }) {
+  const { cfg } = ctx;
+  const site = (cat, l, m, h, f, k) => add(cat, l, 'サイト全体', m, h, f, k);
+  for (const [t, ps] of Object.entries(st.h1s)) if (ps.length > 1) site('SEO', 'warn', `同じ h1「${t.slice(0, 30)}」が${ps.length}ページにあります：${ps.join('、')}`, 'ページごとに主題が分かる h1 にします（手で直します）');
+  // 孤立ページ（どこからもリンクされていない）
+  const linked = new Set();
+  for (const rel of ctx.pages()) {
+    const $ = cheerio.load(ctx.read(rel));
+    $('a[href]').each((_, e) => { const h = $(e).attr('href'); if (/^(https?:|mailto:|tel:|#|javascript:)/.test(h) && !h.startsWith(ctx.BASE)) return; const bp = new URL(ctx.BASE).pathname; let p = h.startsWith(ctx.BASE) ? h.slice(ctx.BASE.length) : h.startsWith(bp) ? h.slice(bp.length).split(/[?#]/)[0] : path.normalize(path.join(path.dirname(rel), h.split(/[?#]/)[0])).split(path.sep).join('/'); if (p === '.' || p === '') p = 'index.html'; if (p.endsWith('/')) p += 'index.html'; if (ctx.exists(p) && fs.statSync(ctx.abs(p)).isDirectory()) p = p + '/index.html'; if (p !== rel) linked.add(p); });
+  }
+  const orphans = [...indexable].filter(r => r !== 'index.html' && !linked.has(r));
+  orphans.length ? site('SEO', 'warn', `どのページからもリンクされていないページ：${orphans.join('、')}`, 'メニューやトップからリンクすると、検索にも見つけてもらいやすくなります') : site('SEO', 'ok', 'すべてのページがほかのページからリンクされています');
+  // 運営者情報・プライバシー
+  st.about ? site('SEO', 'ok', '運営者・プロフィールの情報があります（信頼性）') : site('SEO', 'warn', '運営者・プロフィールの情報が見つかりません', 'だれが運営しているかを書くと、検索でも人にも信頼されやすくなります');
+  if (st.forms.length) {
+    const has = ctx.pages().some(r => /privacy|policy/i.test(r)) || st.forms.every(r => /個人情報|プライバシー|privacy/i.test(cheerio.load(ctx.read(r))('form').parent().text()));
+    has ? site('技術', 'ok', 'フォームのそばに個人情報の取り扱いが書かれています')
+      : site('技術', 'warn', `フォームがあるのに、個人情報の取り扱い（プライバシーポリシー）がありません：${st.forms.join('、')}`, '承認で、ひな形のページを作り、フォームの下にリンクを付けます（内容は一度目を通してください）', { type: 'make-privacy', page: 'サイト全体', key: 'privacy', label: 'プライバシーポリシーを作る', before: '（なし）', after: 'privacy.html を作成し、フォームの下にリンク', params: { pages: st.forms } });
+  }
+  // AI検索向けの案内
+  ctx.exists('llms.txt') ? site('SEO', 'ok', 'AI検索向けの案内（llms.txt）があります') : site('SEO', 'warn', 'AI検索向けの案内（llms.txt）がありません', '次の自動修正で作られます');
+  // MEO：電話番号のゆれ・ビジネスプロフィールへのリンク・会社情報
+  if (st.phones.size > 1) site('MEO', 'warn', `サイト内に電話番号が${st.phones.size}種類あります：${[...st.phones.keys()].join('、')}`, 'Googleビジネスプロフィールと同じ1つの番号にそろえます（NAPの統一）');
+  else if (st.phones.size === 1) site('MEO', 'ok', '電話番号の表記がサイト内でそろっています');
+  const gbpUrl = (cfg.org.sameAs || []).find(u => gbpRe.test(u));
+  if (gbpUrl) st.gbpLinked ? site('MEO', 'ok', 'サイトから Googleビジネスプロフィール（口コミ）へリンクしています')
+    : site('MEO', 'warn', 'サイトから Googleビジネスプロフィール（口コミ）へのリンクがありません', '承認で、トップのフッターに「Googleで口コミ・地図を見る」リンクを付けます', ctx.exists('index.html') && /<\/footer>/.test(ctx.read('index.html')) ? { type: 'add-gbp-link', page: 'index.html', label: 'Googleの口コミへのリンクを付ける', before: '（なし）', after: `フッターに「Googleで口コミ・地図を見る」→ ${gbpUrl}`, params: { url: gbpUrl } } : null);
+  const o = cfg.org, miss = [!o.image && !o.logo && 'ロゴ・画像', !o.telephone && '電話番号', !o.email && 'メール', !o.description && '紹介文', !o.areaServed && '対応地域'].filter(Boolean);
+  miss.length ? add('MEO', 'manual', '会社情報', `検索向けの会社情報に入っていない項目：${miss.join('、')}`, '出してよい項目だけ config.json の org に足すと、検索結果に載りやすくなります（出さないと決めたら「完了にする」）', null, 'once')
+    : add('MEO', 'ok', '会社情報', '検索向けの会社情報がそろっています');
+  // 更新の新しさ
+  const old = [];
+  for (const rel of indexable) { if (ctx.pageCfg(rel).sample) continue; try { const t = Number(execFileSync('git', ['log', '-1', '--format=%ct', '--', rel], { cwd: ctx.root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()); if (t && Date.now() / 1000 - t > 180 * 86400) old.push(rel); } catch {} }
+  if (old.length) site('SEO', 'manual', `半年以上更新していないページ：${old.join('、')}`, 'お知らせ・事例・料金を見直すと、検索でも「動いているお店」と伝わります', null, 'info');
+  if (/\.github\.io\//.test(ctx.BASE)) site('技術', 'manual', '独自ドメイン（例：take-yamanashi.jp）にすると、検索での信頼・robots.txt・AI向け案内がフルに効きます', '年1,500円前後。GitHub Pages はそのまま使えます。やらないと決めたら「完了にする」', null, 'once');
+}
+
+async function extraOnline({ ctx, add, st }) {
+  const head = async u => { try { let r = await fetch(u, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(15000) }); if ([403, 405, 501].includes(r.status)) r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(15000) }); return r; } catch { return null; } };
+  const broken = [];
+  for (const [u, rel] of [...st.ext].slice(0, 60)) { const r = await head(u); if (r && [404, 410].includes(r.status)) broken.push(`${u}（${rel}）`); }
+  broken.length ? add('技術', 'warn', 'サイト全体', `外のサイトへのリンク切れ ${broken.length}件：${broken.slice(0, 5).join('、')}`, 'リンク先が消えています。新しいURLに差し替えるか、リンクを外します（手で直します）')
+    : st.ext.size && add('技術', 'ok', 'サイト全体', `外のサイトへのリンク ${Math.min(st.ext.size, 60)}件を確認しました（リンク切れなし）`);
+  for (const [u, rel] of st.ogImages) {
+    if (!/^https?:/.test(u)) continue;
+    const r = await head(u);
+    if (r && (!r.ok || !/^image\//.test(r.headers.get('content-type') || ''))) add('SEO', 'warn', rel, `SNS共有の画像が公開中のサイトで開けません（${r.status}）`, 'og:image のURLを確認します');
+  }
+}
+
 // ================= 承認された修正を適用 =================
 const FIXERS = {
+  'add-charset': (ctx, f) => editHtml(ctx, f.page, h => h.replace(/<head(\s[^>]*)?>/i, m => `${m}\n<meta charset="utf-8">`)),
+  'add-twitter-card': (ctx, f) => editHtml(ctx, f.page, h => h.replace('</head>', () => `<meta name="twitter:card" content="${f.params?.card === 'summary' ? 'summary' : 'summary_large_image'}">\n</head>`)),
+  'https-resources': (ctx, f) => editHtml(ctx, f.page, h => { for (const u of f.params.list) h = h.split(`"${u}"`).join(`"${u.replace(/^http:/, 'https:')}"`); return h; }),
+  'add-lazy': (ctx, f) => editHtml(ctx, f.page, h => {
+    let i = 0;
+    return h.replace(/<img\b[^>]*>/g, tag => { i++; if (i <= 2 || /\sloading=/.test(tag)) return tag; const src = (tag.match(/\ssrc="([^"]+)"/) || [])[1]; return f.params.list.includes(src) ? tag.replace(/<img\b/, '<img loading="lazy"') : tag; });
+  }),
+  'font-swap': (ctx, f) => editHtml(ctx, f.page, h => { for (const u of f.params.list) h = h.split(`"${u}"`).join(`"${u}&display=swap"`); return h; }),
+  'add-gbp-link': (ctx, f) => editHtml(ctx, 'index.html', h => {
+    const link = `<p class="seo-gbp" style="margin:8px 0 0;font-size:13px"><a href="${escAttr(f.params.url)}" target="_blank" rel="noopener">Googleで口コミ・地図を見る</a></p>`;
+    // 中の枠（.wrap など）の中に入れて、余白をそろえる
+    return /<\/div>\s*<\/footer>(?![\s\S]*<\/footer>)/.test(h) ? h.replace(/(\s*)<\/div>(\s*)<\/footer>(?![\s\S]*<\/footer>)/, (_, a, b) => `${a}  ${link}${a}</div>${b}</footer>`) : h.replace(/<\/footer>(?![\s\S]*<\/footer>)/, () => `${link}\n</footer>`);
+  }),
+  'make-privacy': async (ctx, f) => {
+    const o = ctx.cfg.org, url = ctx.BASE + 'privacy.html', top = new URL(ctx.BASE).pathname;
+    const day = new Date().toISOString().slice(0, 10).replace(/-/g, '/');
+    ctx.write('privacy.html', `<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>個人情報の取り扱い｜${escAttr(ctx.brand)}</title>\n<meta name="description" content="${escAttr(o.name)}がお問い合わせフォームなどでお預かりする個人情報の取り扱いについてのご案内です。利用目的、第三者への提供、外部サービスの利用、開示や削除のご依頼について説明します。">\n<link rel="canonical" href="${url}">\n<meta property="og:title" content="個人情報の取り扱い｜${escAttr(ctx.brand)}">\n<meta property="og:description" content="お問い合わせでお預かりする個人情報の取り扱いについて。">\n<meta property="og:type" content="website">\n<meta property="og:url" content="${url}">\n${o.image ? `<meta property="og:image" content="${ctx.BASE + o.image}">\n` : ''}<meta name="twitter:card" content="summary">\n<style>body{margin:0;font-family:system-ui,sans-serif;line-height:1.8;color:#222;background:#fafaf7}main{max-width:760px;margin:0 auto;padding:40px 20px 80px}h1{font-size:1.6rem}h2{font-size:1.1rem;margin-top:2em}a{color:#3157ef}</style>\n</head>\n<body>\n<main>\n<h1>個人情報の取り扱い</h1>\n<p>${escAttr(o.name)}（以下「当方」）は、お問い合わせなどでお預かりする個人情報を、次のとおり大切に取り扱います。</p>\n<h2>1. お預かりする情報</h2>\n<p>お名前、お店の名前、メールアドレスや電話番号などの連絡先、ご相談の内容、ご希望の日時など、フォームに入力いただいた内容です。</p>\n<h2>2. 使う目的</h2>\n<p>ご相談への返信、面談の日程調整と準備、ご提案・お見積もりの作成のためだけに使います。</p>\n<h2>3. ほかの人に渡すこと</h2>\n<p>ご本人の同意がある場合と、法令にもとづく場合をのぞき、第三者に渡すことはありません。</p>\n<h2>4. 外部サービスの利用</h2>\n<p>フォームの受付・保存やご相談内容の整理に、クラウドサービスやAIのサービスを使うことがあります。その場合も、上の目的の範囲でのみ利用し、適切に管理します。</p>\n<h2>5. 確認・訂正・削除のご依頼</h2>\n<p>ご自身の情報の確認・訂正・削除をご希望のときは、<a href="${top}">トップページ</a>のお問い合わせからご連絡ください。ご本人であることを確認のうえ、すみやかに対応します。</p>\n<h2>6. この内容の変更</h2>\n<p>必要に応じて内容を見直し、このページでお知らせします。</p>\n<p style="margin-top:2em">${day} 制定<br>${escAttr(o.name)}</p>\n<p><a href="${top}">トップへ戻る</a></p>\n</main>\n</body>\n</html>\n`);
+    for (const rel of f.params.pages || []) {
+      if (!ctx.exists(rel)) continue;
+      const up = '../'.repeat(rel.split('/').length - 1);
+      editHtml(ctx, rel, h => h.includes('privacy.html') ? h : h.replace(/<\/form>/g, () => `</form>\n<p class="seo-privacy" style="font-size:12.5px;margin:8px 0 0"><a href="${up}privacy.html">個人情報の取り扱い</a></p>`));
+    }
+    return ['privacy.html'];
+  },
   'set-title': (ctx, f) => editHtml(ctx, f.page, h => h.match(/<title>[\s\S]*?<\/title>/) ? h.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escAttr(f.after)}</title>`) : h.replace('</head>', () => `<title>${escAttr(f.after)}</title>\n</head>`))
     .then(() => editHtml(ctx, f.page, h => h.replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + escAttr(f.after)))),
   'set-description': (ctx, f) => editHtml(ctx, f.page, h => {
@@ -504,7 +682,7 @@ async function editHtml(ctx, rel, fn) {
   if (after !== before) ctx.write(rel, after);
   return [rel];
 }
-const touched = f => ['make-404'].includes(f.type) ? ['404.html'] : f.type === 'make-favicon' ? ['favicon.svg'] : f.type === 'compress-images' ? (f.params?.files || []) : [f.page];
+const touched = f => f.type === 'make-privacy' ? ['privacy.html', ...(f.params?.pages || [])] : f.type === 'add-gbp-link' ? ['index.html'] : ['make-404'].includes(f.type) ? ['404.html'] : f.type === 'make-favicon' ? ['favicon.svg'] : f.type === 'compress-images' ? (f.params?.files || []) : [f.page];
 
 // 1件ずつ：控えを取る → 直す → 検証 → だめなら元に戻す
 export async function applyApproved(ctx, ids, { log = () => {}, testBreak = null } = {}) {
@@ -515,7 +693,7 @@ export async function applyApproved(ctx, ids, { log = () => {}, testBreak = null
   const failsOf = (r, skipPage = null) => r.items.filter(i => i.level === 'fail' && i.page !== skipPage).length;
   let last = plan;
   for (const id of ids) {
-    const it = byId.get(id);
+    const it = last.items.find(i => i.fix?.id === id); // 前の修正で中身が変わっていても、最新の点検結果から直す
     if (!it) { results.push({ id, status: 'resolved', note: 'すでに直っているか、見つかりませんでした' }); continue; }
     const f = it.fix;
     const fixer = FIXERS[f.type];

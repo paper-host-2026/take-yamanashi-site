@@ -83,7 +83,7 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
 </style>
 </head>
 <body>
-<header><b>Take</b><span>SEO・MEO 点検</span><span class="sp"></span><small id="at"></small><button class="btn sm" id="setBtn" hidden>設定</button><button class="btn sm" id="lockBtn" hidden>ロック</button></header>
+<header><b>Take</b><span>SEO・MEO 点検</span><span class="sp"></span><small id="at"></small><button class="btn sm pri" id="runBtn" hidden>今すぐ点検</button><button class="btn sm" id="setBtn" hidden>設定</button><button class="btn sm" id="lockBtn" hidden>ロック</button></header>
 
 <main>
   <section class="lock" id="lock">
@@ -161,10 +161,11 @@ async function load(pass) {
 const pend = () => { try { return JSON.parse(store.get('pending') || '[]'); } catch { return []; } };
 const setPend = p => store.set('pending', JSON.stringify(p));
 async function send(kind, ids) {
-  if (!ids.length) return;
+  const run = kind === 'SEO点検';
+  if (!ids.length && !run) return;
   if (!R.repo) return status('リポジトリ名が分かりません（config.json の repo を設定してください）', 6000);
-  const title = `[${kind}] ${ids.length}件`;
-  const body = `ids: ${ids.join(',')}\n\n（点検アプリから送信）`;
+  const title = run ? '[SEO点検] 今すぐ点検' : `[${kind}] ${ids.length}件`;
+  const body = run ? '（点検アプリの「今すぐ点検」から送信）' : `ids: ${ids.join(',')}\n\n（点検アプリから送信）`;
   const tok = store.get('ghtoken');
   if (tok) {
     try {
@@ -172,14 +173,14 @@ async function send(kind, ids) {
       if (!r.ok) throw new Error(r.status === 401 ? '鍵が無効です（設定から入れ直してください）' : (r.status === 403 || r.status === 404) ? '鍵に Issues の書き込み権限がありません' : `GitHub に送れませんでした（${r.status}）`);
       const j = await r.json();
       setPend([...pend(), { kind, ids, issue: j.number, at: Date.now() }]);
-      status('送信しました。GitHub が処理しています（1〜3分）', 5000);
-      render(); poll();
+      status(run ? '点検を始めました。3〜6分で結果が新しくなります（この画面は開いたままで大丈夫です）' : '送信しました。GitHub が処理しています（1〜3分）', 7000);
+      render(); poll(); if (run) watchRun();
     } catch (e) { status(e.message, 7000); }
   } else {
     window.open(`https://github.com/${R.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
     setPend([...pend(), { kind, ids, issue: null, at: Date.now() }]);
-    status('GitHub の画面で「Submit new issue」を押すと処理が始まります', 8000);
-    render();
+    status(run ? 'GitHub の画面で「Submit new issue」を押すと点検が始まります（3〜6分）' : 'GitHub の画面で「Submit new issue」を押すと処理が始まります', 8000);
+    render(); if (run) watchRun();
   }
 }
 async function poll() {
@@ -200,17 +201,30 @@ async function poll() {
   setPend(p.filter(x => !x.done));
   if (pend().some(x => x.issue)) setTimeout(poll, 15000);
 }
+// 「今すぐ点検」：レポートの日時が新しくなるまで30秒ごとに読み直す（最大15分）
+function runPending() { return pend().find(x => x.kind === 'SEO点検' && Date.now() - x.at < 15 * 60000); }
+async function watchRun() {
+  clearTimeout(watchRun.t);
+  const x = runPending(); if (!x) { setPend(pend().filter(p => p.kind !== 'SEO点検')); render(); return; }
+  try {
+    await load(store.get('pass') || sessionStorage.getItem('seo:pass') || '');
+    if (new Date(R.at).getTime() > x.at) { setPend(pend().filter(p => p !== x && !(p.kind === 'SEO点検'))); status(`点検が終わりました：${R.total}点`, 6000); render(); return; }
+  } catch {}
+  render();
+  watchRun.t = setTimeout(watchRun, 30000);
+}
 async function reload() {
   try {
     await load(store.get('pass') || sessionStorage.getItem('seo:pass') || '');
-    setPend(pend().filter(x => x.kind === 'SEO完了' ? x.ids.some(id => R.items.some(i => i.mid === id && i.level !== 'done')) : x.kind === 'SEO完了取消' ? x.ids.some(id => R.items.some(i => i.mid === id && i.level === 'done')) : x.ids.some(id => R.items.some(i => i.fix?.id === id && !['ok', 'skipped'].includes(i.level)))));
+    setPend(pend().filter(x => x.kind === 'SEO点検' ? new Date(R.at).getTime() < x.at : x.kind === 'SEO完了' ? x.ids.some(id => R.items.some(i => i.mid === id && i.level !== 'done')) : x.kind === 'SEO完了取消' ? x.ids.some(id => R.items.some(i => i.mid === id && i.level === 'done')) : x.ids.some(id => R.items.some(i => i.fix?.id === id && !['ok', 'skipped'].includes(i.level)))));
     render();
   } catch {}
 }
 
 // 画面
 function render() {
-  $('#lock').hidden = true; $('#app').hidden = false; $('#setBtn').hidden = false; $('#lockBtn').hidden = false;
+  $('#lock').hidden = true; $('#app').hidden = false; $('#setBtn').hidden = false; $('#runBtn').hidden = false;
+  { const rp = runPending(); $('#runBtn').disabled = !!rp; $('#runBtn').textContent = rp ? '点検中…' : '今すぐ点検'; } $('#lockBtn').hidden = false;
   $('#at').textContent = '最終点検 ' + new Date(R.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   $('#total').textContent = R.total;
   $('#cats').innerHTML = Object.entries(R.score).map(([k, v]) => `<div class="cat"><small>${esc(k)}</small><b>${v ?? '-'}</b><div class="bar"><i style="width:${Number(v) || 0}%"></i></div></div>`).join('');
@@ -292,12 +306,13 @@ $('#lockBtn').onclick = () => { store.set('pass', null); sessionStorage.removeIt
 $('#setBtn').onclick = () => { $('#ghToken').value = ''; $('#repoNote').textContent = `対象：${R?.repo || '（不明）'}　いまの状態：${store.get('ghtoken') ? '鍵あり（ワンクリック）' : '鍵なし（GitHub の画面で送信）'}`; $('#settings').showModal(); };
 $('#saveTok').onclick = () => { const v = $('#ghToken').value.trim(); if (!/^(github_pat_|ghp_)/.test(v)) return status('github_pat_ から始まる鍵を貼ってください'); store.set('ghtoken', v); $('#settings').close(); status('保存しました。承認がワンクリックになります'); };
 $('#clearTok').onclick = () => { store.set('ghtoken', null); $('#settings').close(); status('鍵を消しました'); };
+$('#runBtn').onclick = () => { if (!runPending()) send('SEO点検', []); };
 $('#closeSet').onclick = () => $('#settings').close();
 
 // 起動
 (async () => {
   const saved = store.get('pass') || sessionStorage.getItem('seo:pass');
-  if (saved) { try { await load(saved); render(); poll(); return; } catch {} }
+  if (saved) { try { await load(saved); render(); poll(); if (runPending()) watchRun(); return; } catch {} }
   try { const r = await fetch('report.enc.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) { await load(''); render(); } } catch {}
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

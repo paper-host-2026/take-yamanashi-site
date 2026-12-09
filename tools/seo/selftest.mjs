@@ -21,7 +21,7 @@ try {
   autoFix(ctx);
   const r1 = await audit(ctx);
   const types = new Set(r1.items.filter(i => i.fix).map(i => i.fix.type));
-  for (const t of ['set-title', 'set-description', 'set-lang', 'add-viewport', 'add-alt', 'add-og', 'fix-links', 'remove-noindex', 'compress-images', 'make-404']) ok(types.has(t), `修正案「${t}」が出ていません`);
+  for (const t of ['set-title', 'set-description', 'set-lang', 'add-viewport', 'add-alt', 'add-og', 'fix-links', 'remove-noindex', 'compress-images', 'make-404', 'add-charset', 'add-twitter-card', 'https-resources', 'add-lazy', 'font-swap', 'make-privacy', 'add-gbp-link']) ok(types.has(t), `修正案「${t}」が出ていません`);
   ok(r1.approvable > 0, '承認できる修正案が0件です');
 
   // 巻き戻しの確認：わざと壊すと、元に戻ること
@@ -51,6 +51,10 @@ try {
   ok(fs.statSync(path.join(tmp, 'img/big.jpg')).size < 900 * 1024, '画像が軽くなっていません');
   ok(ctx.read('index.html').includes('lang="ja"') && ctx.read('index.html').includes('alt="'), 'lang / alt が入っていません');
   ok(ctx.read('index.html').includes('href="about.html"'), 'リンク切れが直っていません');
+  const ab = ctx.read('about.html');
+  ok(ab.includes('<meta charset="utf-8">') && ab.includes('https://example.com/bread.png') && ab.includes('loading="lazy"') && ab.includes('display=swap') && ab.includes('privacy.html'), 'v1.2 の修正（文字コード・https・あとから読み込み・フォント・個人情報）が入っていません');
+  ok(ctx.exists('privacy.html') && ctx.exists('llms.txt'), 'privacy.html / llms.txt が作られていません');
+  ok(ctx.read('index.html').includes('maps.app.goo.gl/example'), '口コミへのリンクが入っていません');
 
   // 2回目の自動修正で何も変わらない（同じことを何度しても壊れない）
   ok(autoFix(ctx).length === 0, '自動修正を2回目に実行したとき、また変更が出ました');

@@ -3,3 +3,4 @@ seo-report/history.json
 seo-report/report.json
 tools/seo/.last-apply.json
 tools/seo/node_modules/
+tools/seo/.last-run.json
