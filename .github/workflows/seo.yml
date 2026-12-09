@@ -61,6 +61,7 @@ jobs:
         run: bash tools/seo/ci/commit-push.sh "SEO・MEO 自動点検：レポート更新と自動修正"
 
       - name: 公開に反映
+        id: pages
         if: env.changed == '1'
         continue-on-error: true
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null
@@ -86,12 +87,16 @@ jobs:
         run: git tag -f seo-lkg HEAD && git push -f -q origin refs/tags/seo-lkg
 
       - name: 知らせる（どうにもならないときだけ）
-        if: failure() || env.reverted == '1' || steps.audit.outcome == 'failure' || env.lkg == '1'
+        if: failure() || env.reverted == '1' || steps.audit.outcome == 'failure' || env.lkg == '1' || steps.pages.outcome == 'failure'
         run: |
-          if [ "${{ env.reverted }}" = "1" ]; then MSG="自動修正のあと開けないページがあったため、自動で元に戻しました。サイトは前の状態です。"; 
-          elif [ "${{ env.lkg }}" = "1" ]; then MSG="ツールに問題があったため、前回正常に動いた版で点検しました。点検は続いています。";
-          elif [ "${{ steps.audit.outcome }}" = "failure" ]; then MSG="承認では直せない問題が残っています。点検アプリの「直す・やること」を確認してください。";
-          else MSG="自動点検を最後まで実行できませんでした。サイトには変更していません。"; fi
+          if [ "${{ env.reverted }}" = "1" ]; then C=E-104; MSG="自動修正のあと開けないページがあったため、自動で元に戻しました。サイトは前の状態です。";
+          elif [ "${{ job.status }}" != "success" ]; then C="${{ env.code || 'E-106' }}"; MSG="自動点検を最後まで実行できませんでした。サイトには変更していません。";
+          elif [ "${{ env.lkg }}" = "1" ]; then C=E-101; MSG="ツールに問題があったため、前回正常に動いた版で点検しました。点検は続いています。";
+          elif [ "${{ steps.pages.outcome }}" = "failure" ]; then C=E-107; MSG="修正は保存しましたが、サイトの公開への反映を始められませんでした。";
+          elif [ "${{ steps.audit.outcome }}" = "failure" ]; then C="${{ env.code || 'E-105' }}"; MSG="承認では直せない問題が残っています。点検アプリの「直す・やること」を確認してください。";
+          else C=E-106; MSG="自動点検で確認が必要なことがありました。"; fi
+          APP="$(node -e "console.log(require('./tools/seo/config.json').baseUrl)" 2>/dev/null)seo-report/#$C"
+          MSG="【$C】$MSG"$'\n\n'"対応方法：$APP（点検アプリの「コードで調べる」に $C と入れても出ます）"
           T="[SEO自動点検] 確認してください"
           N=$(gh issue list -R "${{ github.repository }}" --state open --search "$T in:title" --json number -q '.[0].number')
           BODY="$MSG"$'\n\n'"実行の記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -103,7 +108,7 @@ jobs:
           if [ "${{ job.status }}" = "success" ]; then
             BODY="点検が終わりました。$(node -e "try{const r=JSON.parse(require('fs').readFileSync('tools/seo/.last-run.json','utf8'));console.log('いまの点数：'+r.total+'点（承認待ち '+r.approvable+'件）')}catch{console.log('')}") 点検アプリを開くと最新の結果が出ます（反映まで1分ほど）。"
           else
-            BODY="点検を最後まで実行できませんでした。サイトには変更していません。記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            BODY="【${{ env.code || 'E-106' }}】点検を最後まで実行できませんでした。サイトには変更していません。コードを点検アプリの「コードで調べる」に入れると対応方法が出ます。記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
           gh issue comment "$ISSUE" -R "${{ github.repository }}" --body "$BODY"
           gh issue close "$ISSUE" -R "${{ github.repository }}"
