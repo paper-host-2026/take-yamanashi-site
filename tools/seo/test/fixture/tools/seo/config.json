@@ -2,6 +2,6 @@
   "baseUrl": "https://example.github.io/komugi/",
   "brand": "パン工房こむぎ",
   "exclude": ["tools/"],
-  "org": { "type": "Bakery", "name": "パン工房こむぎ", "description": "甲府市の小さなパン屋です。毎朝焼きたてのパンをお届けします。", "areaServed": "山梨県", "sameAs": [] },
+  "org": { "type": "Bakery", "name": "パン工房こむぎ", "description": "甲府市の小さなパン屋です。毎朝焼きたてのパンをお届けします。", "areaServed": "山梨県", "sameAs": ["https://maps.app.goo.gl/example"] },
   "pages": { "index.html": { "keywords": ["甲府", "パン屋"], "schema": "org" }, "about.html": { "keywords": ["甲府"] } }
 }

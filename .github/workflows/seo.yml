@@ -1,4 +1,4 @@
-# SEO・MEO 自動点検（毎週月曜の朝 5:47ごろ ＋ サイトを更新したとき ＋ 手動）
+# SEO・MEO 自動点検（毎週月曜の朝 5:47ごろ ＋ サイトを更新したとき ＋ 点検アプリの「今すぐ点検」＋ 手動）
 # 1. ツールの自己テスト（だめなら前回正常だった版に自動で切り替え）
 # 2. 点検して、安全な項目は自動で直す
 # 3. 保存（ぶつかったら取り込み直して再試行）
@@ -13,6 +13,8 @@ on:
     branches: [main]
     paths: ['**.html', '**.css', 'tools/seo/**']
   workflow_dispatch:
+  issues:
+    types: [opened]   # 点検アプリの「今すぐ点検」（タイトルが [SEO点検] の Issue）
 
 permissions:
   contents: write
@@ -25,18 +27,27 @@ concurrency:
 
 jobs:
   audit:
-    if: github.actor != 'github-actions[bot]'
+    if: >-
+      github.actor != 'github-actions[bot]' &&
+      (github.event_name != 'issues' ||
+       (startsWith(github.event.issue.title, '[SEO点検]') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       REPORT_KEY: ${{ secrets.REPORT_KEY }}
       PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
       GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+
+      - name: 受け付けたことを知らせる
+        if: env.ISSUE != ''
+        run: gh issue comment "$ISSUE" -R "${{ github.repository }}" --body "点検を始めました（3〜6分ほど）。終わるとこの Issue が閉じます。"
 
       - name: ツールの自己テスト（だめなら前回正常版に切り替え）
         run: bash tools/seo/ci/ensure-tool.sh
@@ -85,3 +96,14 @@ jobs:
           N=$(gh issue list -R "${{ github.repository }}" --state open --search "$T in:title" --json number -q '.[0].number')
           BODY="$MSG"$'\n\n'"実行の記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           if [ -n "$N" ]; then gh issue comment "$N" -R "${{ github.repository }}" --body "$BODY"; else gh issue create -R "${{ github.repository }}" --title "$T" --body "$BODY"; fi
+
+      - name: 今すぐ点検の結果を書いて閉じる
+        if: always() && env.ISSUE != ''
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            BODY="点検が終わりました。$(node -e "try{const r=JSON.parse(require('fs').readFileSync('tools/seo/.last-run.json','utf8'));console.log('いまの点数：'+r.total+'点（承認待ち '+r.approvable+'件）')}catch{console.log('')}") 点検アプリを開くと最新の結果が出ます（反映まで1分ほど）。"
+          else
+            BODY="点検を最後まで実行できませんでした。サイトには変更していません。記録：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          gh issue comment "$ISSUE" -R "${{ github.repository }}" --body "$BODY"
+          gh issue close "$ISSUE" -R "${{ github.repository }}"

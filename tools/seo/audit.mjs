@@ -4,13 +4,15 @@
 //   node tools/seo/audit.mjs --online   … 公開中のページの応答と PageSpeed も測る
 //   --root <フォルダ>  別のサイトを点検するとき
 import fs from 'node:fs';
-import { createContext, autoFix, audit, writeReport, summary } from './lib.mjs';
+import path from 'node:path';
+import { createContext, autoFix, audit, writeReport, summary, TOOL_DIR } from './lib.mjs';
 const argv = process.argv.slice(2);
 const arg = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const ctx = createContext({ root: arg('--root') });
 const fixes = argv.includes('--fix') ? autoFix(ctx) : [];
 const report = await audit(ctx, { online: argv.includes('--online') });
 writeReport(ctx, report, fixes);
+fs.writeFileSync(path.join(TOOL_DIR, '.last-run.json'), JSON.stringify({ total: report.total, approvable: report.approvable })); // 「今すぐ点検」の返事用（点数と件数だけ）
 const lines = [];
 if (fixes.length) lines.push('### 自動で直したこと', ...fixes.map(f => `- ${f}`), '');
 const todo = report.items.filter(i => ['fail', 'warn'].includes(i.level));

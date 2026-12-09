@@ -1,6 +1,6 @@
 // アプリとしてインストールするための最小のサービスワーカー
 // 画面（HTMLなど）はオフラインでも開けるように保存し、データ（.json や受付への通信）は毎回最新を取りに行きます
-const CACHE = 'seo-report-v1';
+const CACHE = 'seo-report-v2';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
