@@ -136,5 +136,5 @@ ${list}
 ほかの日時がよければ、遠慮なく教えてください。
 よろしくお願いいたします。
 
-Take Design Yamanashi　たけ`;
+Take Web Studio　たけ`;
 }
