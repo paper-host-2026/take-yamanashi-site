@@ -396,7 +396,7 @@ export async function audit(ctx, { online = false } = {}) {
 }
 
 function checkLink(ctx, rel, h, ids) {
-  if (h.startsWith('/') && !h.startsWith('//')) { // /take-yamanashi-site/web/ のようなサイト内の絶対パス
+  if (h.startsWith('/') && !h.startsWith('//')) { // /web/ のようなサイト内の絶対パス
     const bp = new URL(ctx.BASE).pathname;
     if (!h.startsWith(bp)) return true;
     const [p, frag] = h.slice(bp.length).split('#');

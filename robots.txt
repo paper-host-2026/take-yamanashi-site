@@ -1,6 +1,6 @@
 # このファイルは tools/seo が自動で管理します
 User-agent: *
 Allow: /
-Disallow: /take-yamanashi-site/inbox/
+Disallow: /inbox/
 
-Sitemap: https://paper-host-2026.github.io/take-yamanashi-site/sitemap.xml
+Sitemap: https://take-web-studio.jp/sitemap.xml

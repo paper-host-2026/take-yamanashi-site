@@ -15,7 +15,7 @@
 var SHEET_NAME = '問い合わせ';
 var HEADERS = ['id', '受付日時', 'お名前', 'お店', '業種', '地域', '連絡方法', '連絡先', '相談内容', '相談の種類', '面談の方法', '希望の時間帯', '状態', 'メモ', 'AI要約'];
 var KEYS = ['id', 'created_at', 'name', 'shop', 'industry', 'area', 'contact_type', 'contact', 'message', 'interest', 'method', 'prefs', 'status', 'memo', 'ai_summary'];
-var ADMIN_URL = 'https://paper-host-2026.github.io/take-yamanashi-site/inbox/';
+var ADMIN_URL = 'https://take-web-studio.jp/inbox/';
 var INDUSTRIES = ['ramen', 'izakaya', 'soba', 'bakery', 'flower', 'salon', 'seikotsu', 'auto', 'ryokan', 'winery', 'other'];
 var STATUSES = ['new', 'replied', 'scheduled', 'won', 'lost'];
 

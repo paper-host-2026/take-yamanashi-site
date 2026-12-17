@@ -1,7 +1,7 @@
 // お問い合わせの内容から「どんな悩みか」「何を持っていくか」「何を聞くか」を自動でまとめる
 // （キーワードによる分析。AIのキーを設定すると、別にAIの要約も付きます）
 
-export const SITE = 'https://paper-host-2026.github.io/take-yamanashi-site/';
+export const SITE = 'https://take-web-studio.jp/';
 
 export const INDUSTRIES = {
   ramen: { label: 'ラーメン店', works: ['works/ramen-1.jpg', 'works/ramen-2.jpg'] },
