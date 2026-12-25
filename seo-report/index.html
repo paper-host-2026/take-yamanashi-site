@@ -79,11 +79,18 @@ dialog{border:0;border-radius:18px;padding:24px;max-width:520px;width:92vw}
 dialog::backdrop{background:rgba(0,0,0,.35)}
 dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
 @media (max-width:760px){.top{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.counts{grid-column:1}.diff{grid-template-columns:1fr}}
+.sites{display:flex;gap:6px;padding:10px max(4vw,16px);background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:63px;z-index:4}
+.sites button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.sites button b{font-size:14px;color:var(--blue)}
+.sites button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sites button[aria-pressed="true"] b{color:#fff}
+.sites button .x{color:var(--fail);font-size:12px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><b>Take</b><span>SEO・MEO 点検</span><span class="sp"></span><small id="at"></small><button class="btn sm pri" id="runBtn" hidden>今すぐ点検</button><button class="btn sm" id="setBtn" hidden>設定</button><button class="btn sm" id="lockBtn" hidden>ロック</button></header>
+<nav class="sites" id="sites" aria-label="お店の切り替え" hidden></nav>
 
 <main>
   <section class="lock" id="lock">
@@ -94,6 +101,8 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
     <p class="err" id="lockErr" hidden></p>
     <div style="margin-top:18px"><button class="btn pri" id="openBtn">開く</button></div>
   </section>
+
+  <section class="box" id="siteMsg" hidden><h2 id="siteMsgT"></h2><p class="note" id="siteMsgB"></p></section>
 
   <section id="app" hidden>
     <div class="top">
@@ -122,7 +131,7 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
   <p class="note" style="margin-top:6px">GitHub の「鍵（トークン）」をこの端末にだけ保存します。保存しない場合は、承認のたびに GitHub の画面が開くので「Submit new issue（送信）」を押してください。</p>
   <ol>
     <li>GitHub → 右上のアイコン → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
-    <li>Repository access：<b>Only select repositories</b> でこのサイトのリポジトリだけ</li>
+    <li>Repository access：<b>Only select repositories</b> で、点検するサイトのリポジトリ（お店の分もすべて）を選ぶ</li>
     <li>Permissions：<b>Issues を Read and write</b> だけ（ほかは触らない）</li>
     <li>期限は1年など。できた鍵をここに貼る</li>
   </ol>
@@ -137,6 +146,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const store = { get: k => { try { return localStorage.getItem('seo:' + k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem('seo:' + k) : localStorage.setItem('seo:' + k, v); } catch {} } };
 const ICON = { ok: '✅', warn: '⚠️', fail: '❌', manual: '👤', skipped: '⏸', done: '✔️' };
 let R = null, H = [], filter = 'todo';
+// 複数のお店：sites.json に { id, name, base（レポートの置き場所。空ならこのサイト） } を並べる。無ければこのサイトだけ
+let SITES = [{ id: 'self', name: 'このサイト', base: '' }], cur = 'self', C = {};
+const siteOf = id => SITES.find(s => s.id === id) || SITES[0];
+const sk = k => cur === SITES[0].id ? k : `${cur}:${k}`; // 1つ目のお店は前と同じ保存場所（記録を引き継ぐ）
 const status = (m, ms = 3500) => { const s = $('#status'); s.textContent = m; s.hidden = false; clearTimeout(status.t); if (ms) status.t = setTimeout(() => s.hidden = true, ms); };
 
 // 復号（Node 側と同じ PBKDF2 → AES-GCM）
@@ -146,20 +159,39 @@ async function decrypt(box, pass) {
   const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(box.salt), iterations: 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.data))));
 }
-async function load(pass) {
-  const get = async f => { const r = await fetch(f + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
-  let enc = null;
+async function load(pass, id = cur) {
+  const base = siteOf(id).base || '';
+  const get = async f => { const r = await fetch(base + f + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
+  let enc = null, rr, hh = [];
   try { enc = await get('report.enc.json'); } catch {}
-  if (enc) { R = await decrypt(enc, pass); try { H = await decrypt(await get('history.enc.json'), pass); } catch { H = []; } }
+  if (enc) { rr = await decrypt(enc, pass); try { hh = await decrypt(await get('history.enc.json'), pass); } catch { hh = []; } }
+  else if (/^https?:/.test(base)) throw new Error('このお店のレポートを読み込めませんでした（お店のサイトの公開設定 _headers を確認してください）');
   else {
-    try { R = await get('report.json'); H = await get('history.json').catch(() => []); }
+    try { rr = await get('report.json'); hh = await get('history.json').catch(() => []); }
     catch { throw new Error('レポートがまだありません。GitHub に合言葉（REPORT_KEY）を登録して、自動点検を一度動かしてください。'); }
   }
+  C[id] = { R: rr, H: hh };
+  if (id === cur) { R = rr; H = hh; }
 }
+// すべてのお店を読み込む。1つでも開ければ true
+async function loadAll(pass) {
+  const errs = await Promise.all(SITES.map(s => load(pass, s.id).then(() => null, e => { C[s.id] = { err: e }; return e; })));
+  if (!C[cur]?.R) { const ok = SITES.find(s => C[s.id]?.R); if (ok) pick(ok.id, true); }
+  return { ok: SITES.some(s => C[s.id]?.R), err: errs.find(Boolean) };
+}
+function pick(id, quiet) {
+  cur = siteOf(id).id; store.set('site', cur);
+  R = C[cur]?.R || null; H = C[cur]?.H || [];
+  clearTimeout(watchRun.t);
+  if (quiet) return;
+  render();
+  if (R) { poll(); if (runPending()) watchRun(); }
+}
+const errText = e => e?.name === 'OperationError' ? '合言葉が違います（このお店だけ別の合言葉かもしれません）' : (e?.message || '読み込めませんでした');
 
 // 承認の送り先（GitHub Issue）
-const pend = () => { try { return JSON.parse(store.get('pending') || '[]'); } catch { return []; } };
-const setPend = p => store.set('pending', JSON.stringify(p));
+const pend = () => { try { return JSON.parse(store.get(sk('pending')) || '[]'); } catch { return []; } };
+const setPend = p => store.set(sk('pending'), JSON.stringify(p));
 async function send(kind, ids) {
   const run = kind === 'SEO点検';
   if (!ids.length && !run) return;
@@ -222,10 +254,20 @@ async function reload() {
 }
 
 // 画面
+function drawSites() {
+  const nav = $('#sites'); nav.hidden = SITES.length < 2;
+  nav.innerHTML = SITES.map(s => { const c = C[s.id]; return `<button type="button" data-site="${esc(s.id)}" aria-pressed="${s.id === cur}">${esc(s.name)}${c?.R ? `<b>${Number(c.R.total)}</b>` : c?.err ? '<span class="x">読めません</span>' : ''}</button>`; }).join('');
+}
 function render() {
-  $('#lock').hidden = true; $('#app').hidden = false; $('#setBtn').hidden = false; $('#runBtn').hidden = false;
+  drawSites(); $('#lock').hidden = true; $('#lockBtn').hidden = false;
+  if (!R) {
+    $('#app').hidden = true; $('#setBtn').hidden = true; $('#runBtn').hidden = true; $('#at').textContent = siteOf(cur).name;
+    $('#siteMsg').hidden = false; $('#siteMsgT').textContent = `${siteOf(cur).name}：レポートを開けません`; $('#siteMsgB').textContent = errText(C[cur]?.err);
+    return;
+  }
+  $('#siteMsg').hidden = true; $('#app').hidden = false; $('#setBtn').hidden = false; $('#runBtn').hidden = false;
   { const rp = runPending(); $('#runBtn').disabled = !!rp; $('#runBtn').textContent = rp ? '点検中…' : '今すぐ点検'; } $('#lockBtn').hidden = false;
-  $('#at').textContent = '最終点検 ' + new Date(R.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  $('#at').textContent = (SITES.length > 1 ? siteOf(cur).name + '｜' : '') + '最終点検 ' + new Date(R.at).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   $('#total').textContent = R.total;
   $('#cats').innerHTML = Object.entries(R.score).map(([k, v]) => `<div class="cat"><small>${esc(k)}</small><b>${v ?? '-'}</b><div class="bar"><i style="width:${Number(v) || 0}%"></i></div></div>`).join('');
   $('#counts').innerHTML = `<span>✅ ${R.counts.ok}</span><span>⚠️ ${R.counts.warn}</span><span>❌ ${R.counts.fail}</span><span>👤 ${R.counts.manual}</span><span>⏸ 見送り ${R.counts.skipped || 0}</span><span>✔️ 完了 ${R.counts.done || 0}</span>`;
@@ -242,7 +284,7 @@ function render() {
     </div></div></div>`;
   }).join('') : '<p class="note">承認待ちの修正はありません。</p>';
   const man = R.items.filter(i => i.level === 'manual' || (['fail', 'warn'].includes(i.level) && !i.fix && !i.fixRef));
-  const wkKey = mid => `wk:${R.week || ''}:${mid}`;
+  const wkKey = mid => sk(`wk:${R.week || ''}:${mid}`);
   const weekly = man.filter(i => i.kind === 'weekly'), others = man.filter(i => i.kind !== 'weekly');
   const doneW = weekly.filter(i => store.get(wkKey(i.mid))).length;
   const row = i => {
@@ -277,6 +319,7 @@ function drawItems() {
 // 操作
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.site) { if (t.dataset.site !== cur) { filter = 'todo'; pick(t.dataset.site); window.scrollTo({ top: 0 }); } return; }
   if (t.dataset.f) { filter = t.dataset.f; drawItems(); }
   if (t.dataset.ap) send('SEO承認', [t.dataset.ap]);
   if (t.dataset.rj) send('SEO見送り', [t.dataset.rj]);
@@ -288,14 +331,15 @@ document.addEventListener('click', e => {
   if (t.id === 'rjSel') { const s = sel(); s.length ? send('SEO見送り', s) : status('選んでください'); }
 });
 document.addEventListener('change', e => {
-  if (e.target.dataset?.wk) { const k = `wk:${R.week || ''}:${e.target.dataset.wk}`; store.set(k, e.target.checked ? '1' : null); render(); return; }
+  if (e.target.dataset?.wk) { const k = sk(`wk:${R.week || ''}:${e.target.dataset.wk}`); store.set(k, e.target.checked ? '1' : null); render(); return; }
   if (e.target.id === 'selAll') document.querySelectorAll('[data-sel]:not(:disabled)').forEach(c => c.checked = e.target.checked); });
 $('#openBtn').onclick = async () => {
   const pass = $('#pass').value; $('#lockErr').hidden = true;
   if (!pass) return;
   $('#openBtn').disabled = true; $('#openBtn').textContent = '開いています…';
   try {
-    await load(pass);
+    const res = await loadAll(pass);
+    if (!res.ok) throw res.err || new Error('読み込めませんでした');
     if ($('#remember').checked) store.set('pass', pass); else sessionStorage.setItem('seo:pass', pass);
     render(); poll();
   } catch (e) { $('#lockErr').textContent = e.name === 'OperationError' ? '合言葉が違います' : e.message; $('#lockErr').hidden = false; }
@@ -303,7 +347,7 @@ $('#openBtn').onclick = async () => {
 };
 $('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#openBtn').click(); });
 $('#lockBtn').onclick = () => { store.set('pass', null); sessionStorage.removeItem('seo:pass'); location.reload(); };
-$('#setBtn').onclick = () => { $('#ghToken').value = ''; $('#repoNote').textContent = `対象：${R?.repo || '（不明）'}　いまの状態：${store.get('ghtoken') ? '鍵あり（ワンクリック）' : '鍵なし（GitHub の画面で送信）'}`; $('#settings').showModal(); };
+$('#setBtn').onclick = () => { $('#ghToken').value = ''; $('#repoNote').textContent = `いま開いているお店：${R?.repo || '（不明）'}　鍵は全部のお店で共通です。いまの状態：${store.get('ghtoken') ? '鍵あり（ワンクリック）' : '鍵なし（GitHub の画面で送信）'}`; $('#settings').showModal(); };
 $('#saveTok').onclick = () => { const v = $('#ghToken').value.trim(); if (!/^(github_pat_|ghp_)/.test(v)) return status('github_pat_ から始まる鍵を貼ってください'); store.set('ghtoken', v); $('#settings').close(); status('保存しました。承認がワンクリックになります'); };
 $('#clearTok').onclick = () => { store.set('ghtoken', null); $('#settings').close(); status('鍵を消しました'); };
 $('#runBtn').onclick = () => { if (!runPending()) send('SEO点検', []); };
@@ -311,9 +355,11 @@ $('#closeSet').onclick = () => $('#settings').close();
 
 // 起動
 (async () => {
+  try { const r = await fetch('sites.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); const L = (Array.isArray(j) ? j : []).filter(s => s && typeof s.id === 'string' && typeof s.name === 'string' && (!s.base || /^(https:\/\/|\.\.?\/|[\w-]+\/)/.test(s.base))); if (L.length) SITES = L; } } catch {}
+  cur = siteOf(store.get('site')).id;
   const saved = store.get('pass') || sessionStorage.getItem('seo:pass');
-  if (saved) { try { await load(saved); render(); poll(); if (runPending()) watchRun(); return; } catch {} }
-  try { const r = await fetch('report.enc.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) { await load(''); render(); } } catch {}
+  if (saved) { try { const res = await loadAll(saved); if (res.ok) { render(); if (R) { poll(); if (runPending()) watchRun(); } return; } } catch {} }
+  try { const r = await fetch((siteOf(cur).base || '') + 'report.enc.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok && !siteOf(cur).base) { await load(''); render(); } } catch {}
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
