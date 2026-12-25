@@ -102,7 +102,7 @@ dialog ol{padding-left:1.2em;font-size:13.5px;color:var(--sub);margin:8px 0}
     <div style="margin-top:18px"><button class="btn pri" id="openBtn">開く</button></div>
   </section>
 
-  <section class="box" id="siteMsg" hidden><h2 id="siteMsgT"></h2><p class="note" id="siteMsgB"></p></section>
+  <section class="box" id="siteMsg" hidden><h2 id="siteMsgT"></h2><p class="note" id="siteMsgB"></p><div style="margin-top:12px"><button class="btn sm pri" id="retryBtn">もう一度読み込む</button></div></section>
 
   <section id="app" hidden>
     <div class="top">
@@ -162,10 +162,10 @@ async function decrypt(box, pass) {
 async function load(pass, id = cur) {
   const base = siteOf(id).base || '';
   const get = async f => { const r = await fetch(base + f + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status)); return r.json(); };
-  let enc = null, rr, hh = [];
-  try { enc = await get('report.enc.json'); } catch {}
+  let enc = null, rr, hh = [], encErr = null;
+  for (let i = 0; i < 2 && !enc; i++) { try { enc = await get('report.enc.json'); } catch (e) { encErr = e; if (i === 0) await new Promise(r => setTimeout(r, 1500)); } }
   if (enc) { rr = await decrypt(enc, pass); try { hh = await decrypt(await get('history.enc.json'), pass); } catch { hh = []; } }
-  else if (/^https?:/.test(base)) throw new Error('このお店のレポートを読み込めませんでした（お店のサイトの公開設定 _headers を確認してください）');
+  else if (/^https?:/.test(base)) throw new Error(`このお店のレポートを読み込めませんでした（${/^\d+$/.test(encErr?.message || '') ? 'サイトの応答 ' + encErr.message : '通信できませんでした。ネットの接続か、お店のサイトの公開設定 _headers を確認してください'}）`);
   else {
     try { rr = await get('report.json'); hh = await get('history.json').catch(() => []); }
     catch { throw new Error('レポートがまだありません。GitHub に合言葉（REPORT_KEY）を登録して、自動点検を一度動かしてください。'); }
@@ -352,6 +352,7 @@ $('#saveTok').onclick = () => { const v = $('#ghToken').value.trim(); if (!/^(gi
 $('#clearTok').onclick = () => { store.set('ghtoken', null); $('#settings').close(); status('鍵を消しました'); };
 $('#runBtn').onclick = () => { if (!runPending()) send('SEO点検', []); };
 $('#closeSet').onclick = () => $('#settings').close();
+$('#retryBtn').onclick = async () => { const b = $('#retryBtn'); b.disabled = true; b.textContent = '読み込んでいます…'; try { await load(store.get('pass') || sessionStorage.getItem('seo:pass') || '', cur); } catch (e) { C[cur] = { err: e }; } b.disabled = false; b.textContent = 'もう一度読み込む'; pick(cur); };
 
 // 起動
 (async () => {
